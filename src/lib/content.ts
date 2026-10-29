@@ -647,44 +647,6 @@ export type CaseStudy = {
 
 export const caseStudies: CaseStudy[] = [
   {
-    slug: "uglq-connect-members-management",
-    service: "development",
-    client: "United Grand Lodge of Queensland",
-    title: "Members management system for Freemasons Queensland",
-    type: "Members portal · Web application · Membership management",
-    outcome: "A secure home for members and lodges",
-    metric: "~300 lodges statewide",
-    cover: "/images/uglq-connect-cover.png",
-    coverFit: "contain",
-    coverBackground: "light",
-    brief:
-      "The United Grand Lodge of Queensland (Freemasons Queensland) is a fraternal organisation with nearly 300 lodges across the state. Swiftlyph built Connect — its members management system — a secure web application where members sign in and the organisation manages membership and lodge activity in one place.",
-    challenge:
-      "A statewide organisation with hundreds of independent lodges needs its membership information to be accurate, secure, and accessible to the right people. The system has to handle authenticated member access, membership and lodge records, and day-to-day administration while protecting members' privacy and keeping a long-standing institution's data in good order.",
-    approach: [
-      "Built Connect as a secure, authenticated members portal and management system.",
-      "Modelled membership and lodge administration for an organisation spanning nearly 300 lodges.",
-      "Focused on member self-service and clear access to the information members and administrators need.",
-      "Engineered the platform for privacy, reliability, and ongoing growth as the organisation's needs evolve.",
-    ],
-    outcomeBody:
-      "Freemasons Queensland has a central, secure members management system in Connect. Members sign in to a single portal, and the organisation administers membership and lodge information across the state in one place — replacing scattered records with a modern, maintainable web application.",
-    stats: [
-      { label: "Organisation", value: "Freemasons QLD" },
-      { label: "Lodges", value: "~300 statewide" },
-      { label: "Product", value: "Members portal" },
-    ],
-    stack: [
-      "Next.js",
-      "React",
-      "Authentication",
-      "Membership management",
-      "Web application",
-    ],
-    website: "https://connect.uglq.org.au/login",
-    publishedAt: "2026-10-13",
-  },
-  {
     slug: "buffalo-built-wyoming-design-build",
     service: "development",
     client: "Buffalo Built",
@@ -754,68 +716,6 @@ export const caseStudies: CaseStudy[] = [
       "Dashboard",
     ],
     website: "https://internal.buffalobuiltusa.com/login",
-    publishedAt: "2026-10-13",
-  },
-  {
-    slug: "blue-mountain-co-au-marketplace",
-    service: "development",
-    client: "Blue Mountain Co",
-    title: "Shopify storefront for an Australian water-management brand",
-    type: "Shopify · Ecommerce · Storefront",
-    outcome: "A clear store for technical water products",
-    metric: "Shopify commerce",
-    cover: "/images/bmco-marketplace-cover.png",
-    brief:
-      "Blue Mountain Co (BMCO) is a Queensland-based water-management company. Swiftlyph supports its Australian online store — Blue Mountain Co Marketplace — a Shopify storefront selling rain harvesting, gutter protection, plumbing, and smart water-monitoring products to residential and commercial customers.",
-    challenge:
-      "A technical product range — rainwater filters, diverters, tank gauges, gutter mesh, plumbing, and IoT water devices — needs a storefront that helps customers choose the right parts and kits with confidence. Product discovery, customisation tools, account and purchase-order flows, and GST-aware checkout all need to work cleanly for Australian buyers.",
-    approach: [
-      "Support and develop the Shopify storefront for BMCO's Australian market.",
-      "Help customers navigate a technical catalogue across rain harvesting, gutter mesh, plumbing, and smart devices.",
-      "Support product customisation and kit-building, account access, and purchase-order workflows.",
-      "Ship ongoing improvements and maintenance around a live ecommerce operation.",
-    ],
-    outcomeBody:
-      "Blue Mountain Co has a maintained, improving Shopify storefront for its Australian customers, bringing a technical water-management catalogue — from rainwater harvesting components to smart monitoring devices — into one clear buying experience.",
-    stats: [
-      { label: "Market", value: "Australia" },
-      { label: "Platform", value: "Shopify" },
-      { label: "Category", value: "Water management" },
-    ],
-    stack: ["Shopify", "Liquid", "JavaScript", "Ecommerce", "Storefront"],
-    website: "https://aumarketplace.bluemountainco.com",
-    publishedAt: "2026-10-13",
-  },
-  {
-    slug: "bmco-squid-operations-app",
-    service: "development",
-    client: "Blue Mountain Co",
-    title: "Squid — an internal operations app for Blue Mountain Co",
-    type: "Web app · Operations · Internal tool",
-    outcome: "A custom app for the team",
-    metric: "Internal web app",
-    cover: "/images/squid-cover.png",
-    coverFit: "contain",
-    coverBackground: "light",
-    brief:
-      "Squid is an internal web application Swiftlyph builds for Blue Mountain Co (BMCO), the Queensland water-management company. It gives the BMCO team a secure, login-protected tool for running the operations behind their products and storefront.",
-    challenge:
-      "Alongside a live Shopify storefront, BMCO's team needs internal systems that reflect how the business actually runs — beyond what off-the-shelf ecommerce admin provides. Squid has to be secure, reliable, and shaped around real operational workflows.",
-    approach: [
-      "Build Squid as a secure, authenticated internal web application for the BMCO team.",
-      "Model the operational workflows that sit behind BMCO's products and storefront.",
-      "Design for clarity and day-to-day usability for internal users.",
-      "Engineer the app for reliability and ongoing growth as operations evolve.",
-    ],
-    outcomeBody:
-      "Blue Mountain Co has Squid — a custom internal application that complements its public storefront. The team signs in to manage operational work in one purpose-built tool, rather than stretching generic software to fit.",
-    stats: [
-      { label: "Client", value: "Blue Mountain Co" },
-      { label: "Product", value: "Squid app" },
-      { label: "Access", value: "Team login" },
-    ],
-    stack: ["Next.js", "React", "Authentication", "Internal tooling", "Web application"],
-    website: "https://squid.bmco.com.au",
     publishedAt: "2026-10-13",
   },
   {
@@ -998,79 +898,6 @@ export const caseStudies: CaseStudy[] = [
     ],
     website: "https://www.connectnigeria.com",
     publishedAt: "2026-07-08",
-  },
-  {
-    slug: "canwell-telehealth-platform",
-    service: "content",
-    client: "Canwell",
-    title: "Telehealth Platform Development for an Australian Healthcare Clinic",
-    type: "Telehealth · Platform development · Patient experience",
-    outcome: "A connected patient journey from booking to fulfilment",
-    metric: "End-to-end telehealth",
-    cover:
-      "https://www.canwell.com.au/images/v2/hero-natural-medicine.jpg",
-    brief:
-      "Canwell is an Australian telehealth platform that connects patients with AHPRA-registered practitioners for holistic healthcare and natural medicine consultations. Swiftlyph supports the digital experience across patient acquisition, account creation, appointment booking, consultation preparation, and access to prescribed products.",
-    challenge:
-      "The platform needs to make a regulated healthcare journey feel clear and convenient without compromising trust, privacy, or informed consent. Marketing pages, eligibility guidance, patient registration, practitioner availability, consultation forms, reminders, prescriptions, payments, and pharmacy fulfilment all need to work as one coherent experience across public and authenticated surfaces.",
-    approach: [
-      "Develop and refine the patient-facing platform across registration, secure account access, appointment booking, and consultation preparation.",
-      "Connect public treatment, practitioner, pricing, and eligibility content with clear paths into the authenticated patient journey.",
-      "Support operational workflows around patient forms, consent, appointment communications, prescriptions, payments, and pharmacy fulfilment.",
-      "Ship ongoing platform improvements with careful attention to responsive usability, privacy, healthcare compliance, and live-service reliability.",
-    ],
-    outcomeBody:
-      "Canwell has an end-to-end digital healthcare experience that helps patients move from learning about treatment options to booking a practitioner and managing the next steps of care. Public information, account access, appointment workflows, consultation preparation, and prescription fulfilment work together in one platform. Swiftlyph continues to support the experience as Canwell expands its services and patient journeys.",
-    stats: [
-      { label: "Market", value: "Australia" },
-      { label: "Product", value: "Telehealth" },
-      { label: "Scope", value: "Platform support" },
-    ],
-    stack: [
-      "Laravel",
-      "JavaScript",
-      "Telehealth workflows",
-      "Patient experience",
-      "Platform maintenance",
-    ],
-    website: "https://www.canwell.com.au",
-    publishedAt: "2026-07-08",
-  },
-  {
-    slug: "the-telecom-shop-magento-commerce",
-    service: "development",
-    client: "The Telecom Shop",
-    title: "Magento Ecommerce Development for a Telecom and IT Retailer",
-    type: "Magento · Ecommerce development · Ongoing support",
-    outcome: "A scalable storefront for a specialist catalog",
-    metric: "Magento commerce",
-    cover: "/images/the-telecom-shop-cover.svg",
-    brief:
-      "The Telecom Shop is an Australian specialist retailer for business telephone systems, headsets, conferencing equipment, networking, security, and related IT products. Swiftlyph supports the Magento storefront through ecommerce development and ongoing improvements across merchandising, product discovery, and conversion paths.",
-    challenge:
-      "The storefront brings together a large, technically detailed catalog serving both business buyers and individual customers. Shoppers need to move from broad equipment categories to compatible products, understand specifications and availability, compare options, and reach support content without adding friction to account, cart, and checkout journeys.",
-    approach: [
-      "Develop and refine Magento storefront experiences around a broad telecom, conferencing, networking, and IT catalog.",
-      "Improve category, search, merchandising, and product-detail paths so specialist equipment remains practical to discover and compare.",
-      "Support promotional content, customer accounts, cart, checkout, and operational integrations across the live ecommerce journey.",
-      "Ship scoped enhancements, quality checks, performance improvements, and ongoing maintenance without disrupting day-to-day trading.",
-    ],
-    outcomeBody:
-      "The Telecom Shop has a commerce platform that connects a specialist product range with the information and support customers need to purchase with confidence. Clear category journeys, detailed product pages, promotions, account tools, and service content work together across the storefront. Swiftlyph continues to support the site as its catalog, campaigns, and operational requirements evolve.",
-    stats: [
-      { label: "Engagement", value: "Ongoing" },
-      { label: "Platform", value: "Magento" },
-      { label: "Market", value: "Australia" },
-    ],
-    stack: [
-      "Magento",
-      "PHP",
-      "JavaScript",
-      "Ecommerce development",
-      "Storefront maintenance",
-    ],
-    website: "https://www.thetelecomshop.com/au/",
-    publishedAt: "2026-07-07",
   },
   {
     slug: "jovadi-shopify-storefront",
