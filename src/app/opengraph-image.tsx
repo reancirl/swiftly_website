@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Swiftlyph — great software, built swiftly";
+export const alt =
+  "Swiftlyph — At the forefront of technology, creating opportunities for the Glory of God.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -15,46 +16,52 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px 80px",
-          background: "#006241",
-          color: "#F8F6F0",
-          fontFamily: "Georgia, serif",
+          background: "#FFFFFF",
+          color: "#0F1A15",
+          fontFamily: "Inter, system-ui, sans-serif",
+          borderTop: "10px solid #006241",
         }}
       >
         <div
           style={{
             display: "flex",
             alignItems: "center",
-            gap: "20px",
+            justifyContent: "space-between",
           }}
         >
-          <svg width={56} height={56} viewBox="0 0 64 64">
-            <defs>
-              <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#D4AF37" />
-                <stop offset="50%" stopColor="#F4E5A1" />
-                <stop offset="100%" stopColor="#B8860B" />
-              </linearGradient>
-            </defs>
-            <path
-              d="M6 32 L38 16 L38 25 L58 32 L38 39 L38 48 Z"
-              fill="#00754A"
-              stroke="url(#g)"
-              strokeWidth="1.5"
-            />
-            <circle cx="44" cy="29" r="2" fill="url(#g)" />
-          </svg>
+          <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
+            <svg width={52} height={36} viewBox="-26 0 160 80">
+              <polygon points="0,40 80,10 80,70 0,40" fill="#006241" />
+              <polygon points="80,10 130,40 80,70" fill="#059669" />
+              <polygon points="0,40 -25,15 -10,40 -25,65" fill="#006241" />
+              <circle cx="105" cy="35" r="4.5" fill="#C9A227" />
+            </svg>
+            <span
+              style={{
+                fontWeight: 800,
+                fontSize: 32,
+                letterSpacing: "-0.03em",
+                color: "#0F1A15",
+                display: "flex",
+              }}
+            >
+              swiftly
+              <span style={{ color: "#059669" }}>ph</span>
+            </span>
+          </div>
           <span
             style={{
-              fontFamily: "Inter, sans-serif",
-              fontWeight: 500,
-              fontSize: 28,
-              letterSpacing: "0.18em",
+              fontSize: 18,
+              letterSpacing: "0.1em",
               textTransform: "uppercase",
-              color: "#F4E5A1",
+              color: "#006241",
+              background: "#E4F7ED",
+              padding: "8px 18px",
+              borderRadius: "999px",
               display: "flex",
             }}
           >
-            Software Engineering Studio · Philippines
+            Small Crew · Big Builds · PH
           </span>
         </div>
 
@@ -62,28 +69,25 @@ export default function OpengraphImage() {
           <div
             style={{
               display: "flex",
-              fontSize: 96,
-              lineHeight: 1.05,
+              fontSize: 70,
+              fontWeight: 800,
+              lineHeight: 1.06,
               letterSpacing: "-0.04em",
-              color: "#F8F6F0",
-              fontFamily: "Georgia, serif",
-              maxWidth: 1040,
+              color: "#0F1A15",
+              maxWidth: 1020,
             }}
           >
-            Great software, built swiftly.
+            At the forefront of tech, creating opportunities.
           </div>
           <div
             style={{
               display: "flex",
-              marginTop: 36,
+              marginTop: 24,
               fontSize: 24,
-              color: "#F8F6F0",
-              fontFamily: "Inter, sans-serif",
-              opacity: 0.85,
-              letterSpacing: "-0.01em",
+              color: "#4D5E56",
             }}
           >
-            swiftlyph — a Philippine software engineering studio · custom · subscription · FDE
+            For the Glory of God · Products, tools &amp; software built in Iligan City, PH
           </div>
         </div>
 
@@ -91,31 +95,30 @@ export default function OpengraphImage() {
           style={{
             display: "flex",
             justifyContent: "space-between",
-            alignItems: "flex-end",
-            fontFamily: "Georgia, serif",
-            color: "#F4E5A1",
+            alignItems: "center",
+            borderTop: "1px solid #E2EBE6",
+            paddingTop: "24px",
           }}
         >
           <div
             style={{
               display: "flex",
+              fontFamily: "Georgia, serif",
               fontStyle: "italic",
-              fontSize: 22,
-              opacity: 0.9,
-              maxWidth: 720,
-              lineHeight: 1.4,
+              fontSize: 20,
+              color: "#4D5E56",
             }}
           >
-            “The least of you will become a thousand…I will do this swiftly.”
+            “The least of you will become a thousand… I will do this swiftly.”
           </div>
           <div
             style={{
               display: "flex",
-              fontFamily: "Inter, sans-serif",
-              fontSize: 18,
-              letterSpacing: "0.18em",
+              fontSize: 16,
+              letterSpacing: "0.14em",
               textTransform: "uppercase",
-              color: "#F4E5A1",
+              color: "#C9A227",
+              fontWeight: 600,
             }}
           >
             Isaiah 60:22

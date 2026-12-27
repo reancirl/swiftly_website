@@ -4,24 +4,25 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 font-sans text-sm font-medium tracking-tight transition-all duration-200 disabled:opacity-50 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-base focus-visible:ring-offset-2 focus-visible:ring-offset-cream whitespace-nowrap",
+  "inline-flex items-center justify-center gap-2 font-sans text-sm font-semibold tracking-tight transition-all duration-150 disabled:opacity-50 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-mid/50 focus-visible:ring-offset-2 focus-visible:ring-offset-white whitespace-nowrap cursor-pointer",
   {
     variants: {
       variant: {
         primary:
-          "bg-emerald-deep text-cream hover:bg-emerald-mid border border-emerald-deep hover:border-emerald-mid [&_.gold]:gold-gradient-text",
-        gold: "gold-gradient text-emerald-deep border border-gold-dark/40 hover:opacity-90",
+          "bg-emerald-deep text-white hover:bg-emerald-mid shadow-[0_3px_0_0_#00422b] hover:-translate-y-0.5 hover:shadow-[0_5px_0_0_#00422b] active:translate-y-[2px] active:shadow-none",
+        soft: "bg-emerald-soft text-emerald-deep hover:bg-emerald-mid/15 active:scale-[0.98]",
+        gold: "bg-white text-ink border border-gold-base/45 hover:border-gold-base hover:bg-gold-light/25 hover:-translate-y-0.5",
         ghost:
-          "bg-transparent text-emerald-deep border border-transparent hover:border-gold-base/40",
+          "bg-transparent text-ink-muted hover:text-emerald-deep hover:bg-surface-soft",
         outline:
-          "bg-transparent text-emerald-deep border border-emerald-deep/20 hover:border-emerald-deep hover:bg-emerald-deep hover:text-cream",
-        link: "bg-transparent text-emerald-deep underline-offset-4 hover:underline decoration-gold-base/60 px-0",
+          "bg-white text-ink border-2 border-border-soft hover:border-emerald-mid/50 hover:text-emerald-deep hover:bg-surface-soft shadow-[0_3px_0_0_rgba(15,26,21,0.05)] hover:-translate-y-0.5 active:translate-y-[2px] active:shadow-none",
+        link: "bg-transparent text-emerald-deep hover:text-emerald-mid underline-offset-4 hover:underline decoration-emerald-mid/50 px-0",
       },
       size: {
-        sm: "h-9 px-4 rounded-sm",
-        md: "h-11 px-6 rounded-sm",
-        lg: "h-12 px-8 rounded-sm text-[0.95rem]",
-        icon: "h-10 w-10 rounded-sm",
+        sm: "h-9 px-4 rounded-full text-xs",
+        md: "h-11 px-6 rounded-full",
+        lg: "h-12 px-7 rounded-full text-[0.95rem]",
+        icon: "h-10 w-10 rounded-full",
       },
     },
     defaultVariants: {

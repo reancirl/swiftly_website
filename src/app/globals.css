@@ -1,28 +1,46 @@
 @import "tailwindcss";
 
 @theme {
+  /* White primary, fresh startup green secondary, subtle gold accent */
+  --color-surface: #ffffff;
+  --color-surface-soft: #f6faf7;
+  --color-surface-muted: #ecf4ef;
+
   --color-emerald-deep: #006241;
-  --color-emerald-mid: #00754a;
-  --color-emerald-soft: #e6efe9;
-  --color-gold-base: #d4af37;
-  --color-gold-light: #f4e5a1;
-  --color-gold-dark: #b8860b;
-  --color-cream: #f8f6f0;
-  --color-ink: #1a1a1a;
-  --color-ink-muted: #4a4a4a;
+  --color-emerald-mid: #059669;
+  --color-emerald-bright: #10b981;
+  --color-emerald-soft: #e4f7ed;
 
-  --font-serif: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --color-gold-base: #c9a227;
+  --color-gold-light: #f6e9be;
+  --color-gold-dark: #997611;
+
+  --color-cream: #ffffff;
+
+  --color-ink: #0f1a15;
+  --color-ink-muted: #4d5e56;
+  --color-ink-subtle: #788880;
+  --color-border-soft: #e2ebe6;
+
+  --font-display: var(--font-display-face), var(--font-inter), system-ui, sans-serif;
   --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+  --font-serif: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --font-hand: var(--font-caveat), cursive;
 
-  --tracking-display: -0.04em;
+  --tracking-display: -0.035em;
   --tracking-tightish: -0.02em;
-  --tracking-label: 0.18em;
+  --tracking-label: 0.13em;
 }
 
 :root {
   color-scheme: light;
-  --background: #f8f6f0;
-  --foreground: #1a1a1a;
+  --background: #ffffff;
+  --foreground: #0f1a15;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 html,
@@ -39,24 +57,43 @@ body {
 }
 
 ::selection {
-  background: #d4af37;
-  color: #1a1a1a;
+  background: #bbf7d0;
+  color: #006241;
 }
 
-.font-serif {
-  font-family: var(--font-serif);
+.font-display {
+  font-family: var(--font-display);
 }
 
 .font-sans {
   font-family: var(--font-sans);
 }
 
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.font-hand {
+  font-family: var(--font-hand);
+}
+
+/* Subtle dot pattern for crisp white surfaces */
+.bg-dot-grid {
+  background-image: radial-gradient(rgba(0, 98, 65, 0.12) 1.25px, transparent 1.25px);
+  background-size: 24px 24px;
+}
+
+/* Restrained gold accent utilities */
 .gold-gradient {
-  background: linear-gradient(135deg, #d4af37 0%, #f4e5a1 50%, #b8860b 100%);
+  background: linear-gradient(135deg, #c9a227 0%, #ead384 55%, #a88318 100%);
 }
 
 .gold-gradient-text {
-  background: linear-gradient(135deg, #d4af37 0%, #f4e5a1 50%, #b8860b 100%);
+  background: linear-gradient(135deg, #b58d1b 0%, #d4af37 60%, #997611 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -64,42 +101,32 @@ body {
 }
 
 .label-eyebrow {
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
 }
 
-@keyframes step-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* Tactile startup card shadow */
+.card-playful {
+  box-shadow: 0 2px 0 0 rgba(0, 98, 65, 0.06);
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease;
 }
 
-@keyframes pop-in {
-  0% {
-    opacity: 0;
-    transform: scale(0.6);
-  }
-  60% {
-    transform: scale(1.12);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
+.card-playful:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 0 -4px rgba(16, 185, 129, 0.18), 0 18px 36px -22px rgba(0, 98, 65, 0.26);
 }
 
+/* Clean startup editorial prose for Journal & About */
 .prose-swiftly {
-  font-family: var(--font-serif);
-  font-size: 1.125rem;
-  line-height: 1.75;
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.8;
   color: var(--color-ink);
   max-width: 65ch;
 }
@@ -109,32 +136,36 @@ body {
 }
 
 .prose-swiftly h2 {
-  font-family: var(--font-serif);
-  font-size: 1.875rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.625rem;
   letter-spacing: var(--tracking-tightish);
-  margin-top: 2em;
+  margin-top: 2.25em;
   margin-bottom: 0.75em;
-  color: var(--color-emerald-deep);
+  color: var(--color-ink);
 }
 
 .prose-swiftly h3 {
-  font-family: var(--font-serif);
-  font-size: 1.375rem;
-  margin-top: 1.5em;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.25rem;
+  margin-top: 1.6em;
   margin-bottom: 0.5em;
   color: var(--color-ink);
 }
 
 .prose-swiftly a {
-  color: var(--color-emerald-mid);
+  color: var(--color-emerald-deep);
+  font-weight: 500;
   text-decoration: underline;
-  text-decoration-color: rgba(212, 175, 55, 0.5);
+  text-decoration-color: rgba(5, 150, 105, 0.35);
   text-underline-offset: 4px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
 }
 
 .prose-swiftly a:hover {
-  color: var(--color-emerald-deep);
-  text-decoration-color: var(--color-gold-base);
+  color: var(--color-emerald-mid);
+  text-decoration-color: var(--color-emerald-mid);
 }
 
 .prose-swiftly ul,
@@ -148,7 +179,7 @@ body {
 }
 
 .prose-swiftly blockquote {
-  border-left: 2px solid var(--color-gold-base);
+  border-left: 3px solid var(--color-emerald-mid);
   padding-left: 1.25em;
   font-style: italic;
   margin: 1.5em 0;
@@ -156,11 +187,57 @@ body {
 }
 
 .prose-swiftly code {
-  font-family: var(--font-mono, ui-monospace, monospace);
-  background: rgba(0, 98, 65, 0.08);
-  padding: 0.125em 0.375em;
-  border-radius: 3px;
-  font-size: 0.9em;
+  font-family: var(--font-mono);
+  background: var(--color-surface-muted);
+  color: var(--color-emerald-deep);
+  padding: 0.15em 0.4em;
+  border-radius: 6px;
+  font-size: 0.875em;
+}
+
+/* Playful startup animations */
+@keyframes fish-bob {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(-3deg);
+  }
+}
+
+@keyframes fish-dash {
+  0% {
+    transform: translateX(0) rotate(0deg) scale(1);
+  }
+  35% {
+    transform: translateX(12px) rotate(-6deg) scale(1.12);
+  }
+  70% {
+    transform: translateX(-3px) rotate(3deg) scale(0.96);
+  }
+  100% {
+    transform: translateX(0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(-2deg);
+  }
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
 }
 
 @keyframes fade-up {
@@ -175,79 +252,38 @@ body {
 }
 
 .fade-up {
-  animation: fade-up 0.7s ease-out both;
-}
-
-/* ------------------------------------------------------------------ */
-/* Engagement-model motifs — playful hover, respectful of reduced motion */
-/* ------------------------------------------------------------------ */
-
-.motif-dot,
-.motif-active,
-.motif-core {
-  transform-box: fill-box;
-  transform-origin: center;
+  animation: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes motif-travel {
-    0% {
-      transform: translate(0, 0);
-      opacity: 1;
-    }
-    80% {
-      opacity: 1;
-    }
-    100% {
-      transform: translate(92px, -14px);
-      opacity: 0;
-    }
+  .animate-fish-bob {
+    animation: fish-bob 3s ease-in-out infinite;
   }
 
-  @keyframes motif-pulse {
-    0%,
-    100% {
-      transform: scale(1);
-    }
-    50% {
-      transform: scale(1.12);
-    }
+  .animate-fish-dash {
+    animation: fish-dash 0.55s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  @keyframes motif-rise {
-    0%,
-    100% {
-      transform: scaleY(1);
-    }
-    50% {
-      transform: scaleY(1.14);
-    }
+  .animate-float-slow {
+    animation: float-slow 4.8s ease-in-out infinite;
   }
 
-  .group:hover .motif-dot {
-    animation: motif-travel 1.6s ease-in-out infinite;
+  .animate-marquee {
+    animation: marquee-scroll 38s linear infinite;
+    will-change: transform;
   }
 
-  .group:hover .motif-core {
-    animation: motif-pulse 1.4s ease-in-out infinite;
+  .animate-showcase {
+    animation: marquee-scroll 46s linear infinite;
+    will-change: transform;
   }
 
-  .group:hover .motif-active {
-    transform-origin: bottom center;
-    animation: motif-rise 1.4s ease-in-out infinite;
+  .marquee-wrap {
+    contain: layout style paint;
   }
-}
 
-/* A restrained gold underline that sweeps in on hover/focus. */
-.link-sweep {
-  background-image: linear-gradient(90deg, #d4af37, #f4e5a1);
-  background-repeat: no-repeat;
-  background-position: 0 100%;
-  background-size: 0% 1.5px;
-  transition: background-size 0.4s ease;
-}
-
-.link-sweep:hover,
-.link-sweep:focus-visible {
-  background-size: 100% 1.5px;
+  .marquee-wrap:hover .animate-marquee,
+  .marquee-wrap:hover .animate-showcase {
+    animation-play-state: paused;
+  }
 }

@@ -1,88 +1,177 @@
-import { ArrowRight } from "lucide-react";
+import Image from "next/image";
+import { ArrowRight, Sparkles } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { Button } from "@/components/ui/Button";
-import { GoldDivider } from "@/components/brand/GoldDivider";
-import { VerseBlock } from "@/components/brand/VerseBlock";
 import { FishIcon } from "@/components/brand/FishIcon";
-import { HeroAnimation } from "@/components/brand/HeroAnimation";
-import { HeroVisual } from "@/components/brand/HeroVisual";
+import { HeroShowcase } from "@/components/sections/HeroShowcase";
+import { SITE } from "@/lib/utils";
+
+const CREW_AVATARS = [
+  { name: "Reancirl", src: "/images/team/reancirl-balaba-v2.jpg" },
+  { name: "Chermae", src: "/images/team/chermae-balaba.jpg" },
+  { name: "Dean Mark", src: "/images/team/dean-mark-belano.jpg" },
+  { name: "Grant Gil", src: "/images/team/grant-gil-villareal.jpg" },
+  { name: "Luigie", src: "/images/team/luigie-cyril-francis-posod.jpg" },
+];
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden bg-emerald-deep text-cream">
-      {/* Decorative fish silhouette */}
+    <section className="relative overflow-hidden bg-white">
+      {/* Pure radial-gradient mint wash — zero GPU blur() cost */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-16 -left-16 opacity-[0.06]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_38%_at_50%_0%,rgba(228,247,237,0.75),transparent_70%)]"
+      />
+
+      {/* Centered playful headline block */}
+      <Container
+        size="xl"
+        as="div"
+        className="relative pt-10 pb-6 md:pt-16 md:pb-8 text-center"
       >
-        <FishIcon size={380} color="current" className="text-cream" />
-      </div>
+        {/* Top startup pill */}
+        <div className="inline-flex items-center gap-2.5 rounded-full border border-border-soft bg-white px-3.5 py-1.5 shadow-xs">
+          <FishIcon color="brand" size={18} />
+          <span className="text-xs font-semibold text-ink">
+            Small crew · Big builds
+          </span>
+          <span
+            aria-hidden="true"
+            className="h-1.5 w-1.5 rounded-full bg-gold-base"
+          />
+          <span className="font-mono text-[0.68rem] text-ink-subtle">
+            Iligan City, PH
+          </span>
+        </div>
 
-      <HeroAnimation />
-
-      <Container size="xl" as="div" className="relative pt-16 md:pt-24 pb-16 md:pb-24">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <div className="lg:col-span-7">
-            <p data-hero-anim className="label-eyebrow text-gold-light">
-              Software engineering studio · Philippines
-            </p>
-            <h1
-              data-hero-anim
-              className="mt-6 font-serif text-[2.75rem] sm:text-5xl md:text-6xl lg:text-[4.75rem] leading-[1.02] tracking-display text-cream"
-            >
-              Engineering that moves
-              <br />
-              your business{" "}
-              <span className="italic gold-gradient-text">forward.</span>
-            </h1>
-            <p
-              data-hero-anim
-              className="mt-8 max-w-xl text-lg md:text-xl leading-relaxed text-cream/80"
-            >
-              Thoughtful software, built swiftly — AI-assisted workflows, expert
-              engineering judgment, and a focus on what actually matters.
-            </p>
-
-            <div
-              data-hero-anim
-              className="mt-10 flex flex-wrap items-center gap-4"
-            >
-              <Button href="/services" variant="gold" size="lg">
-                Explore what we do
-                <ArrowRight size={16} />
-              </Button>
-              <Button
-                href="/contact"
-                variant="link"
-                size="lg"
-                className="text-cream hover:text-gold-light"
+        {/* Headline + playful Pixzel-style handwritten doodle arrow */}
+        <div className="relative mx-auto mt-6 max-w-4xl">
+          <h1 className="font-display font-extrabold text-[2.4rem] sm:text-5xl md:text-[3.75rem] leading-[1.04] tracking-display text-ink">
+            At the forefront of tech,
+            <br />
+            creating{" "}
+            <span className="relative inline-block text-emerald-deep">
+              opportunities
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 280 14"
+                fill="none"
+                className="absolute -bottom-1.5 left-0 w-full h-3 overflow-visible"
+                preserveAspectRatio="none"
               >
-                Let&rsquo;s build something
-                <ArrowRight size={16} />
-              </Button>
-            </div>
+                <path
+                  d="M4 10.5C72 3 196 2 276 8.5"
+                  stroke="#10B981"
+                  strokeWidth="4.5"
+                  strokeLinecap="round"
+                />
+                <path
+                  d="M210 9.5C236 8.5 258 8 275 9"
+                  stroke="#C9A227"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  strokeOpacity="0.85"
+                />
+              </svg>
+            </span>
+            .
+          </h1>
 
-            <p data-hero-anim className="mt-8 text-sm text-cream/70">
-              Three ways to work with us ·{" "}
-              <span className="text-gold-light">Custom builds</span>,{" "}
-              <span className="text-gold-light">a monthly subscription</span>,
-              and{" "}
-              <span className="text-gold-light">forward deployed engineering</span>
-              .
-            </p>
-          </div>
-
-          <div data-hero-anim className="lg:col-span-5">
-            <HeroVisual
-              variant="dark"
-              className="mx-auto w-full max-w-md lg:max-w-none"
-            />
+          {/* Playful handwritten annotation pointing into the showcase */}
+          <div
+            aria-hidden="true"
+            className="hidden lg:flex flex-col items-center absolute -right-4 xl:right-2 top-6 rotate-6 select-none pointer-events-none"
+          >
+            <span className="font-hand text-xl font-semibold text-ink-muted leading-tight">
+              Tap any build
+              <br />
+              to peek inside
+            </span>
+            <svg
+              width="52"
+              height="38"
+              viewBox="0 0 52 38"
+              fill="none"
+              className="mt-0.5 text-emerald-mid"
+            >
+              <path
+                d="M6 4C22 6 34 15 41 33"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+              <path
+                d="M32 29L41.5 34L44 23.5"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
           </div>
         </div>
 
-        <div className="mt-14 md:mt-16">
-          <GoldDivider width="medium" />
-          <VerseBlock variant="emerald" size="sm" className="mt-6" />
+        <p className="mx-auto mt-5 max-w-2xl text-base sm:text-lg leading-relaxed text-ink-muted">
+          <span className="font-semibold text-ink">
+            For the Glory of God.
+          </span>{" "}
+          Products, ERPs, web apps, storefronts &amp; tools crafted swiftly by a
+          small builder crew.
+        </p>
+      </Container>
+
+      {/* Full-width Pixzel-inspired visual showcase carousel */}
+      <div className="relative">
+        <HeroShowcase />
+      </div>
+
+      {/* Bottom trust pill + CTAs + quiet verse */}
+      <Container
+        size="xl"
+        as="div"
+        className="relative pt-6 pb-14 md:pt-8 md:pb-20 text-center"
+      >
+        <div className="flex flex-col items-center gap-5">
+          {/* Real crew avatar stack + warm trust pill */}
+          <div className="inline-flex flex-wrap items-center justify-center gap-3 rounded-full border border-border-soft bg-surface-soft px-4 py-2 shadow-2xs">
+            <div className="flex -space-x-2">
+              {CREW_AVATARS.map((member) => (
+                <span
+                  key={member.name}
+                  className="relative inline-block h-7 w-7 overflow-hidden rounded-full ring-2 ring-white bg-emerald-soft"
+                >
+                  <Image
+                    src={member.src}
+                    alt={member.name}
+                    fill
+                    sizes="28px"
+                    className="object-cover object-[50%_25%]"
+                  />
+                </span>
+              ))}
+            </div>
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink">
+              <Sparkles size={13} className="text-gold-base" aria-hidden="true" />
+              17+ live builds shipped across US, AU, PH &amp; beyond
+            </span>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-3.5">
+            <Button href="#projects" variant="primary" size="lg">
+              Explore all projects
+              <ArrowRight size={16} />
+            </Button>
+            <Button href="#products" variant="outline" size="lg">
+              Products &amp; tools
+            </Button>
+          </div>
+
+          <p className="mt-2 max-w-xl font-serif italic text-xs sm:text-sm text-ink-muted leading-relaxed">
+            “{SITE.verse.text}”
+            <span className="ml-2 not-italic font-mono text-[0.68rem] uppercase tracking-[0.14em] text-gold-dark">
+              — {SITE.verse.reference}
+            </span>
+          </p>
         </div>
       </Container>
     </section>

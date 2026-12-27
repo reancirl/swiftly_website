@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Container } from "@/components/layout/Container";
-import { GoldDivider } from "@/components/brand/GoldDivider";
 import { VerseBlock } from "@/components/brand/VerseBlock";
+import { FishIcon } from "@/components/brand/FishIcon";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CTABand } from "@/components/sections/CTABand";
 import { SITE } from "@/lib/utils";
 
-const title = "About — the studio behind Swiftlyph";
+const title = "About — the builders behind Swiftlyph";
 const description =
-  "Swiftly is an expert-led software engineering studio in Iligan, Philippines. We build, improve, and scale software through custom projects, a monthly development subscription, and forward deployed engineering — AI-assisted, human-led, and focused on what matters.";
+  "At the forefront of technology, creating opportunities for the Glory of God. Meet the small crew of builders behind Swiftlyph in Iligan City, Philippines.";
 
 export const metadata: Metadata = {
   title,
@@ -38,10 +38,8 @@ const breadcrumbSchema = {
 
 type TeamMember = {
   name: string;
-  /** Faith name; optional. */
   spiritualName?: string;
   position: string;
-  /** Path under /public, e.g. "/images/team/reancirl.jpg". Optional — falls back to initials. */
   image?: string;
 };
 
@@ -94,115 +92,112 @@ const teamMembers: TeamMember[] = [
   },
 ];
 
+const values = [
+  {
+    title: "Small crew, real ownership",
+    body: "2–10 builders based in Iligan City — no layers, no handoffs. The people you chat with are the ones writing the code.",
+  },
+  {
+    title: "Create real opportunities",
+    body: "We use development, SEO, content, and emerging tech to build digital products that genuinely open doors for people and businesses.",
+  },
+  {
+    title: "For the Glory of God",
+    body: "Our work is rooted in faith, honesty, and excellence — doing small things faithfully so big things can happen swiftly.",
+  },
+];
+
 export default function AboutPage() {
   return (
     <>
       <JsonLd data={breadcrumbSchema} id="about-breadcrumb" />
 
       {/* Hero */}
-      <section className="pt-20 md:pt-28 pb-12">
-        <Container size="lg">
-          <p className="label-eyebrow gold-gradient-text">About</p>
-          <h1 className="mt-6 font-serif text-5xl md:text-7xl lg:text-8xl tracking-display text-emerald-deep leading-[1]">
-            We are <span className="italic gold-gradient-text">swiftly.</span>
-          </h1>
-          <GoldDivider width="medium" className="mt-12" />
-        </Container>
-      </section>
+      <section className="pt-14 md:pt-20 pb-12 bg-white">
+        <Container size="xl">
+          <div className="max-w-3xl">
+            <span className="inline-flex items-center gap-2 rounded-full bg-emerald-soft px-3.5 py-1 font-mono text-[0.7rem] font-medium uppercase tracking-[0.14em] text-emerald-deep">
+              <FishIcon color="brand" size={16} />
+              About the crew
+            </span>
+            <h1 className="mt-5 font-display font-extrabold text-4xl md:text-6xl tracking-display text-ink leading-[1.05]">
+              At the forefront of tech,{" "}
+              <span className="text-emerald-deep">
+                creating opportunities.
+              </span>
+            </h1>
+            <p className="mt-6 text-base md:text-lg text-ink-muted leading-relaxed">
+              We&rsquo;re a small, tight-knit crew out of Brgy. Kiwalan, Iligan
+              City, Philippines. We build software, products, storefronts, and
+              emerging-tech tools to open new opportunities — and above all, for
+              the Glory of God.
+            </p>
+          </div>
 
-      {/* Story */}
-      <section className="py-12 md:py-20">
-        <Container size="sm">
-          <div className="prose-swiftly">
-            <p>
-              Swiftly began as a quiet idea: that a small, expert team — really
-              small — could do excellent engineering work, the kind that
-              compounds, if it had the patience to do it well and the discipline
-              to ship it on time.
-            </p>
-            <p>
-              We are a software engineering studio based in Iligan, Philippines,
-              working with founders and product teams around the world. We help
-              businesses build, improve, integrate, and scale software — and we
-              offer three ways to do it: a custom build, a monthly development
-              subscription, or embedded forward deployed engineering.
-            </p>
-            <h2>What we believe</h2>
-            <p>
-              Great software solves a real problem without unnecessary
-              complexity. So we build only what matters, make thoughtful
-              technical decisions, and treat marketing sites and products alike
-              as real software: clean architecture, honest testing, performance
-              that holds up. We hold that standard no matter how you engage us.
-            </p>
-            <h2>Swiftly, not recklessly</h2>
-            <p>
-              Speed matters, but it should never come at the expense of quality
-              or sound engineering judgment. &ldquo;Swiftly&rdquo; means
-              disciplined, thoughtful progress — momentum with intent. We lean
-              on AI across requirements, implementation, and testing to move
-              efficiently, while experienced engineers stay accountable for
-              architecture, review, and everything we ship.
-            </p>
-            <h2>How we work</h2>
-            <p>
-              The studio is small and expert by design, with a trusted bench we
-              bring in as the work requires. Requests, priorities, and progress
-              flow through a workflow platform we are building ourselves, rather
-              than a generic board bolted on. Whether you hire us for a scoped
-              project, subscribe for continuous development, or embed an engineer
-              with your team, the same people are on the work from start to
-              finish — no junior handoff, no translation layer.
-            </p>
+          <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-5">
+            {values.map((item, i) => (
+              <div
+                key={item.title}
+                className="card-playful rounded-3xl border-2 border-border-soft bg-surface-soft p-6 hover:border-emerald-mid/40"
+              >
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-emerald-soft font-mono text-xs font-semibold text-emerald-deep">
+                  0{i + 1}
+                </span>
+                <h2 className="mt-4 font-display font-bold text-lg text-ink">
+                  {item.title}
+                </h2>
+                <p className="mt-2 text-sm text-ink-muted leading-relaxed">
+                  {item.body}
+                </p>
+              </div>
+            ))}
           </div>
         </Container>
       </section>
 
-      {/* Verse — full bleed emerald */}
+      {/* Verse — warm card with subtle gold */}
       <section
         aria-label="Isaiah 60:22"
-        className="bg-emerald-deep text-cream py-24 md:py-32"
+        className="py-12 md:py-16 bg-surface-soft border-y border-border-soft"
       >
-        <Container size="md">
-          <p className="label-eyebrow text-gold-light">Our foundation</p>
-          <p className="mt-8 font-serif italic text-3xl md:text-5xl lg:text-6xl text-cream leading-[1.15] tracking-tightish max-w-4xl">
-            “{SITE.verse.text}”
-          </p>
-          <p className="mt-10 label-eyebrow text-gold-light">
-            — {SITE.verse.reference}
-          </p>
-          <p className="mt-12 max-w-2xl text-cream/85 leading-relaxed">
-            We took the studio&rsquo;s name from this verse. We hold it as a working
-            philosophy — that disciplined, patient work compounds, and that
-            there is a season for ambitious things to happen swiftly. It is the
-            posture, not the pitch.
-          </p>
+        <Container size="lg">
+          <div className="rounded-3xl border-2 border-border-soft bg-white p-8 md:p-12 shadow-xs">
+            <span className="inline-flex items-center gap-2 rounded-full border border-gold-base/35 bg-gold-light/30 px-3 py-1 font-mono text-[0.7rem] font-medium uppercase tracking-[0.14em] text-gold-dark">
+              Why 6022 · Where our name comes from
+            </span>
+            <VerseBlock size="lg" className="mt-6" />
+            <p className="mt-6 max-w-2xl text-sm md:text-base text-ink-muted leading-relaxed">
+              We took the name Swiftly from this verse. We hold it as a joyful
+              working posture — that small, faithful builds compound, and in its
+              time ambitious things happen swiftly.
+            </p>
+          </div>
         </Container>
       </section>
 
       {/* Team */}
       <section
         aria-labelledby="team-heading"
-        className="py-20 md:py-28 border-t border-gold-base/20"
+        className="py-16 md:py-24 bg-white"
       >
         <Container size="xl">
           <div className="max-w-2xl">
-            <p className="label-eyebrow gold-gradient-text">The team</p>
+            <span className="inline-flex items-center gap-2 rounded-full bg-emerald-soft px-3.5 py-1 font-mono text-[0.7rem] font-medium uppercase tracking-[0.14em] text-emerald-deep">
+              The people
+            </span>
             <h2
               id="team-heading"
-              className="mt-4 font-serif text-3xl md:text-5xl tracking-display text-emerald-deep leading-[1.1]"
+              className="mt-4 font-display font-extrabold text-3xl md:text-4xl tracking-display text-ink leading-[1.1]"
             >
-              Expert people, on every project.
+              Meet the builders.
             </h2>
-            <p className="mt-6 text-ink-muted leading-relaxed">
-              The studio is small on purpose — an expert core with a trusted
-              bench of engineers we bring in as the work requires. Every
-              engagement is led by a Swiftly principal from first request to
-              delivery.
+            <p className="mt-3 text-base text-ink-muted leading-relaxed">
+              The humans behind the commits, shipping out of Iligan City with
+              founders and teams around the globe.
             </p>
           </div>
 
-          <ul className="mt-14 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+          <ul className="mt-10 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
             {teamMembers.map((member) => {
               const initials = member.name
                 .split(" ")
@@ -212,33 +207,33 @@ export default function AboutPage() {
               return (
                 <li
                   key={member.name}
-                  className="border border-gold-base/30 rounded-sm overflow-hidden bg-cream"
+                  className="card-playful group rounded-3xl border-2 border-border-soft overflow-hidden bg-white hover:border-emerald-mid/45"
                 >
-                  <div className="relative aspect-[4/5] bg-emerald-soft border-b border-gold-base/30 flex items-center justify-center">
+                  <div className="relative aspect-[4/5] bg-surface-soft border-b border-border-soft flex items-center justify-center overflow-hidden">
                     {member.image ? (
                       <Image
                         src={member.image}
                         alt={member.name}
                         fill
                         sizes="(max-width: 768px) 50vw, 25vw"
-                        className="object-cover object-[50%_30%]"
+                        className="object-cover object-[50%_30%] transition-transform duration-500 group-hover:scale-[1.04]"
                       />
                     ) : (
-                      <span className="font-serif text-5xl gold-gradient-text">
+                      <span className="font-display font-bold text-4xl text-emerald-deep">
                         {initials}
+                      </span>
+                    )}
+                    {member.spiritualName && (
+                      <span className="absolute left-3 bottom-3 rounded-full bg-white/95 border border-gold-base/35 px-2.5 py-0.5 font-serif italic text-[0.72rem] text-gold-dark shadow-xs">
+                        &ldquo;{member.spiritualName}&rdquo;
                       </span>
                     )}
                   </div>
                   <div className="p-4">
-                    <h3 className="font-serif text-lg text-emerald-deep tracking-tightish leading-tight">
+                    <h3 className="font-display font-bold text-base text-ink leading-tight">
                       {member.name}
                     </h3>
-                    {member.spiritualName && (
-                      <p className="mt-1 font-serif italic text-sm text-emerald-mid">
-                        &ldquo;{member.spiritualName}&rdquo;
-                      </p>
-                    )}
-                    <p className="mt-2 text-[0.65rem] font-medium uppercase tracking-[0.15em] text-emerald-mid">
+                    <p className="mt-1.5 font-mono text-[0.65rem] uppercase tracking-[0.12em] text-emerald-mid">
                       {member.position}
                     </p>
                   </div>
@@ -246,10 +241,6 @@ export default function AboutPage() {
               );
             })}
           </ul>
-
-          <div className="mt-20">
-            <VerseBlock size="sm" align="center" className="mx-auto" />
-          </div>
         </Container>
       </section>
 

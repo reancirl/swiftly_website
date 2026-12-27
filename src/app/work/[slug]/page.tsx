@@ -5,7 +5,6 @@ import Link from "next/link";
 import { ArrowRight, ArrowLeft, ExternalLink } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { Button } from "@/components/ui/Button";
-import { GoldDivider } from "@/components/brand/GoldDivider";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CTABand } from "@/components/sections/CTABand";
 import { caseStudies } from "@/lib/content";
@@ -73,7 +72,7 @@ export default async function CaseStudyPage({
       {
         "@type": "ListItem",
         position: 2,
-        name: "Work",
+        name: "Projects",
         item: `${SITE.url}/work`,
       },
       {
@@ -109,40 +108,41 @@ export default async function CaseStudyPage({
       <JsonLd data={breadcrumbSchema} id="case-breadcrumb" />
       <JsonLd data={articleSchema} id="case-article" />
 
-      <article>
+      <article className="bg-white">
         {/* Header */}
-        <section className="pt-16 md:pt-24 pb-10 md:pb-16">
+        <section className="pt-12 md:pt-18 pb-10 md:pb-12">
           <Container size="lg">
             <Link
               href="/work"
-              className="inline-flex items-center gap-2 text-sm text-emerald-mid hover:text-emerald-deep"
+              className="inline-flex items-center gap-2 rounded-full border border-border-soft bg-surface-soft px-3.5 py-1.5 text-xs font-semibold text-ink-muted hover:border-emerald-mid/40 hover:text-emerald-deep transition-colors"
             >
-              <ArrowLeft size={14} />
-              All Work
+              <ArrowLeft size={13} />
+              All projects
             </Link>
-            <p className="mt-8 label-eyebrow gold-gradient-text">
+
+            <p className="mt-7 font-mono text-xs uppercase tracking-[0.14em] text-emerald-mid">
               {study.type}
             </p>
-            <h1 className="mt-4 font-serif text-4xl md:text-6xl lg:text-[4.25rem] tracking-display text-emerald-deep leading-[1.05] max-w-4xl">
+            <h1 className="mt-3 font-display font-extrabold text-3xl sm:text-5xl tracking-display text-ink leading-[1.08] max-w-4xl">
               {study.title}
             </h1>
-            <p className="mt-6 max-w-2xl text-lg md:text-xl text-ink-muted leading-relaxed">
+            <p className="mt-5 max-w-2xl text-base md:text-lg text-ink-muted leading-relaxed">
               {study.brief}
             </p>
           </Container>
         </section>
 
         {/* Cover */}
-        <section className="pb-16 md:pb-24">
+        <section className="pb-12 md:pb-16">
           <Container size="xl">
             <div
               className={cn(
-                "relative aspect-[16/10] rounded-sm border border-gold-base/30 overflow-hidden",
+                "relative aspect-[16/10] rounded-3xl border border-border-soft overflow-hidden shadow-[0_24px_60px_-36px_rgba(16,25,21,0.18)]",
                 containedCover
                   ? lightCover
                     ? "bg-white"
-                    : "bg-[#050914]"
-                  : "bg-emerald-soft",
+                    : "bg-[#0B1410]"
+                  : "bg-surface-soft",
               )}
             >
               <Image
@@ -151,71 +151,83 @@ export default async function CaseStudyPage({
                 fill
                 priority
                 sizes="(max-width: 1280px) 100vw, 1280px"
-                className={containedCover ? "object-contain p-16 md:p-24" : "object-cover"}
+                className={
+                  containedCover
+                    ? "object-contain p-12 md:p-20"
+                    : "object-cover"
+                }
               />
             </div>
           </Container>
         </section>
 
         {/* Body */}
-        <section className="pb-16 md:pb-24">
+        <section className="pb-14 md:pb-20">
           <Container size="lg">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-              <div className="lg:col-span-8">
-                <h2 className="font-serif text-2xl md:text-3xl text-emerald-deep tracking-tightish">
-                  The Challenge
-                </h2>
-                <GoldDivider width="short" className="mt-3" />
-                <p className="mt-6 text-lg leading-relaxed text-ink prose-swiftly">
-                  {study.challenge}
-                </p>
+              <div className="lg:col-span-8 space-y-12">
+                <div>
+                  <h2 className="font-display font-bold text-2xl text-ink tracking-tightish">
+                    The Challenge
+                  </h2>
+                  <p className="mt-4 text-base md:text-lg leading-relaxed text-ink-muted">
+                    {study.challenge}
+                  </p>
+                </div>
 
-                <h2 className="mt-16 font-serif text-2xl md:text-3xl text-emerald-deep tracking-tightish">
-                  The Approach
-                </h2>
-                <GoldDivider width="short" className="mt-3" />
-                <ol className="mt-6 space-y-5 list-none">
-                  {study.approach.map((step, i) => (
-                    <li key={i} className="grid grid-cols-[auto_1fr] gap-5">
-                      <span className="font-serif text-xl gold-gradient-text leading-none">
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
-                      <p className="text-ink leading-relaxed">{step}</p>
-                    </li>
-                  ))}
-                </ol>
+                <div>
+                  <h2 className="font-display font-bold text-2xl text-ink tracking-tightish">
+                    What We Built
+                  </h2>
+                  <ol className="mt-5 space-y-4 list-none">
+                    {study.approach.map((step, i) => (
+                      <li
+                        key={i}
+                        className="grid grid-cols-[auto_1fr] gap-4 rounded-2xl border border-border-soft bg-surface-soft/70 p-4 md:p-5"
+                      >
+                        <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-emerald-soft font-mono text-xs font-semibold text-emerald-deep">
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
+                        <p className="text-sm md:text-base text-ink leading-relaxed">
+                          {step}
+                        </p>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
 
-                <h2 className="mt-16 font-serif text-2xl md:text-3xl text-emerald-deep tracking-tightish">
-                  The Outcome
-                </h2>
-                <GoldDivider width="short" className="mt-3" />
-                <p className="mt-6 text-lg leading-relaxed text-ink">
-                  {study.outcomeBody}
-                </p>
+                <div>
+                  <h2 className="font-display font-bold text-2xl text-ink tracking-tightish">
+                    The Outcome
+                  </h2>
+                  <p className="mt-4 text-base md:text-lg leading-relaxed text-ink-muted">
+                    {study.outcomeBody}
+                  </p>
 
-                <dl className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  {study.stats.map((stat) => (
-                    <div
-                      key={stat.label}
-                      className="border border-gold-base/30 rounded-sm p-6 bg-cream"
-                    >
-                      <dt className="label-eyebrow text-emerald-mid">
-                        {stat.label}
-                      </dt>
-                      <dd className="mt-3 font-serif text-2xl text-emerald-deep tracking-tightish">
-                        {stat.value}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
+                  <dl className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    {study.stats.map((stat) => (
+                      <div
+                        key={stat.label}
+                        className="rounded-2xl border border-border-soft bg-surface-soft p-5"
+                      >
+                        <dt className="label-eyebrow text-ink-subtle">
+                          {stat.label}
+                        </dt>
+                        <dd className="mt-2 font-display font-bold text-xl text-emerald-deep tracking-tightish">
+                          {stat.value}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
 
                 {study.testimonial && (
-                  <figure className="mt-16 border-l-2 border-gold-base pl-6 md:pl-8 max-w-2xl">
-                    <blockquote className="font-serif italic text-xl md:text-2xl text-ink leading-snug">
+                  <figure className="rounded-2xl border border-emerald-deep/15 bg-emerald-soft/45 p-6 md:p-8">
+                    <blockquote className="font-serif italic text-xl text-ink leading-snug">
                       “{study.testimonial.quote}”
                     </blockquote>
-                    <figcaption className="mt-5">
-                      <span className="font-medium text-emerald-deep">
+                    <figcaption className="mt-4 text-sm">
+                      <span className="font-semibold text-emerald-deep">
                         {study.testimonial.author}
                       </span>
                       <span className="text-ink-muted">
@@ -227,24 +239,22 @@ export default async function CaseStudyPage({
                 )}
               </div>
 
-              <aside className="lg:col-span-4 lg:sticky lg:top-28 self-start">
-                <div className="border border-gold-base/30 rounded-sm p-6 bg-cream">
-                  <h3 className="label-eyebrow text-emerald-mid">Client</h3>
-                  <p className="mt-2 font-serif text-lg text-emerald-deep">
+              <aside className="lg:col-span-4 lg:sticky lg:top-24 self-start">
+                <div className="rounded-2xl border border-border-soft bg-surface-soft p-6">
+                  <h3 className="label-eyebrow text-ink-subtle">Company</h3>
+                  <p className="mt-1.5 font-display font-bold text-lg text-ink">
                     {study.client}
                   </p>
 
-                  <h3 className="mt-6 label-eyebrow text-emerald-mid">
-                    Engagement
-                  </h3>
-                  <p className="mt-2 text-sm text-ink-muted">{study.type}</p>
+                  <h3 className="mt-6 label-eyebrow text-ink-subtle">Focus</h3>
+                  <p className="mt-1.5 text-sm text-ink-muted">{study.type}</p>
 
-                  <h3 className="mt-6 label-eyebrow text-emerald-mid">Stack</h3>
-                  <ul className="mt-3 flex flex-wrap gap-2">
+                  <h3 className="mt-6 label-eyebrow text-ink-subtle">Stack</h3>
+                  <ul className="mt-2.5 flex flex-wrap gap-1.5">
                     {study.stack.map((s) => (
                       <li
                         key={s}
-                        className="text-xs uppercase tracking-[0.15em] px-3 py-1.5 border border-gold-base/40 rounded-sm text-emerald-deep"
+                        className="rounded-full border border-border-soft bg-white px-3 py-1 text-xs font-medium text-ink-muted"
                       >
                         {s}
                       </li>
@@ -258,9 +268,9 @@ export default async function CaseStudyPage({
                       rel="noopener noreferrer"
                       variant="primary"
                       size="md"
-                      className="mt-8 w-full"
+                      className="mt-7 w-full"
                     >
-                      Visit website
+                      Visit live site
                       <ExternalLink size={14} />
                     </Button>
                   )}
@@ -270,26 +280,26 @@ export default async function CaseStudyPage({
           </Container>
         </section>
 
-        {/* Next case study */}
+        {/* Next project */}
         {next && next.slug !== study.slug && (
-          <section className="border-t border-gold-base/30 py-16 md:py-20">
+          <section className="border-t border-border-soft py-12 md:py-16 bg-surface-soft/50">
             <Container size="lg">
-              <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+              <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
                 <div>
-                  <p className="label-eyebrow gold-gradient-text">
-                    Next Case Study
-                  </p>
-                  <h2 className="mt-3 font-serif text-2xl md:text-4xl text-emerald-deep tracking-display max-w-xl leading-[1.15]">
+                  <p className="label-eyebrow text-emerald-mid">Next project</p>
+                  <h2 className="mt-2 font-display font-bold text-2xl md:text-3xl text-ink tracking-tightish max-w-xl leading-snug">
                     {next.title}
                   </h2>
                 </div>
-                <Link
+                <Button
                   href={`/work/${next.slug}`}
-                  className="inline-flex items-center gap-2 text-emerald-deep font-medium hover:text-emerald-mid border-b border-gold-base/60 hover:border-gold-base pb-1 transition self-start md:self-end"
+                  variant="outline"
+                  size="md"
+                  className="self-start md:self-center shrink-0"
                 >
-                  Read {next.client}
+                  View {next.client}
                   <ArrowRight size={14} />
-                </Link>
+                </Button>
               </div>
             </Container>
           </section>

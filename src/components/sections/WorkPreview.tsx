@@ -1,43 +1,138 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/layout/Container";
-import { Reveal } from "@/components/brand/Reveal";
+import { Button } from "@/components/ui/Button";
 import { CaseStudyCard } from "./CaseStudyCard";
-import { caseStudies } from "@/lib/content";
+import {
+  caseStudies,
+  getProjectCategory,
+  type ProjectCategory,
+} from "@/lib/content";
+import { cn } from "@/lib/utils";
+
+type FilterId = "all" | ProjectCategory;
+
+const FILTERS: { id: FilterId; label: string }[] = [
+  { id: "all", label: "All projects" },
+  { id: "apps", label: "Apps & ERPs" },
+  { id: "commerce", label: "Storefronts" },
+  { id: "web", label: "Web & Publishing" },
+];
 
 export function WorkPreview() {
+  const [filter, setFilter] = useState<FilterId>("all");
+  const [expanded, setExpanded] = useState(false);
+
   if (caseStudies.length === 0) return null;
+
+  const filtered =
+    filter === "all"
+      ? caseStudies
+      : caseStudies.filter((s) => getProjectCategory(s) === filter);
+
+  const visible = expanded ? filtered : filtered.slice(0, 6);
+  const hasMore = filtered.length > 6;
 
   return (
     <section
+      id="projects"
       aria-labelledby="work-heading"
-      className="py-20 md:py-28 border-t border-gold-base/20"
+      className="scroll-mt-20 py-16 md:py-24 bg-white"
     >
       <Container size="xl">
-        <div className="flex items-end justify-between gap-6 mb-10">
-          <div>
-            <p className="label-eyebrow gold-gradient-text">Our work</p>
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-2xl">
+            <span className="inline-flex items-center gap-2 rounded-full bg-emerald-soft px-3 py-1 font-mono text-[0.7rem] font-medium uppercase tracking-[0.14em] text-emerald-deep">
+              Projects
+            </span>
             <h2
               id="work-heading"
-              className="mt-4 font-serif text-3xl md:text-5xl tracking-display text-emerald-deep leading-[1.1]"
+              className="mt-4 font-display text-3xl md:text-4xl font-extrabold tracking-display text-ink leading-[1.1]"
             >
-              Real engagements, honestly scoped.
+              Real software we&rsquo;ve shipped.
             </h2>
+            <p className="mt-3 text-base text-ink-muted leading-relaxed">
+              ERPs, internal ops tools, lending platforms, marketplaces, and
+              online stores built alongside founders and teams.
+            </p>
           </div>
+
           <Link
             href="/work"
-            className="hidden sm:inline-flex items-center gap-2 text-sm font-medium text-emerald-deep hover:text-emerald-mid"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-deep hover:text-emerald-mid transition-colors self-start md:self-end"
           >
-            All case studies
-            <ArrowRight size={14} />
+            Full project archive ({caseStudies.length})
+            <ArrowRight size={15} />
           </Link>
         </div>
 
-        <Reveal stagger={0.08} className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {caseStudies.map((study) => (
+        {/* Clean playful filter pills */}
+        <div
+          role="tablist"
+          aria-label="Filter projects"
+          className="mt-8 flex flex-wrap items-center gap-2"
+        >
+          {FILTERS.map((tab) => {
+            const active = filter === tab.id;
+            const count =
+              tab.id === "all"
+                ? caseStudies.length
+                : caseStudies.filter((s) => getProjectCategory(s) === tab.id)
+                    .length;
+
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => {
+                  setFilter(tab.id);
+                  setExpanded(false);
+                }}
+                className={cn(
+                  "inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-all duration-200 cursor-pointer",
+                  active
+                    ? "bg-emerald-deep text-white shadow-xs"
+                    : "bg-surface-soft text-ink-muted border border-border-soft hover:border-emerald-mid/40 hover:text-emerald-deep",
+                )}
+              >
+                <span>{tab.label}</span>
+                <span
+                  className={cn(
+                    "font-mono text-[0.68rem]",
+                    active ? "text-emerald-soft" : "text-ink-subtle",
+                  )}
+                >
+                  {count}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {visible.map((study) => (
             <CaseStudyCard key={study.slug} study={study} />
           ))}
-        </Reveal>
+        </div>
+
+        {hasMore && (
+          <div className="mt-10 flex justify-center">
+            <Button
+              variant="outline"
+              size="md"
+              onClick={() => setExpanded((v) => !v)}
+            >
+              {expanded
+                ? "Show fewer projects"
+                : `Show all ${filtered.length} projects`}
+            </Button>
+          </div>
+        )}
       </Container>
     </section>
   );

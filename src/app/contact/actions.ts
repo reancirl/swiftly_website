@@ -8,43 +8,13 @@ const RESEND_ENDPOINT = "https://api.resend.com/emails";
 const TURNSTILE_ENDPOINT =
   "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 
-const engagementLabels: Record<string, string> = {
-  custom: "Custom Software Development",
-  subscription: "Development Subscription",
-  fde: "Forward Deployed Engineering",
-  unsure: "Not sure yet",
-};
-
-const budgetLabels: Record<string, string> = {
-  subscription: "Subscription — $1,498/mo",
-  "under-15k": "Custom — under $15k",
-  "15k-40k": "Custom — $15k – $40k",
-  "40k-100k": "Custom — $40k – $100k",
-  "100k-plus": "Custom — $100k+",
-  unsure: "Not sure yet",
-};
-
 const ContactSchema = z.object({
   name: z.string().min(2, "Please enter your name.").max(120),
   email: z.string().email("Please enter a valid email address."),
   company: z.string().max(160).optional().or(z.literal("")),
-  engagement: z.enum(["custom", "subscription", "fde", "unsure"], {
-    message: "Tell us which engagement fits best.",
-  }),
-  budget: z.enum(
-    [
-      "subscription",
-      "under-15k",
-      "15k-40k",
-      "40k-100k",
-      "100k-plus",
-      "unsure",
-    ],
-    { message: "Pick a budget or engagement." },
-  ),
   message: z
     .string()
-    .min(20, "Please give us a bit more context — at least 20 characters.")
+    .min(10, "Tell us a little more — at least 10 characters.")
     .max(4000),
   turnstileToken: z.string().min(1, "Please complete the security check."),
   // honeypot
@@ -111,8 +81,6 @@ async function sendInquiry(data: z.infer<typeof ContactSchema>) {
     throw new Error("RESEND_API_KEY is not configured.");
   }
 
-  const engagement = engagementLabels[data.engagement] ?? data.engagement;
-  const budget = budgetLabels[data.budget] ?? data.budget;
   const company = data.company || "Not provided";
   const subjectCompany = data.company ? ` — ${data.company}` : "";
   const from =
@@ -120,31 +88,27 @@ async function sendInquiry(data: z.infer<typeof ContactSchema>) {
     "Swiftlyph Contact <onboarding@resend.dev>";
 
   const text = [
-    "New Swiftlyph project inquiry",
+    "New Swiftlyph message",
     "",
     `Name: ${data.name}`,
     `Email: ${data.email}`,
-    `Company: ${company}`,
-    `Engagement: ${engagement}`,
-    `Budget: ${budget}`,
+    `Company / Project: ${company}`,
     "",
-    "Project details:",
+    "Message:",
     data.message,
   ].join("\n");
 
   const html = `
-    <div style="font-family: Arial, sans-serif; color: #17211b; line-height: 1.6; max-width: 680px; margin: 0 auto;">
-      <h1 style="color: #076b4c; font-size: 24px; margin-bottom: 24px;">New Swiftlyph project inquiry</h1>
-      <table style="width: 100%; border-collapse: collapse; margin-bottom: 28px;">
+    <div style="font-family: Arial, sans-serif; color: #101915; line-height: 1.6; max-width: 680px; margin: 0 auto;">
+      <h1 style="color: #006241; font-size: 22px; margin-bottom: 20px;">New Swiftlyph message</h1>
+      <table style="width: 100%; border-collapse: collapse; margin-bottom: 24px;">
         <tbody>
-          <tr><td style="padding: 8px 12px; border-bottom: 1px solid #e6dfcf; font-weight: 700;">Name</td><td style="padding: 8px 12px; border-bottom: 1px solid #e6dfcf;">${escapeHtml(data.name)}</td></tr>
-          <tr><td style="padding: 8px 12px; border-bottom: 1px solid #e6dfcf; font-weight: 700;">Email</td><td style="padding: 8px 12px; border-bottom: 1px solid #e6dfcf;"><a href="mailto:${escapeHtml(data.email)}">${escapeHtml(data.email)}</a></td></tr>
-          <tr><td style="padding: 8px 12px; border-bottom: 1px solid #e6dfcf; font-weight: 700;">Company</td><td style="padding: 8px 12px; border-bottom: 1px solid #e6dfcf;">${escapeHtml(company)}</td></tr>
-          <tr><td style="padding: 8px 12px; border-bottom: 1px solid #e6dfcf; font-weight: 700;">Engagement</td><td style="padding: 8px 12px; border-bottom: 1px solid #e6dfcf;">${escapeHtml(engagement)}</td></tr>
-          <tr><td style="padding: 8px 12px; border-bottom: 1px solid #e6dfcf; font-weight: 700;">Budget</td><td style="padding: 8px 12px; border-bottom: 1px solid #e6dfcf;">${escapeHtml(budget)}</td></tr>
+          <tr><td style="padding: 8px 12px; border-bottom: 1px solid #e4ebe7; font-weight: 700;">Name</td><td style="padding: 8px 12px; border-bottom: 1px solid #e4ebe7;">${escapeHtml(data.name)}</td></tr>
+          <tr><td style="padding: 8px 12px; border-bottom: 1px solid #e4ebe7; font-weight: 700;">Email</td><td style="padding: 8px 12px; border-bottom: 1px solid #e4ebe7;"><a href="mailto:${escapeHtml(data.email)}">${escapeHtml(data.email)}</a></td></tr>
+          <tr><td style="padding: 8px 12px; border-bottom: 1px solid #e4ebe7; font-weight: 700;">Company / Project</td><td style="padding: 8px 12px; border-bottom: 1px solid #e4ebe7;">${escapeHtml(company)}</td></tr>
         </tbody>
       </table>
-      <h2 style="color: #076b4c; font-size: 18px;">Project details</h2>
+      <h2 style="color: #006241; font-size: 16px;">Message</h2>
       <p style="white-space: pre-wrap;">${escapeHtml(data.message)}</p>
     </div>
   `;
@@ -159,7 +123,7 @@ async function sendInquiry(data: z.infer<typeof ContactSchema>) {
       from,
       to: [CONTACT_RECIPIENT],
       reply_to: data.email,
-      subject: `New inquiry: ${engagement}${subjectCompany}`,
+      subject: `New message from ${data.name}${subjectCompany}`,
       text,
       html,
     }),
@@ -168,11 +132,11 @@ async function sendInquiry(data: z.infer<typeof ContactSchema>) {
 
   if (!response.ok) {
     const providerMessage = (await response.text()).slice(0, 500);
-    console.error("[contact] Resend rejected the inquiry", {
+    console.error("[contact] Resend rejected the message", {
       status: response.status,
       providerMessage,
     });
-    throw new Error("The email provider rejected the inquiry.");
+    throw new Error("The email provider rejected the message.");
   }
 }
 
@@ -184,8 +148,6 @@ export async function submitContact(
     name: String(formData.get("name") ?? ""),
     email: String(formData.get("email") ?? ""),
     company: String(formData.get("company") ?? ""),
-    engagement: String(formData.get("engagement") ?? ""),
-    budget: String(formData.get("budget") ?? ""),
     message: String(formData.get("message") ?? ""),
     turnstileToken: String(formData.get("cf-turnstile-response") ?? ""),
     website: String(formData.get("website") ?? ""),
@@ -225,13 +187,13 @@ export async function submitContact(
     await sendInquiry(parsed.data);
   } catch (error) {
     console.error(
-      "[contact] failed to deliver inquiry",
+      "[contact] failed to deliver message",
       error instanceof Error ? error.message : "Unknown error",
     );
     return {
       status: "error",
       message:
-        "We couldn't send your inquiry right now. Please try again or email us directly.",
+        "We couldn't send your message right now. Please try again or email us directly.",
       values: raw,
     };
   }

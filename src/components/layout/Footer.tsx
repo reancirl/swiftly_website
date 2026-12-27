@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { Mail } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
-import { GoldDivider } from "@/components/brand/GoldDivider";
+import { VerseBlock } from "@/components/brand/VerseBlock";
 import { Container } from "./Container";
 import { SITE } from "@/lib/utils";
 
-function FacebookIcon({ size = 15 }: { size?: number }) {
+function FacebookIcon({ size = 14 }: { size?: number }) {
   return (
     <svg
       width={size}
@@ -19,7 +19,7 @@ function FacebookIcon({ size = 15 }: { size?: number }) {
   );
 }
 
-function InstagramIcon({ size = 15 }: { size?: number }) {
+function InstagramIcon({ size = 14 }: { size?: number }) {
   return (
     <svg
       width={size}
@@ -27,7 +27,7 @@ function InstagramIcon({ size = 15 }: { size?: number }) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.6"
+      strokeWidth="1.7"
       aria-hidden="true"
     >
       <rect x="3.2" y="3.2" width="17.6" height="17.6" rx="4.5" />
@@ -37,7 +37,7 @@ function InstagramIcon({ size = 15 }: { size?: number }) {
   );
 }
 
-function LinkedinIcon({ size = 15 }: { size?: number }) {
+function LinkedinIcon({ size = 14 }: { size?: number }) {
   return (
     <svg
       width={size}
@@ -51,30 +51,35 @@ function LinkedinIcon({ size = 15 }: { size?: number }) {
   );
 }
 
+function XIcon({ size = 13 }: { size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    </svg>
+  );
+}
+
 const linkColumns = [
   {
-    heading: "Services",
+    heading: "Explore",
     links: [
-      { href: "/custom-development", label: "Custom Development" },
-      { href: "/subscription", label: "Development Subscription" },
-      { href: "/forward-deployed-engineering", label: "Forward Deployed Engineering" },
-      { href: "/services", label: "Compare all three" },
-    ],
-  },
-  {
-    heading: "Studio",
-    links: [
-      { href: "/work", label: "Case studies" },
+      { href: "/work", label: "Projects" },
+      { href: "/#products", label: "Products & Tools" },
       { href: "/blog", label: "Journal" },
-      { href: "/about", label: "About" },
+      { href: "/about", label: "About the crew" },
     ],
   },
   {
-    heading: "Get in touch",
+    heading: "Connect",
     links: [
-      { href: "/contact?engagement=custom", label: "Discuss a project" },
-      { href: "/contact?engagement=fde", label: "FDE inquiry" },
-      { href: "/contact", label: "Contact" },
+      { href: "/contact", label: "Say hi" },
+      { href: "/waitlist", label: "Swiftly Academy" },
     ],
   },
 ];
@@ -82,64 +87,78 @@ const linkColumns = [
 export function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="bg-emerald-deep text-cream mt-24" aria-label="Footer">
-      <Container size="xl" className="py-16 md:py-20">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12">
+    <footer
+      className="bg-surface-soft border-t border-border-soft mt-16"
+      aria-label="Footer"
+    >
+      <Container size="xl" className="py-14 md:py-16">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12">
           <div className="md:col-span-5">
-            <Logo variant="dark" size={64} />
-            <p className="mt-5 text-cream/80 max-w-xs leading-relaxed text-sm">
+            <Logo variant="light" size={38} />
+            <p className="mt-4 text-ink-muted max-w-sm leading-relaxed text-sm">
               {SITE.tagline}
             </p>
-            <a
-              href={`mailto:${SITE.email}`}
-              className="mt-6 inline-flex items-center gap-2 text-cream/90 hover:text-gold-light text-sm group"
-            >
-              <Mail size={16} className="text-gold-base" />
-              <span className="group-hover:underline underline-offset-4 decoration-gold-base/60">
+            <div className="mt-5 flex flex-wrap items-center gap-2.5">
+              <a
+                href={`mailto:${SITE.email}`}
+                className="inline-flex items-center gap-2 rounded-full border border-border-soft bg-white px-3.5 py-1.5 text-xs font-semibold text-ink hover:border-emerald-mid/45 hover:text-emerald-deep transition-colors"
+              >
+                <Mail size={14} className="text-emerald-mid" />
                 {SITE.email}
-              </span>
-            </a>
-            <div className="mt-6 flex items-center gap-3">
-              <a
-                href={SITE.social.facebook}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Swiftly on Facebook"
-                className="inline-flex items-center justify-center h-9 w-9 rounded-sm border border-gold-base/30 text-cream/85 hover:text-gold-light hover:border-gold-base/60 transition"
-              >
-                <FacebookIcon size={15} />
               </a>
-              <a
-                href={SITE.social.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Swiftly on Instagram"
-                className="inline-flex items-center justify-center h-9 w-9 rounded-sm border border-gold-base/30 text-cream/85 hover:text-gold-light hover:border-gold-base/60 transition"
-              >
-                <InstagramIcon size={15} />
-              </a>
-              <a
-                href={SITE.social.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Swiftly on LinkedIn"
-                className="inline-flex items-center justify-center h-9 w-9 rounded-sm border border-gold-base/30 text-cream/85 hover:text-gold-light hover:border-gold-base/60 transition"
-              >
-                <LinkedinIcon size={15} />
-              </a>
+              <div className="flex items-center gap-1.5">
+                <a
+                  href={SITE.social.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Swiftly on Facebook"
+                  className="inline-flex items-center justify-center h-8 w-8 rounded-full border border-border-soft bg-white text-ink-muted hover:text-emerald-deep hover:border-emerald-mid/45 hover:-translate-y-0.5 transition-all"
+                >
+                  <FacebookIcon />
+                </a>
+                <a
+                  href={SITE.social.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Swiftly on LinkedIn"
+                  className="inline-flex items-center justify-center h-8 w-8 rounded-full border border-border-soft bg-white text-ink-muted hover:text-emerald-deep hover:border-emerald-mid/45 hover:-translate-y-0.5 transition-all"
+                >
+                  <LinkedinIcon />
+                </a>
+                <a
+                  href={SITE.social.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Swiftly on Instagram"
+                  className="inline-flex items-center justify-center h-8 w-8 rounded-full border border-border-soft bg-white text-ink-muted hover:text-emerald-deep hover:border-emerald-mid/45 hover:-translate-y-0.5 transition-all"
+                >
+                  <InstagramIcon />
+                </a>
+                <a
+                  href={SITE.social.x}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Swiftly on X"
+                  className="inline-flex items-center justify-center h-8 w-8 rounded-full border border-border-soft bg-white text-ink-muted hover:text-emerald-deep hover:border-emerald-mid/45 hover:-translate-y-0.5 transition-all"
+                >
+                  <XIcon />
+                </a>
+              </div>
             </div>
           </div>
 
-          <div className="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8">
+          <div className="md:col-span-7 grid grid-cols-2 gap-8 md:justify-items-end">
             {linkColumns.map((col) => (
-              <div key={col.heading}>
-                <h2 className="label-eyebrow text-gold-light">{col.heading}</h2>
-                <ul className="mt-4 space-y-3">
+              <div key={col.heading} className="md:min-w-[140px]">
+                <h2 className="label-eyebrow text-emerald-deep">
+                  {col.heading}
+                </h2>
+                <ul className="mt-4 space-y-2.5">
                   {col.links.map((link) => (
                     <li key={link.href}>
                       <Link
                         href={link.href}
-                        className="text-cream/85 hover:text-gold-light text-sm transition-colors"
+                        className="text-ink-muted hover:text-emerald-deep text-sm font-medium transition-colors"
                       >
                         {link.label}
                       </Link>
@@ -151,17 +170,10 @@ export function Footer() {
           </div>
         </div>
 
-        <GoldDivider width="full" className="mt-14 opacity-50" />
-
-        <div className="mt-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
-          <p className="md:col-span-4 text-xs text-cream/60">
-            © {year} {SITE.name}. All rights reserved. {SITE.location}.
-          </p>
-          <p className="md:col-span-8 font-serif italic text-sm text-cream/70 leading-relaxed">
-            “{SITE.verse.text}”
-            <span className="block mt-1 not-italic label-eyebrow text-gold-light">
-              — {SITE.verse.reference}
-            </span>
+        <div className="mt-12 pt-8 border-t border-border-soft flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <VerseBlock size="sm" className="max-w-xl" />
+          <p className="text-xs text-ink-subtle shrink-0 font-mono" suppressHydrationWarning>
+            © {year} {SITE.name} · {SITE.location}
           </p>
         </div>
       </Container>

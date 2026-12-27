@@ -9,30 +9,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticEntries: MetadataRoute.Sitemap = [
     { url: SITE.url, lastModified: now, changeFrequency: "monthly", priority: 1 },
     {
-      url: `${SITE.url}/services`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    {
-      url: `${SITE.url}/custom-development`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    {
-      url: `${SITE.url}/subscription`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    {
-      url: `${SITE.url}/forward-deployed-engineering`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    {
       url: `${SITE.url}/work`,
       lastModified: now,
       changeFrequency: "monthly",
@@ -42,12 +18,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${SITE.url}/about`,
       lastModified: now,
       changeFrequency: "yearly",
-      priority: 0.6,
-    },
-    {
-      url: `${SITE.url}/contact`,
-      lastModified: now,
-      changeFrequency: "yearly",
       priority: 0.7,
     },
     {
@@ -55,6 +25,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.8,
+    },
+    {
+      url: `${SITE.url}/waitlist`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: `${SITE.url}/contact`,
+      lastModified: now,
+      changeFrequency: "yearly",
+      priority: 0.7,
     },
   ];
 

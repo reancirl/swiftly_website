@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import { Mail, MapPin, Clock } from "lucide-react";
 import { Container } from "@/components/layout/Container";
-import { GoldDivider } from "@/components/brand/GoldDivider";
+import { FishIcon } from "@/components/brand/FishIcon";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ContactForm } from "./ContactForm";
 import { SITE } from "@/lib/utils";
 
-const title = "Contact — start with Swiftly";
+const title = "Say hi — Swiftlyph";
 const description =
-  "Start a development subscription inquiry or discuss a custom project. A Swiftly principal reads every message and replies with a written response. Iligan-based, working with teams worldwide.";
+  "Got an idea, product, or question? Send a quick message to the Swiftlyph team in Iligan, Philippines — real builders read every note.";
 
 export const metadata: Metadata = {
   title,
@@ -47,120 +47,90 @@ const contactSchema = {
   },
 };
 
-export default async function ContactPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ engagement?: string }>;
-}) {
-  const { engagement } = await searchParams;
-  const defaultEngagement =
-    engagement === "subscription" ||
-    engagement === "custom" ||
-    engagement === "fde"
-      ? engagement
-      : undefined;
-
+export default function ContactPage() {
   return (
     <>
       <JsonLd data={breadcrumbSchema} id="contact-breadcrumb" />
       <JsonLd data={contactSchema} id="contact-schema" />
 
-      <section className="pt-20 md:pt-28 pb-12 md:pb-16">
+      <section className="pt-14 md:pt-20 pb-10 bg-white">
         <Container size="xl">
-          <p className="label-eyebrow gold-gradient-text">Contact</p>
-          <h1 className="mt-6 max-w-3xl font-serif text-4xl md:text-6xl lg:text-7xl tracking-display text-emerald-deep leading-[1.05]">
-            Tell us about the work.
+          <span className="inline-flex items-center gap-2 rounded-full bg-emerald-soft px-3 py-1 font-mono text-[0.7rem] font-medium uppercase tracking-[0.14em] text-emerald-deep">
+            Say hi
+          </span>
+          <h1 className="mt-5 max-w-2xl font-display font-extrabold text-4xl md:text-6xl tracking-display text-ink leading-[1.05]">
+            Let&rsquo;s build something{" "}
+            <span className="text-emerald-deep">good together.</span>
           </h1>
-          <p className="mt-8 max-w-2xl text-lg md:text-xl text-ink-muted leading-relaxed">
-            A custom build, the development subscription, or forward deployed
-            engineering — tell us what you need. A Swiftly principal reads your
-            message and replies with a written response, not a calendar link.
+          <p className="mt-5 max-w-xl text-base md:text-lg text-ink-muted leading-relaxed">
+            Have a project in mind, curious about one of our tools, or just want
+            to say hello? Drop us a note and one of our builders will reply
+            directly.
           </p>
-          <GoldDivider width="medium" className="mt-10" />
         </Container>
       </section>
 
-      <section className="pb-24 md:pb-32">
+      <section className="pb-20 md:pb-28 bg-white">
         <Container size="xl">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-20">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
             <div className="lg:col-span-7">
-              <ContactForm defaultEngagement={defaultEngagement} />
+              <div className="rounded-3xl border border-border-soft bg-surface-soft/50 p-6 sm:p-8">
+                <ContactForm />
+              </div>
             </div>
 
-            <aside className="lg:col-span-5 space-y-10">
-              <div>
+            <aside className="lg:col-span-5 space-y-6">
+              <div className="rounded-3xl border border-border-soft bg-surface-soft p-6 sm:p-8">
                 <h2 className="label-eyebrow text-emerald-deep">Direct</h2>
-                <ul className="mt-5 space-y-4">
+                <ul className="mt-5 space-y-4 text-sm">
                   <li className="flex items-start gap-3">
                     <Mail
-                      size={18}
-                      className="mt-1 shrink-0 text-gold-dark"
-                      strokeWidth={1.5}
+                      size={17}
+                      className="mt-0.5 shrink-0 text-emerald-mid"
                     />
                     <a
                       href={`mailto:${SITE.email}`}
-                      className="text-emerald-deep hover:text-emerald-mid border-b border-gold-base/60 pb-0.5"
+                      className="font-semibold text-ink hover:text-emerald-deep transition-colors"
                     >
                       {SITE.email}
                     </a>
                   </li>
                   <li className="flex items-start gap-3">
                     <MapPin
-                      size={18}
-                      className="mt-1 shrink-0 text-gold-dark"
-                      strokeWidth={1.5}
+                      size={17}
+                      className="mt-0.5 shrink-0 text-emerald-mid"
                     />
-                    <span className="text-ink">
-                      Studio in {SITE.location}.
-                      <br />
-                      Working hours overlap with US, EU, and APAC.
+                    <span className="text-ink-muted leading-relaxed">
+                      Based in {SITE.location}. Working happily across US, EU,
+                      and APAC time zones.
                     </span>
                   </li>
                   <li className="flex items-start gap-3">
                     <Clock
-                      size={18}
-                      className="mt-1 shrink-0 text-gold-dark"
-                      strokeWidth={1.5}
+                      size={17}
+                      className="mt-0.5 shrink-0 text-emerald-mid"
                     />
-                    <span className="text-ink">
-                      We reply within two business days.
+                    <span className="text-ink-muted">
+                      Usually replies within 1–2 business days.
                     </span>
                   </li>
                 </ul>
               </div>
 
-              <div className="border border-gold-base/30 rounded-sm overflow-hidden">
-                <div className="aspect-[4/3] bg-emerald-deep relative">
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 grid grid-cols-6 grid-rows-6 opacity-25"
-                  >
-                    {Array.from({ length: 36 }).map((_, i) => (
-                      <span
-                        key={i}
-                        className="border border-gold-base/30"
-                      ></span>
-                    ))}
-                  </div>
-                  <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-8">
-                    <p className="label-eyebrow text-gold-light">Studio</p>
-                    <p className="mt-3 font-serif text-2xl md:text-3xl text-cream tracking-tightish">
-                      {SITE.location}
-                    </p>
-                    <p className="mt-2 text-cream/80 text-sm">
-                      14.599512° N, 120.984222° E
-                    </p>
-                  </div>
+              <div className="relative overflow-hidden rounded-3xl border border-emerald-deep/15 bg-emerald-soft/55 p-6 sm:p-8">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute right-5 bottom-4 opacity-20"
+                >
+                  <FishIcon color="brand" size={96} />
                 </div>
-              </div>
-
-              <div>
-                <h2 className="label-eyebrow text-emerald-deep">
-                  Already working with us?
-                </h2>
-                <p className="mt-4 text-ink-muted leading-relaxed text-sm">
-                  Reply to any thread you have with your principal. New
-                  Slack/Linear access takes ~1 business day.
+                <p className="label-eyebrow text-emerald-deep">Small team</p>
+                <p className="mt-2 font-display font-bold text-xl text-ink">
+                  No sales layer.
+                </p>
+                <p className="mt-2 text-sm text-ink-muted leading-relaxed max-w-xs">
+                  Your message goes straight to the people who design and write
+                  the code.
                 </p>
               </div>
             </aside>

@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/layout/Container";
-import { GoldDivider } from "@/components/brand/GoldDivider";
 import { WorkGallery } from "@/components/sections/WorkGallery";
 import { CTABand } from "@/components/sections/CTABand";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { caseStudies } from "@/lib/content";
 import { SITE } from "@/lib/utils";
 
-const title = "Work";
+const title = "Projects";
 const description =
-  "Selected Swiftlyph client work — marketplaces, ERPs, lending platforms, internal tools, and online stores. Full product builds and ongoing improvements for teams across Australia, the Philippines, the US, and beyond.";
+  "Projects and companies we've built with — ERPs, lending platforms, internal tools, marketplaces, and storefronts across Australia, the Philippines, the US, and beyond.";
 
 export const metadata: Metadata = {
   title,
@@ -30,7 +29,7 @@ const breadcrumbSchema = {
     {
       "@type": "ListItem",
       position: 2,
-      name: "Work",
+      name: "Projects",
       item: `${SITE.url}/work`,
     },
   ],
@@ -41,24 +40,24 @@ export default function WorkPage() {
     <>
       <JsonLd data={breadcrumbSchema} id="work-breadcrumb" />
 
-      <section className="pt-20 md:pt-28 pb-12 md:pb-16">
+      <section className="pt-14 md:pt-20 pb-10 md:pb-12 bg-white">
         <Container size="xl">
-          <p className="label-eyebrow gold-gradient-text">Selected work</p>
-          <h1 className="mt-6 max-w-4xl font-serif text-4xl md:text-6xl lg:text-7xl tracking-display text-emerald-deep leading-[1.1]">
-            Software that runs <span className="italic">real businesses.</span>
+          <span className="inline-flex items-center gap-2 rounded-full bg-emerald-soft px-3 py-1 font-mono text-[0.7rem] font-medium uppercase tracking-[0.14em] text-emerald-deep">
+            Projects · {caseStudies.length} shipped
+          </span>
+          <h1 className="mt-5 max-w-3xl font-display font-extrabold text-4xl md:text-6xl tracking-display text-ink leading-[1.05]">
+            Software that runs{" "}
+            <span className="text-emerald-deep">real businesses.</span>
           </h1>
-          <p className="mt-8 max-w-3xl text-lg md:text-xl leading-relaxed text-ink-muted">
+          <p className="mt-5 max-w-2xl text-base md:text-lg leading-relaxed text-ink-muted">
             Marketplaces, ERPs, lending platforms, internal tools, and online
-            stores — for teams across Australia, the Philippines, the US, and
-            beyond. Some are ground-up builds; some are ongoing improvements to
-            systems already in market. Either way, we&rsquo;re clear about exactly
-            what we did.
+            stores — built with teams across Australia, the Philippines, the US,
+            and beyond.
           </p>
-          <GoldDivider width="medium" className="mt-10" />
         </Container>
       </section>
 
-      <section className="pb-20 md:pb-28">
+      <section className="pb-12 md:pb-20 bg-white">
         <Container size="xl">
           <WorkGallery studies={caseStudies} />
         </Container>

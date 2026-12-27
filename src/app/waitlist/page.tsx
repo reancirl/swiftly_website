@@ -37,46 +37,24 @@ const breadcrumbSchema = {
   ],
 };
 
-const assurances = [
-  "Free to join",
-  "No spam, ever",
-  "Shape the first cohort",
-];
+const assurances = ["Free to join", "No spam, ever", "Shape the first cohort"];
 
 export default function WaitlistPage() {
   return (
     <>
       <JsonLd data={breadcrumbSchema} id="waitlist-breadcrumb" />
 
-      <section className="relative flex min-h-[100svh] flex-col overflow-hidden bg-emerald-deep text-cream">
-        {/* Depth: emerald glow at top, dark vignette toward the edges */}
+      <section className="relative flex min-h-[100svh] flex-col overflow-hidden bg-white text-ink">
+        {/* Soft radial green glow — zero GPU blur() cost */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_110%_80%_at_50%_-10%,rgba(0,117,74,0.65),transparent_55%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_65%_40%_at_50%_0%,rgba(228,247,237,0.85),transparent_70%)]"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,rgba(0,34,22,0.8))]"
-        />
-
-        {/* Futuristic grid, faded out at the edges */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-[0.18] [background-image:linear-gradient(rgba(248,246,240,0.14)_1px,transparent_1px),linear-gradient(90deg,rgba(248,246,240,0.14)_1px,transparent_1px)] [background-size:46px_46px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]"
-        />
-
-        {/* Gold aura behind the card */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-28 h-[440px] w-[720px] -translate-x-1/2 rounded-full bg-gold-base/10 blur-[140px]"
-        />
-
-        {/* Brand fish, very faint */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-28 -right-24 opacity-[0.05]"
+          className="pointer-events-none hidden md:block absolute bottom-10 right-12 opacity-15"
         >
-          <FishIcon size={460} color="current" className="text-cream" />
+          <FishIcon color="brand" size={160} />
         </div>
 
         {/* Minimal brand bar (global nav is hidden on this route) */}
@@ -85,15 +63,15 @@ export default function WaitlistPage() {
             <Link
               href="/"
               aria-label="Swiftlyph — home"
-              className="inline-flex items-center opacity-90 transition-opacity hover:opacity-100"
+              className="inline-flex items-center"
             >
-              <Logo variant="dark" size={28} priority />
+              <Logo variant="light" size={32} priority />
             </Link>
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.15em] text-cream/55 transition-colors hover:text-cream"
+              className="inline-flex items-center gap-1.5 rounded-full border border-border-soft bg-white px-3.5 py-1.5 text-xs font-semibold text-ink-muted transition-colors hover:border-emerald-mid/40 hover:text-emerald-deep"
             >
-              <ArrowLeft size={14} />
+              <ArrowLeft size={13} />
               Back to site
             </Link>
           </Container>
@@ -101,34 +79,37 @@ export default function WaitlistPage() {
 
         {/* Centered content */}
         <div className="relative z-10 flex flex-1 items-center">
-          <Container size="sm" className="w-full py-10">
+          <Container size="sm" className="w-full py-8">
             <div className="mx-auto max-w-xl text-center">
-              <p className="label-eyebrow inline-flex items-center gap-2 text-gold-light">
+              <span className="inline-flex items-center gap-2 rounded-full bg-emerald-soft px-3.5 py-1 font-mono text-[0.7rem] font-medium uppercase tracking-[0.14em] text-emerald-deep">
                 <span className="relative flex h-1.5 w-1.5">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold-light opacity-70" />
-                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-gold-light" />
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-bright opacity-75" />
+                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-mid" />
                 </span>
-                Join the Waitlist
-              </p>
-              <h1 className="mt-5 font-serif text-4xl md:text-5xl lg:text-[3.5rem] leading-[1.05] tracking-display text-cream">
+                Swiftly Academy · Waitlist
+              </span>
+              <h1 className="mt-5 font-display font-extrabold text-4xl md:text-5xl leading-[1.06] tracking-display text-ink">
                 Learn to build{" "}
-                <span className="italic gold-gradient-text">with AI.</span>
+                <span className="text-emerald-deep">with AI.</span>
               </h1>
-              <p className="mt-5 text-cream/70 leading-relaxed">
-                Master AI-assisted skills that actually ship, guided by
-                practitioners. First cohorts are small and{" "}
-                <span className="text-gold-light">slots are limited</span>.
+              <p className="mt-4 text-ink-muted leading-relaxed">
+                Hands-on skills that actually ship, taught by practitioners.
+                First cohorts are small and{" "}
+                <span className="font-semibold text-ink">
+                  slots are limited
+                </span>
+                .
               </p>
             </div>
 
-            <div className="mt-10">
+            <div className="mt-8">
               <WaitlistForm />
             </div>
 
-            <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-cream/50">
+            <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-ink-subtle">
               {assurances.map((item) => (
                 <li key={item} className="inline-flex items-center gap-2">
-                  <span className="h-1 w-1 rounded-full bg-gold-base" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-gold-base" />
                   {item}
                 </li>
               ))}
@@ -140,9 +121,9 @@ export default function WaitlistPage() {
         <footer className="relative z-10">
           <Container
             size="xl"
-            className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 py-6 text-center text-xs text-cream/40"
+            className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 py-6 text-center text-xs text-ink-subtle"
           >
-            <span>
+            <span suppressHydrationWarning>
               © {new Date().getFullYear()} {SITE.name}
             </span>
             <span aria-hidden="true">·</span>
@@ -150,7 +131,7 @@ export default function WaitlistPage() {
             <span aria-hidden="true">·</span>
             <Link
               href="/contact"
-              className="transition-colors hover:text-cream/70"
+              className="transition-colors hover:text-emerald-deep"
             >
               Contact
             </Link>

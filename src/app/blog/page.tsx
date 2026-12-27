@@ -2,15 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/layout/Container";
-import { GoldDivider } from "@/components/brand/GoldDivider";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CTABand } from "@/components/sections/CTABand";
 import { getAllPosts, formatPostDate } from "@/lib/blog";
 import { SITE } from "@/lib/utils";
 
-const title = "Journal — notes from Swiftly";
+const title = "Journal — notes from Swiftlyph";
 const description =
-  "Notes on engineering, SEO, and content from the Swiftly studio. Plain language, opinionated takes, written by the people doing the work.";
+  "Notes on building software, SEO, and shipping products from the Swiftlyph team. Plain language, written by the people doing the work.";
 
 export const metadata: Metadata = {
   title,
@@ -60,66 +59,66 @@ export default async function BlogIndexPage() {
       <JsonLd data={breadcrumbSchema} id="blog-breadcrumb" />
       <JsonLd data={blogSchema} id="blog-schema" />
 
-      <section className="pt-20 md:pt-28 pb-12 md:pb-16">
+      <section className="pt-14 md:pt-20 pb-10 bg-white">
         <Container size="xl">
-          <p className="label-eyebrow gold-gradient-text">Journal</p>
-          <h1 className="mt-6 max-w-4xl font-serif text-4xl md:text-6xl lg:text-7xl tracking-display text-emerald-deep leading-[1.05]">
-            Notes from the studio.
+          <span className="inline-flex items-center gap-2 rounded-full bg-emerald-soft px-3 py-1 font-mono text-[0.7rem] font-medium uppercase tracking-[0.14em] text-emerald-deep">
+            Journal
+          </span>
+          <h1 className="mt-5 max-w-3xl font-display font-extrabold text-4xl md:text-6xl tracking-display text-ink leading-[1.05]">
+            Notes from the{" "}
+            <span className="text-emerald-deep">builders.</span>
           </h1>
-          <p className="mt-8 max-w-2xl text-lg md:text-xl leading-relaxed text-ink-muted">
-            Short essays on engineering, SEO, and content — written by the
-            people doing the work, not a marketing team.
+          <p className="mt-5 max-w-xl text-base md:text-lg leading-relaxed text-ink-muted">
+            Short, honest write-ups on building software, SEO foundations, and
+            shipping products.
           </p>
-          <GoldDivider width="medium" className="mt-10" />
         </Container>
       </section>
 
-      <section className="pb-20 md:pb-28">
+      <section className="pb-14 md:pb-20 bg-white">
         <Container size="xl">
-          <ul className="divide-y divide-gold-base/30 border-t border-b border-gold-base/30">
+          <ul className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {posts.map((post) => (
               <li key={post.slug}>
                 <Link
                   href={`/blog/${post.slug}`}
-                  className="block py-8 md:py-10 group focus:outline-none"
+                  className="group flex h-full flex-col rounded-2xl border border-border-soft bg-white p-6 md:p-8 transition-all duration-300 hover:-translate-y-1 hover:border-emerald-mid/40 hover:shadow-[0_20px_44px_-28px_rgba(0,98,65,0.22)] focus:outline-none"
                 >
-                  <article className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 items-baseline">
-                    <div className="md:col-span-3">
-                      <p className="label-eyebrow text-emerald-mid">
-                        {formatPostDate(post.date)}
-                      </p>
-                      <p className="mt-2 text-xs text-ink-muted">
-                        {post.readingMinutes} min read
-                      </p>
-                    </div>
-                    <div className="md:col-span-9">
-                      <h2 className="font-serif text-2xl md:text-3xl tracking-tightish text-emerald-deep leading-[1.2] group-hover:gold-gradient-text transition">
-                        {post.title}
-                      </h2>
-                      <p className="mt-4 text-ink-muted leading-relaxed max-w-2xl">
-                        {post.description}
-                      </p>
-                      <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
-                        <ul className="flex flex-wrap gap-2">
-                          {post.tags.map((t) => (
-                            <li
-                              key={t}
-                              className="text-xs uppercase tracking-[0.15em] px-2.5 py-1 border border-gold-base/40 rounded-sm text-emerald-deep"
-                            >
-                              {t}
-                            </li>
-                          ))}
-                        </ul>
-                        <span className="inline-flex items-center gap-1.5 text-sm font-medium text-emerald-deep group-hover:text-emerald-mid">
-                          Read
-                          <ArrowRight
-                            size={14}
-                            className="transition-transform group-hover:translate-x-0.5"
-                          />
-                        </span>
-                      </div>
-                    </div>
-                  </article>
+                  <div className="flex items-center gap-3 font-mono text-xs text-ink-subtle">
+                    <span className="text-emerald-mid">
+                      {formatPostDate(post.date)}
+                    </span>
+                    <span aria-hidden="true">·</span>
+                    <span>{post.readingMinutes} min read</span>
+                  </div>
+
+                  <h2 className="mt-4 font-display font-bold text-2xl tracking-tightish text-ink leading-snug group-hover:text-emerald-deep transition-colors">
+                    {post.title}
+                  </h2>
+
+                  <p className="mt-3 text-sm md:text-base text-ink-muted leading-relaxed">
+                    {post.description}
+                  </p>
+
+                  <div className="mt-auto pt-6 flex flex-wrap items-center justify-between gap-4 border-t border-border-soft/70">
+                    <ul className="flex flex-wrap gap-1.5">
+                      {post.tags.map((t) => (
+                        <li
+                          key={t}
+                          className="rounded-full bg-surface-soft border border-border-soft px-2.5 py-0.5 text-[0.7rem] font-medium text-ink-muted"
+                        >
+                          {t}
+                        </li>
+                      ))}
+                    </ul>
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-deep group-hover:text-emerald-mid">
+                      Read note
+                      <ArrowRight
+                        size={14}
+                        className="transition-transform group-hover:translate-x-0.5"
+                      />
+                    </span>
+                  </div>
                 </Link>
               </li>
             ))}
@@ -128,6 +127,6 @@ export default async function BlogIndexPage() {
       </section>
 
       <CTABand />
-    </> 
+    </>
   );
 }

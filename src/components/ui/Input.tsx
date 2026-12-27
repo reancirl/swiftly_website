@@ -2,7 +2,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 const baseFieldClasses =
-  "flex w-full bg-cream border border-emerald-deep/15 px-4 py-3 text-sm text-ink placeholder:text-ink-muted/60 focus-visible:outline-none focus-visible:border-emerald-deep transition-colors rounded-sm aria-[invalid=true]:border-red-700/60";
+  "flex w-full bg-white border border-border-soft px-4 py-3 text-sm text-ink placeholder:text-ink-subtle focus-visible:outline-none focus-visible:border-emerald-mid focus-visible:ring-4 focus-visible:ring-emerald-soft transition-all rounded-xl aria-[invalid=true]:border-red-500/70";
 
 export const Input = React.forwardRef<
   HTMLInputElement,
@@ -12,7 +12,7 @@ export const Input = React.forwardRef<
     <input
       ref={ref}
       type={type}
-      className={cn(baseFieldClasses, "h-11", className)}
+      className={cn(baseFieldClasses, "h-12", className)}
       {...props}
     />
   );
@@ -41,7 +41,7 @@ export const Select = React.forwardRef<
       ref={ref}
       className={cn(
         baseFieldClasses,
-        "h-11 appearance-none bg-[url('data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22%23006241%22%3E%3Cpath%20d=%22M7%2010l5%205%205-5z%22/%3E%3C/svg%3E')] bg-no-repeat bg-[right_0.75rem_center] pr-10",
+        "h-12 appearance-none bg-[url('data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22%23006241%22%3E%3Cpath%20d=%22M7%2010l5%205%205-5z%22/%3E%3C/svg%3E')] bg-no-repeat bg-[right_0.75rem_center] pr-10",
         className,
       )}
       {...props}
@@ -59,7 +59,7 @@ export const Label = React.forwardRef<
     <label
       ref={ref}
       className={cn(
-        "label-eyebrow text-emerald-deep block mb-2",
+        "text-xs font-semibold tracking-tight text-ink block mb-2",
         className,
       )}
       {...props}

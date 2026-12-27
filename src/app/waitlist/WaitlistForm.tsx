@@ -34,8 +34,6 @@ import {
 import { cn } from "@/lib/utils";
 
 const initial: WaitlistState = { status: "idle" };
-// Public site key for the "swiftlyph.online" Turnstile widget. Safe to commit;
-// override per-environment with NEXT_PUBLIC_TURNSTILE_SITE_KEY if ever needed.
 const turnstileSiteKey =
   process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "0x4AAAAAAD1ndoLLykVAG-aZ";
 
@@ -68,30 +66,25 @@ const audienceIcons: Record<string, LucideIcon> = {
   other: Sparkles,
 };
 
-const stepIn =
-  "motion-safe:animate-[step-in_0.45s_cubic-bezier(0.22,1,0.36,1)]";
-
-// Field styles tuned for the dark glass panel.
 const fieldBase =
-  "w-full rounded-md border border-cream/15 bg-cream/[0.04] px-4 py-3 text-sm text-cream placeholder:text-cream/35 outline-none transition-all duration-200 focus:border-gold-base/60 focus:bg-cream/[0.07] focus:ring-2 focus:ring-gold-base/25";
+  "w-full rounded-xl border border-border-soft bg-white px-4 py-3 text-sm text-ink placeholder:text-ink-subtle outline-none transition-all duration-200 focus:border-emerald-mid focus:ring-4 focus:ring-emerald-soft";
 const selectField = cn(
   fieldBase,
-  "h-11 appearance-none pr-10 bg-no-repeat bg-[right_0.75rem_center] [background-image:url(\"data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22%23f4e5a1%22%3E%3Cpath%20d=%22M7%2010l5%205%205-5z%22/%3E%3C/svg%3E\")]",
+  "h-11 appearance-none pr-10 bg-no-repeat bg-[right_0.75rem_center] [background-image:url(\"data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22%23006241%22%3E%3Cpath%20d=%22M7%2010l5%205%205-5z%22/%3E%3C/svg%3E\")]",
 );
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <span className="label-eyebrow block text-gold-light/85">{children}</span>
+    <span className="text-xs font-semibold tracking-tight text-ink block">
+      {children}
+    </span>
   );
 }
 
 function FieldError({ children }: { children?: string }) {
   if (!children) return null;
   return (
-    <p
-      role="alert"
-      className="mt-2 text-xs uppercase tracking-[0.15em] text-red-300"
-    >
+    <p role="alert" className="mt-1.5 text-xs font-medium text-red-600">
       {children}
     </p>
   );
@@ -99,10 +92,10 @@ function FieldError({ children }: { children?: string }) {
 
 function Shell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="relative mx-auto max-w-xl overflow-hidden rounded-2xl border border-cream/12 bg-emerald-deep/40 p-6 shadow-[0_40px_120px_-50px_rgba(0,0,0,0.9)] backdrop-blur-xl sm:p-8">
+    <div className="relative mx-auto max-w-xl overflow-hidden rounded-3xl border border-border-soft bg-white p-6 shadow-[0_24px_60px_-36px_rgba(0,98,65,0.2)] sm:p-8">
       <span
         aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-px gold-gradient"
+        className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-emerald-deep via-emerald-mid to-gold-base/70"
       />
       {children}
     </div>
@@ -116,11 +109,11 @@ function SubmitButton() {
       type="submit"
       disabled={pending}
       aria-disabled={pending}
-      className="group inline-flex h-12 items-center justify-center gap-2 rounded-md gold-gradient px-7 text-sm font-medium text-emerald-deep shadow-[0_0_28px_-8px_rgba(212,175,55,0.7)] transition-all hover:shadow-[0_0_34px_-6px_rgba(212,175,55,0.95)] active:scale-[0.98] disabled:opacity-60 disabled:pointer-events-none"
+      className="group inline-flex h-11 items-center justify-center gap-2 rounded-full bg-emerald-deep px-7 text-sm font-semibold text-white shadow-[0_6px_20px_-8px_rgba(0,98,65,0.55)] transition-all hover:bg-emerald-mid hover:-translate-y-0.5 active:scale-[0.98] disabled:opacity-60 disabled:pointer-events-none cursor-pointer"
     >
       {pending ? "Joining…" : "Join the waitlist"}
       <ArrowRight
-        size={16}
+        size={15}
         className="transition-transform group-hover:translate-x-0.5"
       />
     </button>
@@ -139,13 +132,9 @@ export function WaitlistForm() {
   const v = state.values ?? {};
   const selectedTopics = v.topics ?? [];
 
-  // Live validity, so "Continue" lights up the moment a step is satisfied.
   const [audienceChosen, setAudienceChosen] = useState(Boolean(v.audience));
   const [topicCount, setTopicCount] = useState(selectedTopics.length);
 
-  // If the server rejects the submission, jump back to the step that owns the
-  // first error. Done during render (guarded) so the correct step shows on the
-  // same commit without a flash.
   if (state !== handledState) {
     setHandledState(state);
     if (state.status === "error") {
@@ -159,16 +148,15 @@ export function WaitlistForm() {
     return (
       <Shell>
         <div className="py-6 text-center">
-          <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-gold-base/50 bg-gold-base/10 text-gold-light shadow-[0_0_28px_-6px_rgba(212,175,55,0.7)] motion-safe:animate-[pop-in_0.5s_cubic-bezier(0.22,1,0.36,1)]">
+          <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-soft text-emerald-deep">
             <Check size={22} strokeWidth={2.5} />
           </span>
-          <p className="mt-6 font-serif italic text-2xl md:text-3xl text-cream tracking-tightish leading-snug">
-            You&rsquo;re on the list.
+          <p className="mt-5 font-display font-bold text-2xl text-ink tracking-tightish">
+            You&rsquo;re on the list!
           </p>
-          <p className="mt-4 mx-auto max-w-sm text-sm text-cream/70 leading-relaxed">
-            We&rsquo;re shaping the first cohorts around answers like yours. When
-            a track that fits you opens, you&rsquo;ll be the first to hear — with
-            early-access pricing, not a sales pitch.
+          <p className="mt-3 mx-auto max-w-sm text-sm text-ink-muted leading-relaxed">
+            We&rsquo;re shaping the first cohorts around answers like yours.
+            When a track that fits you opens, you&rsquo;ll be the first to hear.
           </p>
         </div>
       </Shell>
@@ -198,26 +186,24 @@ export function WaitlistForm() {
 
   return (
     <Shell>
-      <form ref={formRef} action={formAction} className="space-y-7" noValidate>
+      <form ref={formRef} action={formAction} className="space-y-6" noValidate>
         {/* Progress */}
         <div ref={topRef} className="scroll-mt-28">
-          <div className="flex items-center justify-between font-mono text-[0.7rem] tracking-[0.22em]">
-            <span className="text-gold-light/80">
+          <div className="flex items-center justify-between font-mono text-[0.7rem] tracking-[0.16em]">
+            <span className="text-emerald-deep font-medium">
               STEP {String(step).padStart(2, "0")} / {STEPS.length}
             </span>
-            <span className="text-cream/40">
+            <span className="text-ink-subtle">
               {STEPS[step - 1].label.toUpperCase()}
             </span>
           </div>
-          <div className="mt-3 flex gap-1.5">
+          <div className="mt-2.5 flex gap-1.5">
             {STEPS.map((s) => (
               <span
                 key={s.id}
                 className={cn(
-                  "h-1 flex-1 rounded-full transition-all duration-500",
-                  s.id <= step
-                    ? "bg-gold-base shadow-[0_0_10px_rgba(212,175,55,0.6)]"
-                    : "bg-cream/10",
+                  "h-1.5 flex-1 rounded-full transition-all duration-300",
+                  s.id <= step ? "bg-emerald-mid" : "bg-surface-muted",
                 )}
               />
             ))}
@@ -225,21 +211,21 @@ export function WaitlistForm() {
         </div>
 
         {/* Step 1 — About you */}
-        <div className={cn(step === 1 ? `block ${stepIn}` : "hidden")}>
+        <div className={cn(step === 1 ? "block fade-up" : "hidden")}>
           <fieldset onChange={() => setAudienceChosen(true)}>
-            <legend className="font-serif text-xl text-cream tracking-tightish">
+            <legend className="font-display font-bold text-xl text-ink tracking-tightish">
               Which best describes you?
             </legend>
-            <p className="mt-1 text-sm text-cream/55">
+            <p className="mt-1 text-sm text-ink-muted">
               We&rsquo;re still mapping who this is for — pick the closest.
             </p>
-            <div className="mt-5 flex flex-wrap gap-2.5">
+            <div className="mt-5 flex flex-wrap gap-2">
               {AUDIENCE_OPTIONS.map((o) => {
                 const Icon = audienceIcons[o.value] ?? Sparkles;
                 return (
                   <label
                     key={o.value}
-                    className="group relative inline-flex cursor-pointer items-center gap-2 rounded-full border border-cream/15 bg-cream/[0.03] px-4 py-2.5 text-sm text-cream/85 transition-all duration-200 hover:-translate-y-0.5 hover:border-cream/35 hover:bg-cream/[0.07] active:scale-95 has-[:checked]:border-gold-base/70 has-[:checked]:bg-gold-base/[0.12] has-[:checked]:text-cream has-[:checked]:shadow-[0_0_22px_-6px_rgba(212,175,55,0.7)] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-gold-base/40"
+                    className="group relative inline-flex cursor-pointer items-center gap-2 rounded-full border border-border-soft bg-surface-soft px-4 py-2 text-sm font-medium text-ink-muted transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-mid/40 hover:text-ink has-[:checked]:border-emerald-deep has-[:checked]:bg-emerald-soft has-[:checked]:text-emerald-deep"
                   >
                     <input
                       type="radio"
@@ -251,7 +237,7 @@ export function WaitlistForm() {
                     <Icon
                       size={15}
                       strokeWidth={1.75}
-                      className="shrink-0 text-cream/50 transition-colors peer-checked:text-gold-light"
+                      className="shrink-0 text-ink-subtle transition-colors peer-checked:text-emerald-deep"
                     />
                     {o.label}
                   </label>
@@ -302,7 +288,7 @@ export function WaitlistForm() {
         </div>
 
         {/* Step 2 — Interests */}
-        <div className={cn(step === 2 ? `block ${stepIn}` : "hidden")}>
+        <div className={cn(step === 2 ? "block fade-up" : "hidden")}>
           <fieldset
             onChange={() =>
               setTopicCount(
@@ -313,16 +299,16 @@ export function WaitlistForm() {
             }
           >
             <div className="flex items-center justify-between gap-3">
-              <legend className="font-serif text-xl text-cream tracking-tightish">
+              <legend className="font-display font-bold text-xl text-ink tracking-tightish">
                 What do you want to learn?
               </legend>
               {topicCount > 0 && (
-                <span className="shrink-0 rounded-full bg-gold-base/15 px-2.5 py-1 font-mono text-[0.7rem] text-gold-light motion-safe:animate-[pop-in_0.35s_ease]">
+                <span className="shrink-0 rounded-full bg-emerald-soft px-2.5 py-1 font-mono text-[0.7rem] font-medium text-emerald-deep">
                   {topicCount} picked
                 </span>
               )}
             </div>
-            <p className="mt-1 text-sm text-cream/55">
+            <p className="mt-1 text-sm text-ink-muted">
               Pick as many as you like — mix and match.
             </p>
             <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
@@ -332,7 +318,7 @@ export function WaitlistForm() {
                   <label
                     key={o.value}
                     title={o.desc}
-                    className="group relative flex cursor-pointer items-center gap-2.5 rounded-xl border border-cream/12 bg-cream/[0.03] px-3.5 py-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-cream/30 hover:bg-cream/[0.06] active:scale-95 has-[:checked]:border-gold-base/70 has-[:checked]:bg-gold-base/[0.1] has-[:checked]:shadow-[0_0_22px_-6px_rgba(212,175,55,0.6)] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-gold-base/40"
+                    className="group relative flex cursor-pointer items-center gap-2.5 rounded-xl border border-border-soft bg-surface-soft px-3.5 py-3 transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-mid/40 has-[:checked]:border-emerald-deep has-[:checked]:bg-emerald-soft"
                   >
                     <input
                       type="checkbox"
@@ -344,9 +330,9 @@ export function WaitlistForm() {
                     <Icon
                       size={16}
                       strokeWidth={1.75}
-                      className="shrink-0 text-cream/50 transition-all peer-checked:text-gold-light peer-checked:scale-110"
+                      className="shrink-0 text-ink-subtle transition-colors peer-checked:text-emerald-deep"
                     />
-                    <span className="text-sm text-cream/85 peer-checked:text-cream">
+                    <span className="text-sm font-medium text-ink-muted peer-checked:text-emerald-deep">
                       {o.label}
                     </span>
                   </label>
@@ -358,11 +344,11 @@ export function WaitlistForm() {
         </div>
 
         {/* Step 3 — Details */}
-        <div className={cn(step === 3 ? `block ${stepIn}` : "hidden")}>
-          <p className="font-serif text-xl text-cream tracking-tightish">
+        <div className={cn(step === 3 ? "block fade-up" : "hidden")}>
+          <p className="font-display font-bold text-xl text-ink tracking-tightish">
             Where should we send your invite?
           </p>
-          <p className="mt-1 text-sm text-cream/55">
+          <p className="mt-1 text-sm text-ink-muted">
             We&rsquo;ll only email when there&rsquo;s something real to share.
           </p>
 
@@ -406,7 +392,7 @@ export function WaitlistForm() {
               id="goal"
               name="goal"
               rows={3}
-              placeholder="e.g. ship my own app, automate my agency's busywork, land an AI-focused role…"
+              placeholder="e.g. ship my own app, automate my busywork, build with AI…"
               defaultValue={v.goal}
               className={cn(fieldBase, "mt-2 resize-y")}
             />
@@ -425,12 +411,12 @@ export function WaitlistForm() {
                   className="cf-turnstile"
                   data-sitekey={turnstileSiteKey}
                   data-action="waitlist"
-                  data-theme="dark"
+                  data-theme="light"
                 />
                 <FieldError>{errs.turnstileToken}</FieldError>
               </>
             ) : (
-              <p className="rounded-md border border-red-400/30 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+              <p className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
                 Security check is not configured.
               </p>
             )}
@@ -439,7 +425,7 @@ export function WaitlistForm() {
           {state.message && (
             <p
               role="alert"
-              className="mt-5 rounded-md border border-red-400/30 bg-red-500/10 px-4 py-3 text-sm text-red-200"
+              className="mt-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600"
             >
               {state.message}
             </p>
@@ -459,24 +445,21 @@ export function WaitlistForm() {
         </div>
 
         {stepError && (
-          <p
-            role="alert"
-            className="text-xs uppercase tracking-[0.15em] text-red-300 motion-safe:animate-[pop-in_0.3s_ease]"
-          >
+          <p role="alert" className="text-xs font-medium text-red-600">
             {stepError}
           </p>
         )}
 
         {/* Navigation */}
-        <div className="flex items-center justify-between gap-4 border-t border-cream/10 pt-5">
+        <div className="flex items-center justify-between gap-4 border-t border-border-soft pt-5">
           {step > 1 ? (
             <button
               type="button"
               onClick={() => goTo(step - 1)}
-              className="group inline-flex items-center gap-2 text-sm text-cream/60 transition-colors hover:text-cream"
+              className="group inline-flex items-center gap-2 text-sm font-medium text-ink-muted transition-colors hover:text-ink cursor-pointer"
             >
               <ArrowLeft
-                size={16}
+                size={15}
                 className="transition-transform group-hover:-translate-x-0.5"
               />
               Back
@@ -491,15 +474,15 @@ export function WaitlistForm() {
               onClick={handleNext}
               aria-disabled={!canContinue}
               className={cn(
-                "group inline-flex h-12 items-center justify-center gap-2 rounded-md border px-7 text-sm font-medium transition-all",
+                "group inline-flex h-11 items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold transition-all cursor-pointer",
                 canContinue
-                  ? "border-gold-base/40 bg-cream/[0.04] text-cream hover:border-gold-base/70 hover:bg-cream/[0.08] active:scale-[0.98]"
-                  : "border-cream/10 bg-cream/[0.02] text-cream/40",
+                  ? "bg-emerald-deep text-white hover:bg-emerald-mid hover:-translate-y-0.5 shadow-xs"
+                  : "bg-surface-muted text-ink-subtle",
               )}
             >
               Continue
               <ArrowRight
-                size={16}
+                size={15}
                 className={cn(
                   "transition-transform",
                   canContinue && "group-hover:translate-x-0.5",

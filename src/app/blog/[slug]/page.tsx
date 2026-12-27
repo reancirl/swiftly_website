@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { Container } from "@/components/layout/Container";
-import { GoldDivider } from "@/components/brand/GoldDivider";
 import { VerseBlock } from "@/components/brand/VerseBlock";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CTABand } from "@/components/sections/CTABand";
@@ -114,45 +113,44 @@ export default async function BlogPostPage({
       <JsonLd data={breadcrumbSchema} id="post-breadcrumb" />
       <JsonLd data={articleSchema} id="post-article" />
 
-      <article>
-        <section className="pt-16 md:pt-24 pb-10 md:pb-16">
+      <article className="bg-white">
+        <section className="pt-12 md:pt-18 pb-10">
           <Container size="lg">
             <Link
               href="/blog"
-              className="inline-flex items-center gap-2 text-sm text-emerald-mid hover:text-emerald-deep"
+              className="inline-flex items-center gap-2 rounded-full border border-border-soft bg-surface-soft px-3.5 py-1.5 text-xs font-semibold text-ink-muted hover:border-emerald-mid/40 hover:text-emerald-deep transition-colors"
             >
-              <ArrowLeft size={14} />
+              <ArrowLeft size={13} />
               All notes
             </Link>
-            <p className="mt-8 label-eyebrow gold-gradient-text">
+
+            <p className="mt-7 font-mono text-xs uppercase tracking-[0.14em] text-emerald-mid">
               {formatPostDate(post.date)} · {post.readingMinutes} min read
             </p>
-            <h1 className="mt-5 max-w-4xl font-serif text-4xl md:text-6xl lg:text-7xl tracking-display text-emerald-deep leading-[1.05]">
+            <h1 className="mt-4 max-w-4xl font-display font-extrabold text-3xl sm:text-5xl tracking-display text-ink leading-[1.08]">
               {post.title}
             </h1>
-            <p className="mt-6 max-w-2xl text-lg md:text-xl text-ink-muted leading-relaxed">
+            <p className="mt-5 max-w-2xl text-base md:text-lg text-ink-muted leading-relaxed">
               {post.description}
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
-              <span className="text-emerald-deep font-medium">
-                {post.author}
-              </span>
-              <ul className="flex flex-wrap gap-2">
+
+            <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm pb-8 border-b border-border-soft">
+              <span className="font-semibold text-ink">{post.author}</span>
+              <ul className="flex flex-wrap gap-1.5">
                 {post.tags.map((t) => (
                   <li
                     key={t}
-                    className="text-xs uppercase tracking-[0.15em] px-2.5 py-1 border border-gold-base/40 rounded-sm text-emerald-deep"
+                    className="rounded-full bg-surface-soft border border-border-soft px-2.5 py-0.5 text-xs font-medium text-ink-muted"
                   >
                     {t}
                   </li>
                 ))}
               </ul>
             </div>
-            <GoldDivider width="medium" className="mt-12" />
           </Container>
         </section>
 
-        <section className="pb-20 md:pb-28">
+        <section className="pb-16 md:pb-24">
           <Container size="lg">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
               <div className="lg:col-span-8">
@@ -163,33 +161,37 @@ export default async function BlogPostPage({
                   />
                 </div>
 
-                <div className="mt-16">
+                <div className="mt-14 pt-8 border-t border-border-soft">
                   <VerseBlock size="sm" />
                 </div>
               </div>
 
               {headings.length > 0 && (
-                <aside className="lg:col-span-4 lg:sticky lg:top-28 self-start">
-                  <p className="label-eyebrow text-emerald-mid">In this note</p>
-                  <ol className="mt-5 space-y-3 border-l border-gold-base/40 pl-5">
-                    {headings.map((h) => (
-                      <li
-                        key={h.id}
-                        className={
-                          h.level === 3
-                            ? "pl-4 text-sm text-ink-muted"
-                            : "text-sm text-emerald-deep"
-                        }
-                      >
-                        <a
-                          href={`#${h.id}`}
-                          className="hover:text-emerald-mid transition-colors"
+                <aside className="lg:col-span-4 lg:sticky lg:top-24 self-start">
+                  <div className="rounded-2xl border border-border-soft bg-surface-soft p-5">
+                    <p className="label-eyebrow text-emerald-deep">
+                      In this note
+                    </p>
+                    <ol className="mt-4 space-y-2.5 border-l-2 border-emerald-soft pl-4">
+                      {headings.map((h) => (
+                        <li
+                          key={h.id}
+                          className={
+                            h.level === 3
+                              ? "pl-3 text-xs text-ink-muted"
+                              : "text-sm font-medium text-ink"
+                          }
                         >
-                          {h.text}
-                        </a>
-                      </li>
-                    ))}
-                  </ol>
+                          <a
+                            href={`#${h.id}`}
+                            className="hover:text-emerald-deep transition-colors"
+                          >
+                            {h.text}
+                          </a>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
                 </aside>
               )}
             </div>

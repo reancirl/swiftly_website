@@ -12,14 +12,14 @@ export function GoldDivider({
   align = "left",
 }: GoldDividerProps) {
   const widthClass =
-    width === "full" ? "w-full" : width === "medium" ? "w-24" : "w-12";
+    width === "full" ? "w-full" : width === "medium" ? "w-20" : "w-10";
   const alignClass = align === "center" ? "mx-auto" : "";
   return (
     <span
       role="presentation"
       aria-hidden="true"
       className={cn(
-        "block h-px gold-gradient",
+        "block h-[2px] rounded-full bg-gradient-to-r from-emerald-mid via-emerald-bright/60 to-gold-base/70",
         widthClass,
         alignClass,
         className,

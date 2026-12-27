@@ -3,15 +3,12 @@
 import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
 import Script from "next/script";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { submitContact, type ContactState } from "./actions";
-import { Input, Textarea, Select, Label } from "@/components/ui/Input";
+import { Input, Textarea, Label } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
-import { GoldDivider } from "@/components/brand/GoldDivider";
 
 const initial: ContactState = { status: "idle" };
-// Same "swiftlyph.online" Turnstile widget as the rest of the site so one
-// TURNSTILE_SECRET_KEY verifies every form. Safe to commit (public key).
 const turnstileSiteKey =
   process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "0x4AAAAAAD1ndoLLykVAG-aZ";
 
@@ -25,7 +22,7 @@ function SubmitButton() {
       disabled={pending}
       aria-disabled={pending}
     >
-      {pending ? "Sending…" : "Send inquiry"}
+      {pending ? "Sending…" : "Send message"}
       <ArrowRight size={16} />
     </Button>
   );
@@ -34,55 +31,47 @@ function SubmitButton() {
 function FieldError({ children }: { children?: string }) {
   if (!children) return null;
   return (
-    <p
-      role="alert"
-      className="mt-2 text-xs uppercase tracking-[0.15em] text-red-700"
-    >
+    <p role="alert" className="mt-1.5 text-xs font-medium text-red-600">
       {children}
     </p>
   );
 }
 
-export function ContactForm({
-  defaultEngagement,
-}: {
-  defaultEngagement?: string;
-}) {
+export function ContactForm() {
   const [state, formAction] = useActionState(submitContact, initial);
   const errs = state.fieldErrors ?? {};
   const v = state.values ?? {};
-  const engagement = v.engagement ?? defaultEngagement ?? "";
-  const budget = v.budget ?? (defaultEngagement === "subscription" ? "subscription" : "");
 
   if (state.status === "ok") {
     return (
-      <div className="border border-gold-base/40 rounded-sm p-10 bg-cream">
-        <p className="label-eyebrow gold-gradient-text">Received</p>
-        <p className="mt-5 font-serif italic text-2xl md:text-3xl text-emerald-deep tracking-tightish leading-snug">
-          Thank you. We&rsquo;ll be in touch swiftly.
-        </p>
-        <GoldDivider width="short" className="mt-6" />
-        <p className="mt-6 text-ink-muted leading-relaxed max-w-md">
-          A Swiftly principal will read your note and reply inside two business
-          days. If your project is urgent, email us directly and let us know.
+      <div className="rounded-3xl border border-emerald-mid/25 bg-emerald-soft/45 p-8 md:p-10">
+        <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-deep text-white">
+          <CheckCircle2 size={22} />
+        </span>
+        <h2 className="mt-5 font-display font-bold text-2xl text-ink tracking-tightish">
+          Got it — we&rsquo;ll reply swiftly!
+        </h2>
+        <p className="mt-3 text-ink-muted leading-relaxed max-w-md text-sm md:text-base">
+          Thanks for reaching out. One of our builders will read your note and
+          get back to you directly within a couple of business days.
         </p>
       </div>
     );
   }
 
   return (
-    <form action={formAction} className="space-y-6" noValidate>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+    <form action={formAction} className="space-y-5" noValidate>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <Label htmlFor="name">Your name</Label>
           <Input
             id="name"
             name="name"
             autoComplete="name"
+            placeholder="Alex Rivera"
             required
             defaultValue={v.name}
             aria-invalid={Boolean(errs.name)}
-            aria-describedby={errs.name ? "err-name" : undefined}
           />
           <FieldError>{errs.name}</FieldError>
         </div>
@@ -93,76 +82,34 @@ export function ContactForm({
             type="email"
             name="email"
             autoComplete="email"
+            placeholder="alex@company.com"
             required
             defaultValue={v.email}
             aria-invalid={Boolean(errs.email)}
-            aria-describedby={errs.email ? "err-email" : undefined}
           />
           <FieldError>{errs.email}</FieldError>
         </div>
       </div>
 
       <div>
-        <Label htmlFor="company">Company</Label>
+        <Label htmlFor="company">Company or project (optional)</Label>
         <Input
           id="company"
           name="company"
           autoComplete="organization"
+          placeholder="Acme Labs"
           defaultValue={v.company}
         />
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-        <div>
-          <Label htmlFor="engagement">How do you want to work with us?</Label>
-          <Select
-            id="engagement"
-            name="engagement"
-            required
-            defaultValue={engagement}
-            aria-invalid={Boolean(errs.engagement)}
-          >
-            <option value="" disabled>
-              Select an engagement…
-            </option>
-            <option value="custom">Custom Software Development</option>
-            <option value="subscription">Development Subscription</option>
-            <option value="fde">Forward Deployed Engineering</option>
-            <option value="unsure">Not sure yet</option>
-          </Select>
-          <FieldError>{errs.engagement}</FieldError>
-        </div>
-        <div>
-          <Label htmlFor="budget">Budget</Label>
-          <Select
-            id="budget"
-            name="budget"
-            required
-            defaultValue={budget}
-            aria-invalid={Boolean(errs.budget)}
-          >
-            <option value="" disabled>
-              Select a range…
-            </option>
-            <option value="subscription">Subscription — $1,498/mo</option>
-            <option value="under-15k">Custom — under $15k</option>
-            <option value="15k-40k">Custom — $15k – $40k</option>
-            <option value="40k-100k">Custom — $40k – $100k</option>
-            <option value="100k-plus">Custom — $100k+</option>
-            <option value="unsure">Not sure yet</option>
-          </Select>
-          <FieldError>{errs.budget}</FieldError>
-        </div>
-      </div>
-
       <div>
-        <Label htmlFor="message">Project details</Label>
+        <Label htmlFor="message">What are you working on?</Label>
         <Textarea
           id="message"
           name="message"
           required
-          rows={6}
-          placeholder="Tell us about the work, the team, and the timeline. The more concrete, the better."
+          rows={5}
+          placeholder="Tell us a bit about your idea, product, or question — casual is totally fine."
           defaultValue={v.message}
           aria-invalid={Boolean(errs.message)}
         />
@@ -181,41 +128,39 @@ export function ContactForm({
         />
       </div>
 
-      
-      
-     <div>
-  {turnstileSiteKey ? (
-    <>
-      <Script
-        src="https://challenges.cloudflare.com/turnstile/v0/api.js"
-        strategy="afterInteractive"
-        async
-        defer
-      />
-      <div
-        className="cf-turnstile"
-        data-sitekey={turnstileSiteKey}
-        data-theme="light"
-      />
-      <FieldError>{errs.turnstileToken}</FieldError>
-    </>
-  ) : (
-    <p className="text-sm text-red-700 border border-red-700/30 rounded-sm px-4 py-3">
-      Security check is not configured.
-    </p>
-  )}
-</div>
+      <div>
+        {turnstileSiteKey ? (
+          <>
+            <Script
+              src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+              strategy="afterInteractive"
+              async
+              defer
+            />
+            <div
+              className="cf-turnstile"
+              data-sitekey={turnstileSiteKey}
+              data-theme="light"
+            />
+            <FieldError>{errs.turnstileToken}</FieldError>
+          </>
+        ) : (
+          <p className="text-sm text-red-600 border border-red-200 bg-red-50 rounded-xl px-4 py-3">
+            Security check is not configured.
+          </p>
+        )}
+      </div>
 
-{state.message && (
-  <p
-    role="alert"
-    className="text-sm text-red-700 border border-red-700/30 rounded-sm px-4 py-3"
-  >
-    {state.message}
-  </p>
-)}
+      {state.message && (
+        <p
+          role="alert"
+          className="text-sm text-red-600 border border-red-200 bg-red-50 rounded-xl px-4 py-3"
+        >
+          {state.message}
+        </p>
+      )}
 
-      <div className="pt-2">
+      <div className="pt-1">
         <SubmitButton />
       </div>
     </form>

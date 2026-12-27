@@ -1,11 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Playfair_Display } from "next/font/google";
+import {
+  Inter,
+  Bricolage_Grotesque,
+  JetBrains_Mono,
+  Playfair_Display,
+  Caveat,
+} from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { RouteChrome } from "@/components/layout/RouteChrome";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { BrandLoader } from "@/components/brand/BrandLoader";
 import { SITE } from "@/lib/utils";
 
 const inter = Inter({
@@ -14,14 +19,36 @@ const inter = Inter({
   display: "swap",
 });
 
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-display-face",
+  display: "swap",
+});
+
+const jetbrains = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-jetbrains",
+  display: "swap",
+});
+
 const playfair = Playfair_Display({
   subsets: ["latin"],
+  style: ["normal", "italic"],
   variable: "--font-playfair",
   display: "swap",
 });
 
+const caveat = Caveat({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-caveat",
+  display: "swap",
+});
+
 export const viewport: Viewport = {
-  themeColor: "#006241",
+  themeColor: "#ffffff",
   width: "device-width",
   initialScale: 1,
 };
@@ -29,23 +56,20 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: `${SITE.name} — ${SITE.tagline}`,
+    default: `${SITE.name} — At the forefront of technology, creating opportunities.`,
     template: `%s — ${SITE.name}`,
   },
   description: SITE.description,
   applicationName: SITE.name,
   keywords: [
-    "software development agency",
-    "software development company Philippines",
-    "custom software development",
-    "development subscription",
-    "software development as a service",
-    "forward deployed engineering",
-    "embedded software engineering",
-    "AI-assisted software development",
-    "expert-led software engineering",
-    "Iligan software studio",
-    "Swiftly",
+    "Swiftlyph",
+    "Swiftly PH",
+    "software startup Philippines",
+    "Iligan City tech startup",
+    "product studio",
+    "web apps",
+    "ERP software",
+    "emerging technologies",
   ],
   authors: [{ name: SITE.name, url: SITE.url }],
   creator: SITE.name,
@@ -56,7 +80,7 @@ export const metadata: Metadata = {
     locale: "en_PH",
     url: SITE.url,
     siteName: SITE.name,
-    title: `${SITE.name} — ${SITE.tagline}`,
+    title: `${SITE.name} — At the forefront of technology, creating opportunities.`,
     description: SITE.description,
     images: [
       {
@@ -69,7 +93,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE.name} — ${SITE.tagline}`,
+    title: `${SITE.name} — At the forefront of technology, creating opportunities.`,
     description: SITE.description,
     images: ["/opengraph-image"],
   },
@@ -99,31 +123,15 @@ const organizationSchema = {
   email: SITE.email,
   address: {
     "@type": "PostalAddress",
-    addressLocality: "Iligan",
+    addressLocality: "Iligan City",
     addressCountry: "PH",
   },
-  sameAs: [SITE.social.facebook, SITE.social.instagram, SITE.social.linkedin],
-  hasOfferCatalog: {
-    "@type": "OfferCatalog",
-    name: "Engineering engagement models",
-    itemListElement: [
-      {
-        "@type": "Service",
-        name: "Custom Software Development",
-        url: `${SITE.url}/custom-development`,
-      },
-      {
-        "@type": "Service",
-        name: "Development Subscription",
-        url: `${SITE.url}/subscription`,
-      },
-      {
-        "@type": "Service",
-        name: "Forward Deployed Engineering",
-        url: `${SITE.url}/forward-deployed-engineering`,
-      },
-    ],
-  },
+  sameAs: [
+    SITE.social.facebook,
+    SITE.social.instagram,
+    SITE.social.linkedin,
+    SITE.social.x,
+  ],
 };
 
 const websiteSchema = {
@@ -139,17 +147,19 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${playfair.variable}`}>
-      <body className="bg-cream text-ink antialiased min-h-screen flex flex-col">
+    <html
+      lang="en"
+      className={`${inter.variable} ${bricolage.variable} ${jetbrains.variable} ${playfair.variable} ${caveat.variable}`}
+    >
+      <body className="bg-white text-ink antialiased min-h-screen flex flex-col">
         <JsonLd data={organizationSchema} id="org-schema" />
         <JsonLd data={websiteSchema} id="website-schema" />
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-emerald-deep focus:text-cream focus:px-4 focus:py-2 focus:rounded"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-emerald-deep focus:text-white focus:px-4 focus:py-2 focus:rounded-full"
         >
           Skip to content
         </a>
-        <BrandLoader />
         <RouteChrome>
           <Navbar />
         </RouteChrome>
