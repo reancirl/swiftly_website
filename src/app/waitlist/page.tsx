@@ -8,9 +8,9 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { WaitlistForm } from "./WaitlistForm";
 import { SITE } from "@/lib/utils";
 
-const title = "Join the waitlist | Swiftly Academy";
+const title = "Swiftly Academy | Teaching AI in the modern world";
 const description =
-  "We're building a hands-on program that teaches you to work with AI across software development, design, video, SEO, automation, and more. Tell us who you are and what you want to learn, and we'll shape the first cohorts around it.";
+  "Swiftly Academy is teaching AI in the modern world through hands-on cohorts across software development, design, video, SEO, automation, and more. Join the waitlist to help shape the first cohorts.";
 
 export const metadata: Metadata = {
   title,
@@ -89,12 +89,12 @@ export default function WaitlistPage() {
                 Swiftly Academy · Waitlist
               </span>
               <h1 className="mt-5 font-display font-extrabold text-4xl md:text-5xl leading-[1.06] tracking-display text-ink">
-                Learn to build{" "}
-                <span className="text-emerald-deep">with AI.</span>
+                Teaching AI in the{" "}
+                <span className="text-emerald-deep">modern world.</span>
               </h1>
               <p className="mt-4 text-ink-muted leading-relaxed">
-                Hands-on skills that actually ship, taught by practitioners.
-                First cohorts are small and{" "}
+                Hands-on skills that actually ship, taught by builders who use
+                AI every day. First cohorts are small and{" "}
                 <span className="font-semibold text-ink">
                   slots are limited
                 </span>

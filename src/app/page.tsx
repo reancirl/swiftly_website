@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/sections/Hero";
 import { CompaniesStrip } from "@/components/sections/CompaniesStrip";
+import { ServicesSection } from "@/components/sections/ServicesSection";
 import { ProductsShelf } from "@/components/sections/ProductsShelf";
 import { WorkPreview } from "@/components/sections/WorkPreview";
 import { CTABand } from "@/components/sections/CTABand";
@@ -33,6 +34,7 @@ export default function HomePage() {
 
       <Hero />
       <CompaniesStrip />
+      <ServicesSection />
       <ProductsShelf />
       <WorkPreview />
       <CTABand />

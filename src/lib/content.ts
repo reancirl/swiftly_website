@@ -1,4 +1,96 @@
 /* ================================================================== */
+/* Swiftly PH Services                                                */
+/* ================================================================== */
+
+export type ServiceItem = {
+  id: string;
+  name: string;
+  badge?: string;
+  summary: string;
+  highlights: string[];
+  ctaLabel: string;
+  href: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+};
+
+export const services: ServiceItem[] = [
+  {
+    id: "ai-consultancy",
+    name: "AI Consultancy",
+    badge: "First in the Region",
+    summary:
+      "As the first AI consultancy in the region, we help businesses adopt AI where it actually moves the needle: auditing real workflows, automating manual operations, and integrating practical AI tools into existing systems.",
+    highlights: [
+      "AI readiness and workflow audits",
+      "Practical AI agents and internal automation",
+      "Integrating AI into existing business tools",
+      "Clear roadmap focused on measurable ROI",
+    ],
+    ctaLabel: "Book an AI consultation",
+    href: "/contact?service=AI+Consultancy",
+  },
+  {
+    id: "custom-software",
+    name: "Custom Software & Internal Platforms",
+    summary:
+      "Bespoke ERPs, operational dashboards, and SaaS MVPs shaped around how your business actually runs, including replacing rigid or costly off-the-shelf tools.",
+    highlights: [
+      "Custom ERPs and internal ops systems",
+      "Replacing legacy or off-the-shelf software",
+      "MVP product engineering from idea to launch",
+      "Integrations with tools like QuickBooks and HubSpot",
+    ],
+    ctaLabel: "Discuss a custom build",
+    href: "/contact?service=Custom+Software+%26+Internal+Platforms",
+  },
+  {
+    id: "websites-ecommerce-seo",
+    name: "Websites, Ecommerce & SEO",
+    summary:
+      "Fast marketing sites, Shopify storefronts and custom apps, and technical SEO foundations designed to load quickly and compound organic discovery over time.",
+    highlights: [
+      "High-speed marketing and publishing websites",
+      "Shopify storefront builds, apps, and maintenance",
+      "Technical SEO and structured data foundations",
+      "Conversion-focused design and ongoing care",
+    ],
+    ctaLabel: "Start a web project",
+    href: "/contact?service=Websites%2C+Ecommerce+%26+SEO",
+  },
+  {
+    id: "forward-deployed-engineering",
+    name: "Forward Deployed Engineering",
+    summary:
+      "Embedded engineers working directly alongside your team to understand operations firsthand, own tough integrations end to end, and ship working systems into production.",
+    highlights: [
+      "Direct collaboration with your internal stakeholders",
+      "End-to-end ownership of technical bottlenecks",
+      "Rapid prototyping and production deployment",
+      "Clean documentation and team knowledge transfer",
+    ],
+    ctaLabel: "Inquire about FDE",
+    href: "/contact?service=Forward+Deployed+Engineering",
+  },
+  {
+    id: "corporate-ai-training",
+    name: "Corporate AI Training & Workshops",
+    summary:
+      "Hands-on workshops and upskilling programs built for teams adopting AI in the modern world, covering practical workflows for developers, operations, marketing, and leadership.",
+    highlights: [
+      "Tailored workshops for your company's real tasks",
+      "Hands-on AI workflows for technical and non-technical teams",
+      "Safe, responsible adoption guidelines",
+      "Backed by our Swiftly Academy curriculum",
+    ],
+    ctaLabel: "Book a team workshop",
+    href: "/contact?service=Corporate+AI+Training+%26+Workshops",
+    secondaryLabel: "Explore Swiftly Academy",
+    secondaryHref: "/waitlist",
+  },
+];
+
+/* ================================================================== */
 /* Swiftly PH Software Products (7 locked product identities)         */
 /* ================================================================== */
 

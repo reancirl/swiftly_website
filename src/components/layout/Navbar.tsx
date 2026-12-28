@@ -10,8 +10,10 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "./Container";
 
 const NAV_LINKS = [
+  { href: "/services", label: "Services" },
   { href: "/products", label: "Products" },
   { href: "/work", label: "Projects" },
+  { href: "/pricing", label: "Pricing" },
   { href: "/about", label: "About" },
   { href: "/blog", label: "Journal" },
 ];

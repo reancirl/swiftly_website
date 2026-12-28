@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
-import { Mail, MapPin, Clock } from "lucide-react";
+import Link from "next/link";
+import { Mail, MapPin, Clock, ArrowRight } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { FishIcon } from "@/components/brand/FishIcon";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ContactForm } from "./ContactForm";
-import { products } from "@/lib/content";
+import { findInquiryConfig } from "@/lib/inquiry-forms";
 import { SITE } from "@/lib/utils";
 
 const title = "Contact";
 const description =
-  "Request a product demo or discuss a custom software project with our builders in Iligan City, Philippines.";
+  "Request a product demo or book a service consultation with our builders in Iligan City, Philippines.";
 
 export const metadata: Metadata = {
   title,
@@ -51,13 +52,10 @@ const contactSchema = {
 export default async function ContactPage({
   searchParams,
 }: {
-  searchParams: Promise<{ product?: string }>;
+  searchParams: Promise<{ product?: string; service?: string }>;
 }) {
-  const { product: rawProduct } = await searchParams;
-  const matchedProduct = rawProduct
-    ? products.find((p) => p.name.toLowerCase() === rawProduct.toLowerCase())
-    : undefined;
-  const defaultProduct = matchedProduct?.name;
+  const { product: rawProduct, service: rawService } = await searchParams;
+  const activeConfig = findInquiryConfig(rawProduct, rawService);
 
   return (
     <>
@@ -67,13 +65,13 @@ export default async function ContactPage({
       <section className="pt-14 md:pt-20 pb-10 bg-white">
         <Container size="xl">
           <span className="inline-flex items-center gap-2 rounded-full bg-emerald-soft px-3 py-1 font-mono text-[0.7rem] font-medium uppercase tracking-[0.14em] text-emerald-deep">
-            {defaultProduct ? "Request a Demo" : "Say hi"}
+            {activeConfig ? activeConfig.badge : "Say hi"}
           </span>
           <h1 className="mt-5 max-w-2xl font-display font-extrabold text-4xl md:text-6xl tracking-display text-ink leading-[1.05]">
-            {defaultProduct ? (
+            {activeConfig ? (
               <>
                 Let&rsquo;s talk about{" "}
-                <span className="text-emerald-deep">{defaultProduct}.</span>
+                <span className="text-emerald-deep">{activeConfig.name}.</span>
               </>
             ) : (
               <>
@@ -83,9 +81,9 @@ export default async function ContactPage({
             )}
           </h1>
           <p className="mt-5 max-w-xl text-base md:text-lg text-ink-muted leading-relaxed">
-            {defaultProduct
-              ? `Tell us a bit about your business and workflow so our team can walk you through ${defaultProduct}.`
-              : "Looking for custom software development or interested in one of our Swiftly PH products? Drop us a note and one of our builders will reply directly."}
+            {activeConfig
+              ? activeConfig.intro
+              : "Pick a specific product or service form below, or send us a general message and one of our builders will reply directly."}
           </p>
         </Container>
       </section>
@@ -95,7 +93,7 @@ export default async function ContactPage({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
             <div className="lg:col-span-7">
               <div className="rounded-3xl border border-border-soft bg-surface-soft/50 p-6 sm:p-8">
-                <ContactForm defaultProduct={defaultProduct} />
+                <ContactForm initialOfferingId={activeConfig?.id ?? ""} />
               </div>
             </div>
 
@@ -135,6 +133,16 @@ export default async function ContactPage({
                     </span>
                   </li>
                 </ul>
+
+                <div className="mt-6 pt-5 border-t border-border-soft">
+                  <Link
+                    href="/pricing"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-deep hover:text-emerald-mid"
+                  >
+                    Compare base pricing across all products &amp; services
+                    <ArrowRight size={13} />
+                  </Link>
+                </div>
               </div>
 
               <div className="relative overflow-hidden rounded-3xl border border-emerald-deep/15 bg-emerald-soft/55 p-6 sm:p-8">

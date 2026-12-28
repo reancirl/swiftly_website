@@ -2,17 +2,18 @@
 
 import "server-only";
 import { z } from "zod";
+import { inquiryFormConfigs, type InquiryFormConfig } from "@/lib/inquiry-forms";
 
 const CONTACT_RECIPIENT = "reancirl@gmail.com";
 const RESEND_ENDPOINT = "https://api.resend.com/emails";
 const TURNSTILE_ENDPOINT =
   "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 
-const ContactSchema = z.object({
+const BaseContactSchema = z.object({
   name: z.string().min(2, "Please enter your name.").max(120),
   email: z.string().email("Please enter a valid email address."),
   company: z.string().max(160).optional().or(z.literal("")),
-  product: z.string().max(120).optional().or(z.literal("")),
+  offeringId: z.string().max(80).optional().or(z.literal("")),
   message: z
     .string()
     .min(10, "Tell us a little more (at least 10 characters).")
@@ -25,8 +26,8 @@ const ContactSchema = z.object({
 export type ContactState = {
   status: "idle" | "ok" | "error";
   message?: string;
-  fieldErrors?: Partial<Record<keyof z.infer<typeof ContactSchema>, string>>;
-  values?: Partial<Record<keyof z.infer<typeof ContactSchema>, string>>;
+  fieldErrors?: Record<string, string>;
+  values?: Record<string, string | string[]>;
 };
 
 function escapeHtml(value: string) {
@@ -76,45 +77,52 @@ async function verifyTurnstile(token: string) {
   return true;
 }
 
-async function sendInquiry(data: z.infer<typeof ContactSchema>) {
+async function sendInquiry(
+  data: z.infer<typeof BaseContactSchema>,
+  config: InquiryFormConfig | undefined,
+  extraRows: { label: string; value: string }[],
+) {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
     throw new Error("RESEND_API_KEY is not configured.");
   }
 
   const company = data.company || "Not provided";
-  const product = data.product || "";
-  const subjectPrefix = product ? `[${product}] ` : "";
+  const topicName = config?.name ?? "";
+  const subjectPrefix = topicName ? `[${topicName}] ` : "";
   const subjectCompany = data.company ? ` (${data.company})` : "";
   const from =
     process.env.CONTACT_FROM_EMAIL ??
     "Swiftlyph Contact <onboarding@resend.dev>";
 
   const text = [
-    product ? `New Swiftlyph product inquiry: ${product}` : "New Swiftlyph message",
+    topicName
+      ? `New Swiftlyph ${config?.kind === "product" ? "product demo" : "service"} inquiry: ${topicName}`
+      : "New Swiftlyph message",
     "",
     `Name: ${data.name}`,
     `Email: ${data.email}`,
-    `Company / Project: ${company}`,
-    ...(product ? [`Product: ${product}`] : []),
+    `Company / Organization: ${company}`,
+    ...(topicName ? [`Offering: ${topicName} (${config?.basePriceSummary})`] : []),
+    ...extraRows.map((r) => `${r.label}: ${r.value}`),
     "",
     "Message:",
     data.message,
   ].join("\n");
 
-  const productRow = product
-    ? `<tr><td style="padding: 8px 12px; border-bottom: 1px solid #e4ebe7; font-weight: 700;">Product</td><td style="padding: 8px 12px; border-bottom: 1px solid #e4ebe7;">${escapeHtml(product)}</td></tr>`
-    : "";
+  const tableRow = (label: string, value: string) =>
+    `<tr><td style="padding: 8px 12px; border-bottom: 1px solid #e4ebe7; font-weight: 700; width: 38%;">${escapeHtml(label)}</td><td style="padding: 8px 12px; border-bottom: 1px solid #e4ebe7;">${value}</td></tr>`;
 
   const html = `
     <div style="font-family: Arial, sans-serif; color: #101915; line-height: 1.6; max-width: 680px; margin: 0 auto;">
-      <h1 style="color: #006241; font-size: 22px; margin-bottom: 20px;">${product ? `Product inquiry: ${escapeHtml(product)}` : "New Swiftlyph message"}</h1>
+      <h1 style="color: #006241; font-size: 22px; margin-bottom: 20px;">${topicName ? `Inquiry: ${escapeHtml(topicName)}` : "New Swiftlyph message"}</h1>
       <table style="width: 100%; border-collapse: collapse; margin-bottom: 24px;">
         <tbody>
-          <tr><td style="padding: 8px 12px; border-bottom: 1px solid #e4ebe7; font-weight: 700;">Name</td><td style="padding: 8px 12px; border-bottom: 1px solid #e4ebe7;">${escapeHtml(data.name)}</td></tr>
-          <tr><td style="padding: 8px 12px; border-bottom: 1px solid #e4ebe7; font-weight: 700;">Email</td><td style="padding: 8px 12px; border-bottom: 1px solid #e4ebe7;"><a href="mailto:${escapeHtml(data.email)}">${escapeHtml(data.email)}</a></td></tr>
-          <tr><td style="padding: 8px 12px; border-bottom: 1px solid #e4ebe7; font-weight: 700;">Company / Project</td><td style="padding: 8px 12px; border-bottom: 1px solid #e4ebe7;">${escapeHtml(company)}</td></tr>
-          ${productRow}
+          ${tableRow("Name", escapeHtml(data.name))}
+          ${tableRow("Email", `<a href="mailto:${escapeHtml(data.email)}">${escapeHtml(data.email)}</a>`)}
+          ${tableRow("Company / Organization", escapeHtml(company))}
+          ${topicName ? tableRow("Offering", `${escapeHtml(topicName)} (${escapeHtml(config?.basePriceSummary ?? "")})`) : ""}
+          ${extraRows.map((r) => tableRow(r.label, escapeHtml(r.value))).join("")}
         </tbody>
       </table>
       <h2 style="color: #006241; font-size: 16px;">Message</h2>
@@ -153,28 +161,69 @@ export async function submitContact(
   _prev: ContactState,
   formData: FormData,
 ): Promise<ContactState> {
-  const raw = {
+  const offeringId = String(formData.get("offeringId") ?? "").trim();
+  const config = inquiryFormConfigs.find((c) => c.id === offeringId);
+
+  const rawValues: Record<string, string | string[]> = {
     name: String(formData.get("name") ?? ""),
     email: String(formData.get("email") ?? ""),
     company: String(formData.get("company") ?? ""),
-    product: String(formData.get("product") ?? ""),
+    offeringId,
     message: String(formData.get("message") ?? ""),
     turnstileToken: String(formData.get("cf-turnstile-response") ?? ""),
     website: String(formData.get("website") ?? ""),
   };
 
-  const parsed = ContactSchema.safeParse(raw);
+  const fieldErrors: Record<string, string> = {};
+  const extraRows: { label: string; value: string }[] = [];
+
+  if (config) {
+    for (const field of config.fields) {
+      const formKey = `detail_${field.name}`;
+      if (field.type === "checkbox-group") {
+        const picked = formData
+          .getAll(formKey)
+          .map(String)
+          .filter((v) => field.options.includes(v));
+        rawValues[formKey] = picked;
+        if (picked.length > 0) {
+          extraRows.push({ label: field.label, value: picked.join(", ") });
+        }
+      } else {
+        const val = String(formData.get(formKey) ?? "").trim();
+        rawValues[formKey] = val;
+        if (field.required && !val) {
+          fieldErrors[formKey] = `Please complete "${field.label}".`;
+        } else if (val) {
+          extraRows.push({ label: field.label, value: val.slice(0, 400) });
+        }
+      }
+    }
+  }
+
+  const parsed = BaseContactSchema.safeParse({
+    name: rawValues.name,
+    email: rawValues.email,
+    company: rawValues.company,
+    offeringId: rawValues.offeringId,
+    message: rawValues.message,
+    turnstileToken: rawValues.turnstileToken,
+    website: rawValues.website,
+  });
+
   if (!parsed.success) {
-    const fieldErrors: ContactState["fieldErrors"] = {};
     for (const issue of parsed.error.issues) {
-      const key = issue.path[0] as keyof z.infer<typeof ContactSchema>;
+      const key = String(issue.path[0]);
       if (!fieldErrors[key]) fieldErrors[key] = issue.message;
     }
+  }
+
+  if (Object.keys(fieldErrors).length > 0 || !parsed.success) {
     return {
       status: "error",
       message: "Please review the highlighted fields.",
       fieldErrors,
-      values: raw,
+      values: rawValues,
     };
   }
 
@@ -190,11 +239,11 @@ export async function submitContact(
       return {
         status: "error",
         message: "Please complete the security check and try again.",
-        values: raw,
+        values: rawValues,
       };
     }
 
-    await sendInquiry(parsed.data);
+    await sendInquiry(parsed.data, config, extraRows);
   } catch (error) {
     console.error(
       "[contact] failed to deliver message",
@@ -204,7 +253,7 @@ export async function submitContact(
       status: "error",
       message:
         "We couldn't send your message right now. Please try again or email us directly.",
-      values: raw,
+      values: rawValues,
     };
   }
 
