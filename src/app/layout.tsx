@@ -22,28 +22,25 @@ const inter = Inter({
 
 const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
   variable: "--font-display-face",
   display: "swap",
 });
 
 const jetbrains = JetBrains_Mono({
   subsets: ["latin"],
-  weight: ["400", "500"],
   variable: "--font-jetbrains",
   display: "swap",
 });
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
-  style: ["normal", "italic"],
+  style: ["italic"],
   variable: "--font-playfair",
   display: "swap",
 });
 
 const caveat = Caveat({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
   variable: "--font-caveat",
   display: "swap",
 });
