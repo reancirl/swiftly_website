@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import {
   Inter,
   Bricolage_Grotesque,
@@ -152,6 +153,15 @@ export default function RootLayout({
       className={`${inter.variable} ${bricolage.variable} ${jetbrains.variable} ${playfair.variable} ${caveat.variable}`}
     >
       <body className="bg-white text-ink antialiased min-h-screen flex flex-col">
+        <Script
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-NWNBJNLW"
+          strategy="afterInteractive"
+        />
+        <Script id="google-tag-init" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`}
+        </Script>
         <JsonLd data={organizationSchema} id="org-schema" />
         <JsonLd data={websiteSchema} id="website-schema" />
         <a
