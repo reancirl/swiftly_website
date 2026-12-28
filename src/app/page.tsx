@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/sections/Hero";
 import { CompaniesStrip } from "@/components/sections/CompaniesStrip";
-import { WorkPreview } from "@/components/sections/WorkPreview";
 import { ProductsShelf } from "@/components/sections/ProductsShelf";
+import { WorkPreview } from "@/components/sections/WorkPreview";
 import { CTABand } from "@/components/sections/CTABand";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SITE } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: `${SITE.name} — ${SITE.tagline}`,
+  title: `${SITE.name} | Software Development Agency & Product Studio`,
   description: SITE.description,
   alternates: { canonical: "/" },
   openGraph: {
     url: SITE.url,
-    title: `${SITE.name} — ${SITE.tagline}`,
+    title: `${SITE.name} | Software Development Agency & Product Studio`,
     description: SITE.description,
   },
 };
@@ -33,8 +33,8 @@ export default function HomePage() {
 
       <Hero />
       <CompaniesStrip />
-      <WorkPreview />
       <ProductsShelf />
+      <WorkPreview />
       <CTABand />
     </>
   );

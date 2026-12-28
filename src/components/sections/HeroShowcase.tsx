@@ -7,21 +7,21 @@ import { caseStudies, type CaseStudy } from "@/lib/content";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/Button";
 
-// 8 curated highlights (16 total in track) — keeps GPU & image decoding snappy
+// 8 curated featured client projects with approved visual covers
 const SHOWCASE_SLUGS = [
-  "mikaro-erp-car-dealership",
-  "buffalo-built-wyoming-design-build",
-  "debtease-loan-management-platform",
-  "jovadi-shopify-storefront",
-  "connect-nigeria-marketplace-platform",
   "8drive-car-rental-erp",
-  "elite-anywhere-terminal",
-  "crateonscene-mvp",
+  "axelis-academy-va-training",
+  "lawnops-seasonal-services",
+  "buffalo-built-wyoming-design-build",
+  "tomas-baking-supplies-pos",
+  "debtease-loan-management-platform",
+  "wuling-car-dealership-erp",
+  "jovadi-shopify-storefront",
 ];
 
 const showcaseItems: CaseStudy[] = SHOWCASE_SLUGS.map((slug) =>
   caseStudies.find((s) => s.slug === slug),
-).filter((s): s is CaseStudy => Boolean(s));
+).filter((s): s is CaseStudy => Boolean(s && s.cover));
 
 export function HeroShowcase() {
   const [selected, setSelected] = useState<CaseStudy | null>(null);
@@ -58,7 +58,6 @@ export function HeroShowcase() {
           {track.map((study, idx) => {
             const containedCover = study.coverFit === "contain";
             const lightCover = study.coverBackground === "light";
-            const isProduct = study.slug === "mikaro-erp-car-dealership";
             const staggerClass =
               idx % 2 === 1 ? "translate-y-2" : "-translate-y-1";
 
@@ -67,7 +66,7 @@ export function HeroShowcase() {
                 key={`${study.slug}-${idx}`}
                 type="button"
                 onClick={() => setSelected(study)}
-                aria-label={`Preview ${study.client} — ${study.title}`}
+                aria-label={`Preview ${study.client}: ${study.title}`}
                 className={cn(
                   "group relative flex w-[235px] sm:w-[265px] md:w-[285px] shrink-0 flex-col overflow-hidden rounded-[1.5rem] border-2 border-border-soft bg-white text-left shadow-sm transition-transform duration-200 ease-out hover:-translate-y-2 hover:border-emerald-mid/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-mid focus-visible:ring-offset-2 cursor-pointer",
                   staggerClass,
@@ -78,28 +77,18 @@ export function HeroShowcase() {
                   <span className="flex items-center gap-2 min-w-0">
                     <span
                       aria-hidden="true"
-                      className={cn(
-                        "h-2 w-2 shrink-0 rounded-full",
-                        isProduct ? "bg-gold-base" : "bg-emerald-mid",
-                      )}
+                      className="h-2 w-2 shrink-0 rounded-full bg-emerald-mid"
                     />
                     <span className="truncate font-display text-sm font-extrabold tracking-tight text-ink group-hover:text-emerald-deep transition-colors">
                       {study.client}
                     </span>
                   </span>
-                  <span
-                    className={cn(
-                      "shrink-0 rounded-full px-2 py-0.5 font-mono text-[0.62rem] font-medium",
-                      isProduct
-                        ? "bg-gold-light/55 text-gold-dark"
-                        : "bg-emerald-soft text-emerald-deep",
-                    )}
-                  >
-                    {isProduct ? "Product" : study.metric}
+                  <span className="shrink-0 rounded-full bg-emerald-soft px-2 py-0.5 font-mono text-[0.62rem] font-medium text-emerald-deep">
+                    {study.metric}
                   </span>
                 </span>
 
-                {/* Visual showcase body — no backdrop-blur for silky 60fps */}
+                {/* Visual showcase body without backdrop-blur for smooth 60fps */}
                 <span
                   className={cn(
                     "relative block w-full aspect-[4/3.6] overflow-hidden",
@@ -110,18 +99,20 @@ export function HeroShowcase() {
                       : "bg-surface-soft",
                   )}
                 >
-                  <Image
-                    src={study.cover}
-                    alt={`${study.client} — ${study.title}`}
-                    fill
-                    quality={70}
-                    loading={idx < 5 ? "eager" : "lazy"}
-                    sizes="(max-width: 640px) 235px, 285px"
-                    className={cn(
-                      "transition-transform duration-300 ease-out group-hover:scale-[1.04]",
-                      containedCover ? "object-contain p-7" : "object-cover",
-                    )}
-                  />
+                  {study.cover && (
+                    <Image
+                      src={study.cover}
+                      alt={`${study.client}: ${study.title}`}
+                      fill
+                      quality={70}
+                      loading={idx < 5 ? "eager" : "lazy"}
+                      sizes="(max-width: 640px) 235px, 285px"
+                      className={cn(
+                        "transition-transform duration-300 ease-out group-hover:scale-[1.04]",
+                        containedCover ? "object-contain p-7" : "object-cover",
+                      )}
+                    />
+                  )}
                   <span className="pointer-events-none absolute inset-x-3 bottom-3 flex items-center justify-between gap-2 rounded-xl bg-white/95 px-3 py-2 text-[0.72rem] font-semibold text-ink shadow-xs border border-border-soft/90">
                     <span className="truncate">{study.outcome}</span>
                     <ArrowRight
@@ -158,29 +149,31 @@ export function HeroShowcase() {
               <X size={16} />
             </button>
 
-            <div
-              className={cn(
-                "relative aspect-[16/9] w-full border-b border-border-soft overflow-hidden",
-                selected.coverFit === "contain"
-                  ? selected.coverBackground === "light"
-                    ? "bg-surface-soft"
-                    : "bg-[#0B1410]"
-                  : "bg-surface-soft",
-              )}
-            >
-              <Image
-                src={selected.cover}
-                alt={`${selected.client} — ${selected.title}`}
-                fill
-                quality={75}
-                sizes="(max-width: 640px) 100vw, 576px"
-                className={
+            {selected.cover && (
+              <div
+                className={cn(
+                  "relative aspect-[16/9] w-full border-b border-border-soft overflow-hidden",
                   selected.coverFit === "contain"
-                    ? "object-contain p-10"
-                    : "object-cover"
-                }
-              />
-            </div>
+                    ? selected.coverBackground === "light"
+                      ? "bg-surface-soft"
+                      : "bg-[#0B1410]"
+                    : "bg-surface-soft",
+                )}
+              >
+                <Image
+                  src={selected.cover}
+                  alt={`${selected.client}: ${selected.title}`}
+                  fill
+                  quality={75}
+                  sizes="(max-width: 640px) 100vw, 576px"
+                  className={
+                    selected.coverFit === "contain"
+                      ? "object-contain p-10"
+                      : "object-cover"
+                  }
+                />
+              </div>
+            )}
 
             <div className="p-6 sm:p-7">
               <div className="flex flex-wrap items-center gap-2">
@@ -200,19 +193,17 @@ export function HeroShowcase() {
                 {selected.title}
               </h3>
 
-              <p className="mt-3 text-sm leading-relaxed text-ink-muted line-clamp-4">
-                {selected.brief}
-              </p>
-
-              <div className="mt-4 flex flex-wrap gap-1.5">
-                {selected.stack.slice(0, 4).map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-full bg-surface-soft border border-border-soft px-2.5 py-0.5 text-xs font-medium text-ink-muted"
-                  >
-                    {tag}
+              <div className="mt-4 space-y-2.5 text-sm leading-relaxed">
+                <p className="text-ink-muted">
+                  <span className="font-semibold text-ink">Problem: </span>
+                  {selected.problem}
+                </p>
+                <p className="text-ink-muted">
+                  <span className="font-semibold text-emerald-deep">
+                    Solution:{" "}
                   </span>
-                ))}
+                  {selected.solution}
+                </p>
               </div>
 
               <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -233,7 +224,7 @@ export function HeroShowcase() {
                     variant="outline"
                     size="md"
                   >
-                    Visit live site
+                    Visit client site
                     <ExternalLink size={14} />
                   </Button>
                 )}

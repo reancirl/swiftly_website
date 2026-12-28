@@ -4,11 +4,12 @@ import { Container } from "@/components/layout/Container";
 import { FishIcon } from "@/components/brand/FishIcon";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ContactForm } from "./ContactForm";
+import { products } from "@/lib/content";
 import { SITE } from "@/lib/utils";
 
-const title = "Say hi — Swiftlyph";
+const title = "Contact";
 const description =
-  "Got an idea, product, or question? Send a quick message to the Swiftlyph team in Iligan, Philippines — real builders read every note.";
+  "Request a product demo or discuss a custom software project with our builders in Iligan City, Philippines.";
 
 export const metadata: Metadata = {
   title,
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
   openGraph: {
     url: `${SITE.url}/contact`,
-    title: `${title} — ${SITE.name}`,
+    title: `${title} | ${SITE.name}`,
     description,
   },
 };
@@ -47,7 +48,17 @@ const contactSchema = {
   },
 };
 
-export default function ContactPage() {
+export default async function ContactPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ product?: string }>;
+}) {
+  const { product: rawProduct } = await searchParams;
+  const matchedProduct = rawProduct
+    ? products.find((p) => p.name.toLowerCase() === rawProduct.toLowerCase())
+    : undefined;
+  const defaultProduct = matchedProduct?.name;
+
   return (
     <>
       <JsonLd data={breadcrumbSchema} id="contact-breadcrumb" />
@@ -56,16 +67,25 @@ export default function ContactPage() {
       <section className="pt-14 md:pt-20 pb-10 bg-white">
         <Container size="xl">
           <span className="inline-flex items-center gap-2 rounded-full bg-emerald-soft px-3 py-1 font-mono text-[0.7rem] font-medium uppercase tracking-[0.14em] text-emerald-deep">
-            Say hi
+            {defaultProduct ? "Request a Demo" : "Say hi"}
           </span>
           <h1 className="mt-5 max-w-2xl font-display font-extrabold text-4xl md:text-6xl tracking-display text-ink leading-[1.05]">
-            Let&rsquo;s build something{" "}
-            <span className="text-emerald-deep">good together.</span>
+            {defaultProduct ? (
+              <>
+                Let&rsquo;s talk about{" "}
+                <span className="text-emerald-deep">{defaultProduct}.</span>
+              </>
+            ) : (
+              <>
+                Let&rsquo;s build something{" "}
+                <span className="text-emerald-deep">good together.</span>
+              </>
+            )}
           </h1>
           <p className="mt-5 max-w-xl text-base md:text-lg text-ink-muted leading-relaxed">
-            Have a project in mind, curious about one of our tools, or just want
-            to say hello? Drop us a note and one of our builders will reply
-            directly.
+            {defaultProduct
+              ? `Tell us a bit about your business and workflow so our team can walk you through ${defaultProduct}.`
+              : "Looking for custom software development or interested in one of our Swiftly PH products? Drop us a note and one of our builders will reply directly."}
           </p>
         </Container>
       </section>
@@ -75,7 +95,7 @@ export default function ContactPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
             <div className="lg:col-span-7">
               <div className="rounded-3xl border border-border-soft bg-surface-soft/50 p-6 sm:p-8">
-                <ContactForm />
+                <ContactForm defaultProduct={defaultProduct} />
               </div>
             </div>
 
@@ -111,7 +131,7 @@ export default function ContactPage() {
                       className="mt-0.5 shrink-0 text-emerald-mid"
                     />
                     <span className="text-ink-muted">
-                      Usually replies within 1–2 business days.
+                      Usually replies within 1 to 2 business days.
                     </span>
                   </li>
                 </ul>
@@ -129,8 +149,8 @@ export default function ContactPage() {
                   No sales layer.
                 </p>
                 <p className="mt-2 text-sm text-ink-muted leading-relaxed max-w-xs">
-                  Your message goes straight to the people who design and write
-                  the code.
+                  Your message goes straight to the people who design and build
+                  our custom systems and products.
                 </p>
               </div>
             </aside>

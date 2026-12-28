@@ -12,9 +12,10 @@ const ContactSchema = z.object({
   name: z.string().min(2, "Please enter your name.").max(120),
   email: z.string().email("Please enter a valid email address."),
   company: z.string().max(160).optional().or(z.literal("")),
+  product: z.string().max(120).optional().or(z.literal("")),
   message: z
     .string()
-    .min(10, "Tell us a little more — at least 10 characters.")
+    .min(10, "Tell us a little more (at least 10 characters).")
     .max(4000),
   turnstileToken: z.string().min(1, "Please complete the security check."),
   // honeypot
@@ -82,30 +83,38 @@ async function sendInquiry(data: z.infer<typeof ContactSchema>) {
   }
 
   const company = data.company || "Not provided";
-  const subjectCompany = data.company ? ` — ${data.company}` : "";
+  const product = data.product || "";
+  const subjectPrefix = product ? `[${product}] ` : "";
+  const subjectCompany = data.company ? ` (${data.company})` : "";
   const from =
     process.env.CONTACT_FROM_EMAIL ??
     "Swiftlyph Contact <onboarding@resend.dev>";
 
   const text = [
-    "New Swiftlyph message",
+    product ? `New Swiftlyph product inquiry: ${product}` : "New Swiftlyph message",
     "",
     `Name: ${data.name}`,
     `Email: ${data.email}`,
     `Company / Project: ${company}`,
+    ...(product ? [`Product: ${product}`] : []),
     "",
     "Message:",
     data.message,
   ].join("\n");
 
+  const productRow = product
+    ? `<tr><td style="padding: 8px 12px; border-bottom: 1px solid #e4ebe7; font-weight: 700;">Product</td><td style="padding: 8px 12px; border-bottom: 1px solid #e4ebe7;">${escapeHtml(product)}</td></tr>`
+    : "";
+
   const html = `
     <div style="font-family: Arial, sans-serif; color: #101915; line-height: 1.6; max-width: 680px; margin: 0 auto;">
-      <h1 style="color: #006241; font-size: 22px; margin-bottom: 20px;">New Swiftlyph message</h1>
+      <h1 style="color: #006241; font-size: 22px; margin-bottom: 20px;">${product ? `Product inquiry: ${escapeHtml(product)}` : "New Swiftlyph message"}</h1>
       <table style="width: 100%; border-collapse: collapse; margin-bottom: 24px;">
         <tbody>
           <tr><td style="padding: 8px 12px; border-bottom: 1px solid #e4ebe7; font-weight: 700;">Name</td><td style="padding: 8px 12px; border-bottom: 1px solid #e4ebe7;">${escapeHtml(data.name)}</td></tr>
           <tr><td style="padding: 8px 12px; border-bottom: 1px solid #e4ebe7; font-weight: 700;">Email</td><td style="padding: 8px 12px; border-bottom: 1px solid #e4ebe7;"><a href="mailto:${escapeHtml(data.email)}">${escapeHtml(data.email)}</a></td></tr>
           <tr><td style="padding: 8px 12px; border-bottom: 1px solid #e4ebe7; font-weight: 700;">Company / Project</td><td style="padding: 8px 12px; border-bottom: 1px solid #e4ebe7;">${escapeHtml(company)}</td></tr>
+          ${productRow}
         </tbody>
       </table>
       <h2 style="color: #006241; font-size: 16px;">Message</h2>
@@ -123,7 +132,7 @@ async function sendInquiry(data: z.infer<typeof ContactSchema>) {
       from,
       to: [CONTACT_RECIPIENT],
       reply_to: data.email,
-      subject: `New message from ${data.name}${subjectCompany}`,
+      subject: `${subjectPrefix}New message from ${data.name}${subjectCompany}`,
       text,
       html,
     }),
@@ -148,6 +157,7 @@ export async function submitContact(
     name: String(formData.get("name") ?? ""),
     email: String(formData.get("email") ?? ""),
     company: String(formData.get("company") ?? ""),
+    product: String(formData.get("product") ?? ""),
     message: String(formData.get("message") ?? ""),
     turnstileToken: String(formData.get("cf-turnstile-response") ?? ""),
     website: String(formData.get("website") ?? ""),

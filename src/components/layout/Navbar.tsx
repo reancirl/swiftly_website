@@ -10,8 +10,8 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "./Container";
 
 const NAV_LINKS = [
+  { href: "/products", label: "Products" },
   { href: "/work", label: "Projects" },
-  { href: "/#products", label: "Products & Tools" },
   { href: "/about", label: "About" },
   { href: "/blog", label: "Journal" },
 ];
@@ -54,7 +54,7 @@ export function Navbar() {
           >
             <Link
               href="/"
-              aria-label="Swiftlyph — home"
+              aria-label="Swiftlyph home"
               className="flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-mid/40 rounded-lg"
             >
               <Logo variant="light" size={38} priority />

@@ -56,8 +56,8 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: `${SITE.name} — At the forefront of technology, creating opportunities.`,
-    template: `%s — ${SITE.name}`,
+    default: `${SITE.name} | At the forefront of technology, creating opportunities.`,
+    template: `%s | ${SITE.name}`,
   },
   description: SITE.description,
   applicationName: SITE.name,
@@ -80,20 +80,20 @@ export const metadata: Metadata = {
     locale: "en_PH",
     url: SITE.url,
     siteName: SITE.name,
-    title: `${SITE.name} — At the forefront of technology, creating opportunities.`,
+    title: `${SITE.name} | At the forefront of technology, creating opportunities.`,
     description: SITE.description,
     images: [
       {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: `${SITE.name} — ${SITE.tagline}`,
+        alt: `${SITE.name}: ${SITE.tagline}`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE.name} — At the forefront of technology, creating opportunities.`,
+    title: `${SITE.name} | At the forefront of technology, creating opportunities.`,
     description: SITE.description,
     images: ["/opengraph-image"],
   },

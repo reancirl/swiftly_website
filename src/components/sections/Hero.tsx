@@ -17,7 +17,7 @@ const CREW_AVATARS = [
 export function Hero() {
   return (
     <section className="relative overflow-hidden bg-white">
-      {/* Pure radial-gradient mint wash — zero GPU blur() cost */}
+      {/* Pure radial-gradient mint wash for fast GPU rendering */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_38%_at_50%_0%,rgba(228,247,237,0.75),transparent_70%)]"
@@ -29,11 +29,11 @@ export function Hero() {
         as="div"
         className="relative pt-10 pb-6 md:pt-16 md:pb-8 text-center"
       >
-        {/* Top startup pill */}
+        {/* Top pill: dual identity (Agency + Product Studio) */}
         <div className="inline-flex items-center gap-2.5 rounded-full border border-border-soft bg-white px-3.5 py-1.5 shadow-xs">
           <FishIcon color="brand" size={18} />
           <span className="text-xs font-semibold text-ink">
-            Small crew · Big builds
+            Software Agency &amp; Product Studio
           </span>
           <span
             aria-hidden="true"
@@ -44,7 +44,7 @@ export function Hero() {
           </span>
         </div>
 
-        {/* Headline + playful Pixzel-style handwritten doodle arrow */}
+        {/* Headline + playful handwritten doodle arrow */}
         <div className="relative mx-auto mt-6 max-w-4xl">
           <h1 className="font-display font-extrabold text-[2.4rem] sm:text-5xl md:text-[3.75rem] leading-[1.04] tracking-display text-ink">
             At the forefront of tech,
@@ -115,12 +115,12 @@ export function Hero() {
           <span className="font-semibold text-ink">
             For the Glory of God.
           </span>{" "}
-          Products, ERPs, web apps, storefronts &amp; tools crafted swiftly by a
-          small builder crew.
+          We build custom software for growing teams alongside our own lineup of
+          business apps and operational tools.
         </p>
       </Container>
 
-      {/* Full-width Pixzel-inspired visual showcase carousel */}
+      {/* Full-width visual showcase carousel */}
       <div className="relative">
         <HeroShowcase />
       </div>
@@ -151,25 +151,29 @@ export function Hero() {
               ))}
             </div>
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink">
-              <Sparkles size={13} className="text-gold-base" aria-hidden="true" />
-              17+ live builds shipped across US, AU, PH &amp; beyond
+              <Sparkles
+                size={13}
+                className="text-gold-base"
+                aria-hidden="true"
+              />
+              Custom client engineering + our own Swiftly PH products
             </span>
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-3.5">
-            <Button href="#projects" variant="primary" size="lg">
-              Explore all projects
+            <Button href="/products" variant="primary" size="lg">
+              Explore our products
               <ArrowRight size={16} />
             </Button>
-            <Button href="#products" variant="outline" size="lg">
-              Products &amp; tools
+            <Button href="#projects" variant="outline" size="lg">
+              Featured client projects
             </Button>
           </div>
 
           <p className="mt-2 max-w-xl font-serif italic text-xs sm:text-sm text-ink-muted leading-relaxed">
             “{SITE.verse.text}”
             <span className="ml-2 not-italic font-mono text-[0.68rem] uppercase tracking-[0.14em] text-gold-dark">
-              — {SITE.verse.reference}
+              {SITE.verse.reference}
             </span>
           </p>
         </div>

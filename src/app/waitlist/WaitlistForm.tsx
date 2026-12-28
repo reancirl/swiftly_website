@@ -210,14 +210,14 @@ export function WaitlistForm() {
           </div>
         </div>
 
-        {/* Step 1 — About you */}
+        {/* Step 1: About you */}
         <div className={cn(step === 1 ? "block fade-up" : "hidden")}>
           <fieldset onChange={() => setAudienceChosen(true)}>
             <legend className="font-display font-bold text-xl text-ink tracking-tightish">
               Which best describes you?
             </legend>
             <p className="mt-1 text-sm text-ink-muted">
-              We&rsquo;re still mapping who this is for — pick the closest.
+              We&rsquo;re still mapping who this is for. Pick the closest fit.
             </p>
             <div className="mt-5 flex flex-wrap gap-2">
               {AUDIENCE_OPTIONS.map((o) => {
@@ -287,7 +287,7 @@ export function WaitlistForm() {
           </div>
         </div>
 
-        {/* Step 2 — Interests */}
+        {/* Step 2: Interests */}
         <div className={cn(step === 2 ? "block fade-up" : "hidden")}>
           <fieldset
             onChange={() =>
@@ -309,7 +309,7 @@ export function WaitlistForm() {
               )}
             </div>
             <p className="mt-1 text-sm text-ink-muted">
-              Pick as many as you like — mix and match.
+              Pick as many as you like and mix and match.
             </p>
             <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
               {TOPIC_OPTIONS.map((o) => {
@@ -343,7 +343,7 @@ export function WaitlistForm() {
           </fieldset>
         </div>
 
-        {/* Step 3 — Details */}
+        {/* Step 3: Details */}
         <div className={cn(step === 3 ? "block fade-up" : "hidden")}>
           <p className="font-display font-bold text-xl text-ink tracking-tightish">
             Where should we send your invite?

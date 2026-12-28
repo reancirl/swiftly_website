@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowLeft, ExternalLink } from "lucide-react";
+import { ArrowRight, ArrowLeft, ExternalLink, Sparkles } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { Button } from "@/components/ui/Button";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -24,7 +24,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const study = caseStudies.find((s) => s.slug === slug);
   if (!study) return {};
-  const title = `${study.client} — ${study.title}`;
+  const title = `${study.client}: ${study.title}`;
   const description = study.brief;
   return {
     title,
@@ -36,13 +36,15 @@ export async function generateMetadata({
       description,
       type: "article",
       publishedTime: study.publishedAt,
-      images: [{ url: study.cover, width: 1600, height: 1000, alt: title }],
+      images: study.cover
+        ? [{ url: study.cover, width: 1600, height: 1000, alt: title }]
+        : undefined,
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [study.cover],
+      images: study.cover ? [study.cover] : undefined,
     },
   };
 }
@@ -60,9 +62,11 @@ export default async function CaseStudyPage({
   const next = caseStudies[(idx + 1) % caseStudies.length];
   const containedCover = study.coverFit === "contain";
   const lightCover = study.coverBackground === "light";
-  const coverUrl = study.cover.startsWith("http")
-    ? study.cover
-    : `${SITE.url}${study.cover}`;
+  const coverUrl = study.cover
+    ? study.cover.startsWith("http")
+      ? study.cover
+      : `${SITE.url}${study.cover}`
+    : undefined;
 
   const breadcrumbSchema = {
     "@context": "https://schema.org",
@@ -72,7 +76,7 @@ export default async function CaseStudyPage({
       {
         "@type": "ListItem",
         position: 2,
-        name: "Projects",
+        name: "Client Projects",
         item: `${SITE.url}/work`,
       },
       {
@@ -90,7 +94,7 @@ export default async function CaseStudyPage({
     headline: study.title,
     description: study.brief,
     datePublished: study.publishedAt,
-    image: coverUrl,
+    ...(coverUrl ? { image: coverUrl } : {}),
     author: { "@type": "Organization", name: SITE.name, url: SITE.url },
     publisher: {
       "@type": "Organization",
@@ -117,7 +121,7 @@ export default async function CaseStudyPage({
               className="inline-flex items-center gap-2 rounded-full border border-border-soft bg-surface-soft px-3.5 py-1.5 text-xs font-semibold text-ink-muted hover:border-emerald-mid/40 hover:text-emerald-deep transition-colors"
             >
               <ArrowLeft size={13} />
-              All projects
+              Featured client projects
             </Link>
 
             <p className="mt-7 font-mono text-xs uppercase tracking-[0.14em] text-emerald-mid">
@@ -132,34 +136,36 @@ export default async function CaseStudyPage({
           </Container>
         </section>
 
-        {/* Cover */}
-        <section className="pb-12 md:pb-16">
-          <Container size="xl">
-            <div
-              className={cn(
-                "relative aspect-[16/10] rounded-3xl border border-border-soft overflow-hidden shadow-[0_24px_60px_-36px_rgba(16,25,21,0.18)]",
-                containedCover
-                  ? lightCover
-                    ? "bg-white"
-                    : "bg-[#0B1410]"
-                  : "bg-surface-soft",
-              )}
-            >
-              <Image
-                src={study.cover}
-                alt={`${study.client} — ${study.title}`}
-                fill
-                priority
-                sizes="(max-width: 1280px) 100vw, 1280px"
-                className={
+        {/* Approved cover image only when available */}
+        {study.cover && (
+          <section className="pb-12 md:pb-16">
+            <Container size="xl">
+              <div
+                className={cn(
+                  "relative aspect-[16/10] rounded-3xl border border-border-soft overflow-hidden shadow-[0_24px_60px_-36px_rgba(16,25,21,0.18)]",
                   containedCover
-                    ? "object-contain p-12 md:p-20"
-                    : "object-cover"
-                }
-              />
-            </div>
-          </Container>
-        </section>
+                    ? lightCover
+                      ? "bg-white"
+                      : "bg-[#0B1410]"
+                    : "bg-surface-soft",
+                )}
+              >
+                <Image
+                  src={study.cover}
+                  alt={`${study.client}: ${study.title}`}
+                  fill
+                  priority
+                  sizes="(max-width: 1280px) 100vw, 1280px"
+                  className={
+                    containedCover
+                      ? "object-contain p-12 md:p-20"
+                      : "object-cover"
+                  }
+                />
+              </div>
+            </Container>
+          </section>
+        )}
 
         {/* Body */}
         <section className="pb-14 md:pb-20">
@@ -168,7 +174,7 @@ export default async function CaseStudyPage({
               <div className="lg:col-span-8 space-y-12">
                 <div>
                   <h2 className="font-display font-bold text-2xl text-ink tracking-tightish">
-                    The Challenge
+                    The Business Problem
                   </h2>
                   <p className="mt-4 text-base md:text-lg leading-relaxed text-ink-muted">
                     {study.challenge}
@@ -177,7 +183,7 @@ export default async function CaseStudyPage({
 
                 <div>
                   <h2 className="font-display font-bold text-2xl text-ink tracking-tightish">
-                    What We Built
+                    The Solution Delivered
                   </h2>
                   <ol className="mt-5 space-y-4 list-none">
                     {study.approach.map((step, i) => (
@@ -231,17 +237,16 @@ export default async function CaseStudyPage({
                         {study.testimonial.author}
                       </span>
                       <span className="text-ink-muted">
-                        {" "}
-                        — {study.testimonial.role}
+                        , {study.testimonial.role}
                       </span>
                     </figcaption>
                   </figure>
                 )}
               </div>
 
-              <aside className="lg:col-span-4 lg:sticky lg:top-24 self-start">
+              <aside className="lg:col-span-4 lg:sticky lg:top-24 self-start space-y-5">
                 <div className="rounded-2xl border border-border-soft bg-surface-soft p-6">
-                  <h3 className="label-eyebrow text-ink-subtle">Company</h3>
+                  <h3 className="label-eyebrow text-ink-subtle">Client</h3>
                   <p className="mt-1.5 font-display font-bold text-lg text-ink">
                     {study.client}
                   </p>
@@ -249,7 +254,9 @@ export default async function CaseStudyPage({
                   <h3 className="mt-6 label-eyebrow text-ink-subtle">Focus</h3>
                   <p className="mt-1.5 text-sm text-ink-muted">{study.type}</p>
 
-                  <h3 className="mt-6 label-eyebrow text-ink-subtle">Stack</h3>
+                  <h3 className="mt-6 label-eyebrow text-ink-subtle">
+                    Capabilities
+                  </h3>
                   <ul className="mt-2.5 flex flex-wrap gap-1.5">
                     {study.stack.map((s) => (
                       <li
@@ -270,11 +277,37 @@ export default async function CaseStudyPage({
                       size="md"
                       className="mt-7 w-full"
                     >
-                      Visit live site
+                      Visit client site
                       <ExternalLink size={14} />
                     </Button>
                   )}
                 </div>
+
+                {study.relatedProductName && (
+                  <div className="rounded-2xl border border-emerald-mid/25 bg-emerald-soft/50 p-6">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-emerald-deep">
+                      <Sparkles size={12} className="text-gold-base" />
+                      Related Swiftly Product
+                    </span>
+                    <p className="mt-2 font-display font-bold text-lg text-ink">
+                      {study.relatedProductName}
+                    </p>
+                    <p className="mt-1.5 text-xs text-ink-muted leading-relaxed">
+                      <span className="font-semibold text-ink">
+                        {study.relatedProductName}
+                      </span>{" "}
+                      is part of the Swiftly PH product lineup for teams looking
+                      for a ready foundation in this space.
+                    </p>
+                    <Link
+                      href="/products"
+                      className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-emerald-deep hover:text-emerald-mid"
+                    >
+                      Explore Swiftly products
+                      <ArrowRight size={13} />
+                    </Link>
+                  </div>
+                )}
               </aside>
             </div>
           </Container>
@@ -286,7 +319,9 @@ export default async function CaseStudyPage({
             <Container size="lg">
               <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
                 <div>
-                  <p className="label-eyebrow text-emerald-mid">Next project</p>
+                  <p className="label-eyebrow text-emerald-mid">
+                    Next client project
+                  </p>
                   <h2 className="mt-2 font-display font-bold text-2xl md:text-3xl text-ink tracking-tightish max-w-xl leading-snug">
                     {next.title}
                   </h2>

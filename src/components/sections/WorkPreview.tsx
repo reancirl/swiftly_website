@@ -13,28 +13,29 @@ import {
 } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
-type FilterId = "all" | ProjectCategory;
+type FilterId = "featured" | ProjectCategory;
 
 const FILTERS: { id: FilterId; label: string }[] = [
-  { id: "all", label: "All projects" },
-  { id: "apps", label: "Apps & ERPs" },
+  { id: "featured", label: "Featured" },
+  { id: "apps", label: "ERPs & Platforms" },
   { id: "commerce", label: "Storefronts" },
   { id: "web", label: "Web & Publishing" },
 ];
 
 export function WorkPreview() {
-  const [filter, setFilter] = useState<FilterId>("all");
+  const [filter, setFilter] = useState<FilterId>("featured");
   const [expanded, setExpanded] = useState(false);
 
   if (caseStudies.length === 0) return null;
 
   const filtered =
-    filter === "all"
+    filter === "featured"
       ? caseStudies
       : caseStudies.filter((s) => getProjectCategory(s) === filter);
 
-  const visible = expanded ? filtered : filtered.slice(0, 6);
-  const hasMore = filtered.length > 6;
+  const initialCount = filter === "featured" ? 7 : 6;
+  const visible = expanded ? filtered : filtered.slice(0, initialCount);
+  const hasMore = filtered.length > initialCount;
 
   return (
     <section
@@ -46,17 +47,18 @@ export function WorkPreview() {
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-2 rounded-full bg-emerald-soft px-3 py-1 font-mono text-[0.7rem] font-medium uppercase tracking-[0.14em] text-emerald-deep">
-              Projects
+              Featured Client Projects
             </span>
             <h2
               id="work-heading"
               className="mt-4 font-display text-3xl md:text-4xl font-extrabold tracking-display text-ink leading-[1.1]"
             >
-              Real software we&rsquo;ve shipped.
+              Custom software delivered for client teams.
             </h2>
             <p className="mt-3 text-base text-ink-muted leading-relaxed">
-              ERPs, internal ops tools, lending platforms, marketplaces, and
-              online stores built alongside founders and teams.
+              A selection of ERPs, retail and inventory systems, field-service
+              platforms, training portals, and storefronts we have built with
+              clients.
             </p>
           </div>
 
@@ -64,21 +66,21 @@ export function WorkPreview() {
             href="/work"
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-deep hover:text-emerald-mid transition-colors self-start md:self-end"
           >
-            Full project archive ({caseStudies.length})
+            Explore featured work
             <ArrowRight size={15} />
           </Link>
         </div>
 
-        {/* Clean playful filter pills */}
+        {/* Clean filter pills */}
         <div
           role="tablist"
-          aria-label="Filter projects"
+          aria-label="Filter featured client projects"
           className="mt-8 flex flex-wrap items-center gap-2"
         >
           {FILTERS.map((tab) => {
             const active = filter === tab.id;
             const count =
-              tab.id === "all"
+              tab.id === "featured"
                 ? caseStudies.length
                 : caseStudies.filter((s) => getProjectCategory(s) === tab.id)
                     .length;
@@ -127,9 +129,7 @@ export function WorkPreview() {
               size="md"
               onClick={() => setExpanded((v) => !v)}
             >
-              {expanded
-                ? "Show fewer projects"
-                : `Show all ${filtered.length} projects`}
+              {expanded ? "Show fewer projects" : "View more featured projects"}
             </Button>
           </div>
         )}

@@ -1,12 +1,12 @@
 ---
 title: "Marketing sites are software"
-description: "The case for treating your marketing site with the same engineering rigor you give your product — and what changes when you do."
+description: "The case for treating your marketing site with the same engineering rigor you give your product, and what changes when you do."
 date: "2026-03-28"
 author: "Reancirl Balaba"
 tags: ["Engineering", "Tech"]
 ---
 
-There is a common pattern at growth-stage companies: the product engineering team operates with discipline — code review, observability, tests, performance budgets — and the marketing site operates with none of those things. It is built in a CMS no one likes, deployed manually, and quietly broken at any given time.
+There is a common pattern at growth-stage companies: the product engineering team operates with discipline (code review, observability, tests, performance budgets) while the marketing site operates with none of those things. It is built in a CMS no one likes, deployed manually, and quietly broken at any given time.
 
 This split is a leftover habit, not a useful distinction. The marketing site is software. It is the first piece of your product that most of your customers ever experience.
 
@@ -14,7 +14,7 @@ This split is a leftover habit, not a useful distinction. The marketing site is 
 
 When you treat the marketing site like product, three things change.
 
-First, **performance becomes a budget, not a goal**. You set explicit ceilings — LCP under 1.5s, JS payload under 100KB, no layout shift — and you wire them into CI. Anything that violates the budget fails the build. Performance stops being something you "get back to."
+First, **performance becomes a budget, not a goal**. You set explicit ceilings (LCP under 1.5s, JS payload under 100KB, no layout shift) and wire them into CI. Anything that violates the budget fails the build. Performance stops being something you "get back to."
 
 Second, **content is versioned**. Every page is in source control. Marketing copy ships through pull requests, gets reviewed, and rolls back cleanly. The marketing team gets fewer "the site is broken" Slack messages because the broken thing was caught in CI before deploy.
 

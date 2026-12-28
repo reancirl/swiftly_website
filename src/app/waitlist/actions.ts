@@ -210,7 +210,7 @@ async function sendSignup(data: WaitlistData) {
       from,
       to: [WAITLIST_RECIPIENT],
       reply_to: data.email,
-      subject: `Academy waitlist: ${audience} — ${topics.join(", ")}`,
+      subject: `Academy waitlist: ${audience} | ${topics.join(", ")}`,
       text,
       html,
     }),

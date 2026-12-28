@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const alt =
-  "Swiftlyph — At the forefront of technology, creating opportunities for the Glory of God.";
+  "Swiftlyph: At the forefront of technology, creating opportunities for the Glory of God.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

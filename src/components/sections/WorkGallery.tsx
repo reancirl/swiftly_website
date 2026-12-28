@@ -9,19 +9,19 @@ import {
 } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
-type CategoryFilter = "all" | ProjectCategory;
+type CategoryFilter = "featured" | ProjectCategory;
 
 const filters: { id: CategoryFilter; label: string }[] = [
-  { id: "all", label: "All projects" },
-  { id: "apps", label: "Apps & ERPs" },
+  { id: "featured", label: "Featured" },
+  { id: "apps", label: "ERPs & Platforms" },
   { id: "commerce", label: "Storefronts" },
   { id: "web", label: "Web & Publishing" },
 ];
 
 export function WorkGallery({ studies }: { studies: CaseStudy[] }) {
-  const [active, setActive] = useState<CategoryFilter>("all");
+  const [active, setActive] = useState<CategoryFilter>("featured");
   const visible =
-    active === "all"
+    active === "featured"
       ? studies
       : studies.filter((study) => getProjectCategory(study) === active);
 
@@ -29,13 +29,13 @@ export function WorkGallery({ studies }: { studies: CaseStudy[] }) {
     <div>
       <div
         role="tablist"
-        aria-label="Filter projects by category"
+        aria-label="Filter featured client projects"
         className="mb-10 flex flex-wrap items-center gap-2"
       >
         {filters.map((filter) => {
           const selected = active === filter.id;
           const count =
-            filter.id === "all"
+            filter.id === "featured"
               ? studies.length
               : studies.filter((s) => getProjectCategory(s) === filter.id)
                   .length;

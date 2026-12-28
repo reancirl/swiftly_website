@@ -8,9 +8,9 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { WaitlistForm } from "./WaitlistForm";
 import { SITE } from "@/lib/utils";
 
-const title = "Join the waitlist — Swiftly Academy";
+const title = "Join the waitlist | Swiftly Academy";
 const description =
-  "We're building a hands-on program that teaches you to work with AI — across software development, design, video, SEO, automation, and more. Tell us who you are and what you want to learn, and we'll shape the first cohorts around it.";
+  "We're building a hands-on program that teaches you to work with AI across software development, design, video, SEO, automation, and more. Tell us who you are and what you want to learn, and we'll shape the first cohorts around it.";
 
 export const metadata: Metadata = {
   title,
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/waitlist" },
   openGraph: {
     url: `${SITE.url}/waitlist`,
-    title: `${title} — ${SITE.name}`,
+    title: `${title} | ${SITE.name}`,
     description,
   },
 };
@@ -45,7 +45,7 @@ export default function WaitlistPage() {
       <JsonLd data={breadcrumbSchema} id="waitlist-breadcrumb" />
 
       <section className="relative flex min-h-[100svh] flex-col overflow-hidden bg-white text-ink">
-        {/* Soft radial green glow — zero GPU blur() cost */}
+        {/* Soft radial green glow for fast GPU rendering */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_65%_40%_at_50%_0%,rgba(228,247,237,0.85),transparent_70%)]"
@@ -62,7 +62,7 @@ export default function WaitlistPage() {
           <Container size="xl" className="flex items-center justify-between py-6">
             <Link
               href="/"
-              aria-label="Swiftlyph — home"
+              aria-label="Swiftlyph home"
               className="inline-flex items-center"
             >
               <Logo variant="light" size={32} priority />

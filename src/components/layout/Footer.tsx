@@ -69,8 +69,8 @@ const linkColumns = [
   {
     heading: "Explore",
     links: [
-      { href: "/work", label: "Projects" },
-      { href: "/#products", label: "Products & Tools" },
+      { href: "/products", label: "Products" },
+      { href: "/work", label: "Client Projects" },
       { href: "/blog", label: "Journal" },
       { href: "/about", label: "About the crew" },
     ],

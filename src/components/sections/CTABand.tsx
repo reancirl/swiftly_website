@@ -5,11 +5,11 @@ import { FishIcon } from "@/components/brand/FishIcon";
 import { SITE } from "@/lib/utils";
 
 const FLOATING_CHIPS = [
-  { label: "Web Apps", tilt: "-rotate-2" },
+  { label: "Custom Software", tilt: "-rotate-2" },
   { label: "ERPs", tilt: "rotate-2" },
-  { label: "AI Tools", tilt: "-rotate-1" },
-  { label: "Storefronts", tilt: "rotate-1" },
-  { label: "Emerging Tech", tilt: "-rotate-2" },
+  { label: "Operations", tilt: "-rotate-1" },
+  { label: "AI Workspaces", tilt: "rotate-1" },
+  { label: "Storefronts", tilt: "-rotate-2" },
 ];
 
 export function CTABand() {
@@ -34,7 +34,7 @@ export function CTABand() {
               </h2>
 
               <p className="mt-4 text-base md:text-lg text-ink-muted leading-relaxed max-w-xl">
-                We&rsquo;re a small, friendly crew — no sales decks, no
+                We&rsquo;re a small, friendly crew with no sales decks or
                 corporate hoops. Send a quick note about what you&rsquo;re
                 building and let&rsquo;s see how we can help.
               </p>

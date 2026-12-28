@@ -1,72 +1,95 @@
-import {
-  Boxes,
-  GraduationCap,
-  Workflow,
-  type LucideIcon,
-} from "lucide-react";
-
 /* ================================================================== */
-/* Products & Tools — structured shelf (easy to add more later)       */
+/* Swiftly PH Software Products (7 locked product identities)         */
 /* ================================================================== */
 
 export type ProductItem = {
   id: string;
   name: string;
-  tagline: string;
+  category: string;
   description: string;
-  kind: "Product" | "Tool" | "Program";
-  status: "Live" | "Building" | "Waitlist";
-  icon: LucideIcon;
+  ctaLabel: string;
   href: string;
   external?: boolean;
-  ctaLabel: string;
-  tags: string[];
+  /** Optional featured client project using or related to this product */
+  clientProjectSlug?: string;
+  clientProjectLabel?: string;
 };
 
 export const products: ProductItem[] = [
   {
-    id: "mikaro-erp",
-    name: "Mikaro ERP",
-    tagline: "Car dealership operations, productised.",
+    id: "rentalos",
+    name: "RentalOS",
+    category: "Car Rental ERP",
     description:
-      "Multi-tenant dealership platform covering vehicle inventory, sales pipelines, quotations, after-sales service, and parts — first live for Wuling.",
-    kind: "Product",
-    status: "Live",
-    icon: Boxes,
-    href: "/work/mikaro-erp-car-dealership",
-    ctaLabel: "See how it works",
-    tags: ["ERP", "Multi-tenant", "Automotive"],
+      "An operational platform for car rental businesses that brings together fleet management, bookings, payments, reporting, and daily rental workflows.",
+    ctaLabel: "Request a demo",
+    href: "/contact?product=RentalOS",
+    clientProjectSlug: "8drive-car-rental-erp",
+    clientProjectLabel: "Used by 8Drive",
   },
   {
-    id: "swiftly-workspace",
-    name: "Swiftly Workspace",
-    tagline: "Our own AI-assisted build workflow.",
+    id: "autoops",
+    name: "AutoOps",
+    category: "Car Dealership ERP",
     description:
-      "An internal workspace we are building to turn raw requests into structured specs, tracked builds, and clean releases — no messy boards.",
-    kind: "Tool",
-    status: "Building",
-    icon: Workflow,
-    href: "/contact",
-    ctaLabel: "Ask about early access",
-    tags: ["Internal tool", "AI workflow", "Shipping"],
+      "A dealership-focused enterprise platform designed to centralize automotive business records and internal operations.",
+    ctaLabel: "Request a demo",
+    href: "/contact?product=AutoOps",
+    clientProjectSlug: "wuling-car-dealership-erp",
+    clientProjectLabel: "See Wuling project",
   },
   {
-    id: "swiftly-academy",
-    name: "Swiftly Academy",
-    tagline: "Hands-on cohorts for building with AI.",
+    id: "retailcore",
+    name: "RetailCore",
+    category: "Multi-Branch POS & Inventory",
     description:
-      "Practical, small-group sessions taught by practitioners — covering software dev, design, automation, and shipping real work with AI.",
-    kind: "Program",
-    status: "Waitlist",
-    icon: GraduationCap,
-    href: "/waitlist",
-    ctaLabel: "Join the waitlist",
-    tags: ["Cohorts", "AI workflows", "Community"],
+      "A cloud-based retail and inventory system for businesses operating across multiple locations, with centralized sales, inventory, and stock-management workflows. Used by five client businesses across multiple branches.",
+    ctaLabel: "Request a demo",
+    href: "/contact?product=RetailCore",
+    clientProjectSlug: "tomas-baking-supplies-pos",
+    clientProjectLabel: "Used by TOMAS Baking Supplies",
+  },
+  {
+    id: "flexpos",
+    name: "FlexPOS",
+    category: "Customizable POS & Inventory",
+    description:
+      "A flexible point-of-sale and inventory solution tailored to the workflows of different businesses, including coffee shops, pickleball courts, food stalls, computer shops, and meat shops.",
+    ctaLabel: "Request a demo",
+    href: "/contact?product=FlexPOS",
+  },
+  {
+    id: "planora",
+    name: "Planora",
+    category: "AI-First Project Management",
+    description:
+      "An AI-powered collaborative workspace with live project boards, tasks, assignments, checklists, natural-language assistance, and automated routines designed to reduce administrative friction.",
+    ctaLabel: "Visit Planora",
+    href: "https://planora.swiftlyapps.tech",
+    external: true,
+  },
+  {
+    id: "discipleos",
+    name: "DiscipleOS",
+    category: "Church Management",
+    description:
+      "A church management system focused on organizing membership, ministry records, and day-to-day church administration.",
+    ctaLabel: "Request a demo",
+    href: "/contact?product=DiscipleOS",
+  },
+  {
+    id: "swiftly-school-systems",
+    name: "Swiftly School Systems",
+    category: "School Management",
+    description:
+      "A school management platform designed to simplify school records, enrollment, and everyday administrative workflows.",
+    ctaLabel: "Request a demo",
+    href: "/contact?product=Swiftly+School+Systems",
   },
 ];
 
 /* ================================================================== */
-/* Client projects & companies                                        */
+/* Featured Client Projects (clearly distinct from Products)          */
 /* ================================================================== */
 
 export type ProjectCategory = "apps" | "commerce" | "web";
@@ -79,9 +102,12 @@ export type CaseStudy = {
   client: string;
   title: string;
   type: string;
+  problem: string;
+  solution: string;
   outcome: string;
   metric: string;
-  cover: string;
+  /** Optional approved visual asset. Omit when no approved image exists. */
+  cover?: string;
   coverFit?: "cover" | "contain";
   coverBackground?: "dark" | "light";
   brief: string;
@@ -91,20 +117,31 @@ export type CaseStudy = {
   stats: { label: string; value: string }[];
   stack: string[];
   testimonial?: { quote: string; author: string; role: string };
+  /** Public-facing client site only (never sign-in-only internal portals). */
   website?: string;
+  /** Optional Swiftly PH product associated with this client engagement */
+  relatedProductName?: string;
   publishedAt: string;
 };
 
 export function getProjectCategory(study: CaseStudy): ProjectCategory {
   if (study.category) return study.category;
   const hay = `${study.type} ${study.stack.join(" ")}`.toLowerCase();
-  if (hay.includes("shopify") || hay.includes("ecommerce") || hay.includes("storefront")) {
+  if (
+    hay.includes("shopify") ||
+    hay.includes("ecommerce") ||
+    hay.includes("storefront")
+  ) {
     return "commerce";
   }
   if (
     hay.includes("erp") ||
+    hay.includes("pos") ||
     hay.includes("internal") ||
     hay.includes("lending") ||
+    hay.includes("loan") ||
+    hay.includes("field-service") ||
+    hay.includes("training") ||
     hay.includes("marketplace") ||
     hay.includes("mvp") ||
     hay.includes("web app")
@@ -115,91 +152,322 @@ export function getProjectCategory(study: CaseStudy): ProjectCategory {
 }
 
 export const caseStudies: CaseStudy[] = [
+  /* ---------------------------------------------------------------- */
+  /* Core Featured Client Projects                                    */
+  /* ---------------------------------------------------------------- */
+  {
+    slug: "8drive-car-rental-erp",
+    service: "development",
+    category: "apps",
+    featured: true,
+    client: "8Drive",
+    title: "Car rental ERP supporting full vehicle-hire operations",
+    type: "Car Rental ERP · Custom Software",
+    problem:
+      "A booking-only setup could no longer keep up with fleet availability, rental agreements, payments, and day-to-day rental operations.",
+    solution:
+      "Evolved the system into a unified car rental ERP covering fleet management, bookings, payments, reporting, and broader rental workflows.",
+    outcome: "Unified operational ERP for the rental business",
+    metric: "Car Rental ERP",
+    cover: "/images/8drive-erp-cover.png",
+    coverFit: "contain",
+    coverBackground: "light",
+    brief:
+      "8Drive is a car rental client running on our car rental ERP. What started as a booking-only setup evolved into a full operational application bringing fleet tracking, bookings, payments, and reporting together for daily operations.",
+    challenge:
+      "Running a car rental operation involves much more than taking reservations: vehicle availability, non-overlapping booking schedules, rental agreements, deposits, payments, and operational reporting all need to stay aligned. The original booking-only system could not support the wider business.",
+    approach: [
+      "Expanded the booking-only setup into an integrated car rental ERP shaped around daily operations.",
+      "Centralized fleet records, vehicle availability, and booking schedules in one system.",
+      "Connected rental agreements, payments, and operational reporting to reduce manual tracking.",
+      "Deployed on RentalOS to give the team a single reliable operational workspace.",
+    ],
+    outcomeBody:
+      "8Drive moved from a narrow booking tool to a single application supporting the broader rental operation, bringing fleet, bookings, payments, and reporting into one cohesive workflow.",
+    stats: [
+      { label: "Domain", value: "Car rental ERP" },
+      { label: "Evolution", value: "Booking to full ERP" },
+      { label: "Product", value: "RentalOS client" },
+    ],
+    stack: [
+      "Car rental ERP",
+      "Fleet management",
+      "Bookings & payments",
+      "Operational reporting",
+    ],
+    website: "https://8drivecars.com/",
+    relatedProductName: "RentalOS",
+    publishedAt: "2026-10-13",
+  },
+  {
+    slug: "wuling-car-dealership-erp",
+    service: "development",
+    category: "apps",
+    featured: true,
+    client: "Wuling",
+    title: "Car dealership ERP for automotive records and internal operations",
+    type: "Car Dealership ERP · Enterprise Software",
+    problem:
+      "Automotive dealership operations span vehicle records, sales processes, and internal workflows that easily fragment across disconnected tools.",
+    solution:
+      "Developed a dealership-focused ERP platform to centralize automotive business records and streamline internal operations.",
+    outcome: "Centralized automotive dealership ERP",
+    metric: "Car Dealership ERP",
+    cover: "/images/mikaro-wuling-cover.svg",
+    coverFit: "contain",
+    coverBackground: "light",
+    brief:
+      "A dealership-focused enterprise ERP developed for Wuling dealership workflows, designed to bring automotive business records and internal operations into one centralized system.",
+    challenge:
+      "Dealership teams manage interconnected records across vehicle inventory, customer inquiries, quotations, and internal operational steps. Keeping those records consistent requires software purpose-built around automotive dealership workflows.",
+    approach: [
+      "Modeled core automotive dealership records and internal operational workflows in one platform.",
+      "Designed structured modules to keep vehicle, sales, and operational information centralized.",
+      "Aligned the platform architecture with Swiftly's AutoOps dealership ERP offering.",
+    ],
+    outcomeBody:
+      "Delivered a developed car dealership ERP solution tailored to automotive operations, providing a centralized system for dealership records and internal workflows.",
+    stats: [
+      { label: "Domain", value: "Car dealership ERP" },
+      { label: "Scope", value: "Internal operations" },
+      { label: "Product", value: "AutoOps" },
+    ],
+    stack: [
+      "Car dealership ERP",
+      "Automotive records",
+      "Internal operations",
+      "Web application",
+    ],
+    relatedProductName: "AutoOps",
+    publishedAt: "2026-10-13",
+  },
+  {
+    slug: "tomas-baking-supplies-pos",
+    service: "development",
+    category: "apps",
+    featured: true,
+    client: "TOMAS Baking Supplies",
+    title: "Cloud-based multi-branch POS, inventory, and sales system",
+    type: "Multi-Branch Retail · Inventory · Sales",
+    problem:
+      "Operating across five retail branches made keeping stock levels, point-of-sale transactions, and sales records synchronized difficult.",
+    solution:
+      "Delivered a cloud-based multi-branch POS, inventory, and sales system that centralizes stock and sales workflows across all five locations.",
+    outcome: "Centralized POS and inventory across five branches",
+    metric: "5-Branch Retail",
+    cover: "/images/tomas-baking-supplies-cover.jpg",
+    brief:
+      "TOMAS Baking Supplies is a five-branch retailer using our multi-branch POS, inventory, and sales system to keep daily checkout and stock visibility synchronized across every location.",
+    challenge:
+      "Managing inventory and daily sales across five retail branches requires real-time consistency. Without centralized stock and POS workflows, reconciling branch sales and monitoring inventory across stores becomes slow and error-prone.",
+    approach: [
+      "Deployed a cloud-based point-of-sale and sales tracking system spanning all five retail branches.",
+      "Centralized inventory and stock-management workflows for visibility across locations.",
+      "Structured daily branch workflows to keep checkout and stock records consistent.",
+    ],
+    outcomeBody:
+      "TOMAS Baking Supplies operates with unified sales and inventory management across its five retail branches, keeping stock and sales centralized in one cloud system.",
+    stats: [
+      { label: "Footprint", value: "5 branches" },
+      { label: "System", value: "Cloud POS & inventory" },
+      { label: "Product", value: "RetailCore client" },
+    ],
+    stack: [
+      "Multi-branch retail",
+      "Inventory management",
+      "Sales workflows",
+      "Cloud retail system",
+    ],
+    relatedProductName: "RetailCore",
+    publishedAt: "2026-11-15",
+  },
+  {
+    slug: "debtease-loan-management-platform",
+    service: "development",
+    category: "apps",
+    featured: true,
+    client: "Debt Ease",
+    title:
+      "Australian loan management application for client and financial workflows",
+    type: "Fintech · Loan Management · Web Application",
+    problem:
+      "Managing loan balances, repayment schedules, and client financial workflows requires high accuracy and structured operational oversight.",
+    solution:
+      "Built an Australian loan management web application supporting client accounts, repayment tracking, and core financial workflows.",
+    outcome: "Structured loan and financial workflow management",
+    metric: "Loan Management App",
+    cover: "/images/debtease-cover.png",
+    coverFit: "contain",
+    coverBackground: "light",
+    brief:
+      "Debt Ease is an Australian loan management application built by Swiftlyph to support clients and day-to-day financial workflows with clear, dependable account tracking.",
+    challenge:
+      "Financial and lending workflows leave little room for ambiguity. Teams need reliable tracking for loan records, repayment schedules, client interactions, and ongoing account administration in one structured application.",
+    approach: [
+      "Structured loan records, balances, and repayment schedules into a clear system of record.",
+      "Built dependable financial workflow tooling to support client management and account administration.",
+      "Focused on clarity, accuracy, and auditability across day-to-day operational processes.",
+    ],
+    outcomeBody:
+      "Debt Ease has a dedicated loan management application tailored to supporting clients and managing financial workflows cleanly and reliably.",
+    stats: [
+      { label: "Market", value: "Australia" },
+      { label: "Domain", value: "Loan management" },
+      { label: "Scope", value: "Financial workflows" },
+    ],
+    stack: [
+      "Loan management",
+      "Financial workflows",
+      "Client account management",
+      "Web application",
+    ],
+    website: "https://debtease.com.au",
+    publishedAt: "2026-10-13",
+  },
+  {
+    slug: "axelis-academy-va-training",
+    service: "development",
+    category: "apps",
+    featured: true,
+    client: "Axelis Academy",
+    title:
+      "Online VA training platform for a structured 30-day learning journey",
+    type: "Education Platform · Training · Web App",
+    problem:
+      "Training virtual assistants consistently over a 30-day curriculum is hard to coordinate across scattered docs and manual check-ins.",
+    solution:
+      "Delivered an online VA training platform guiding learners step by step through a structured 30-day learning journey.",
+    outcome: "Structured 30-day online VA training experience",
+    metric: "30-Day Learning Platform",
+    cover: "/images/axelis-academy-cover.png",
+    brief:
+      "Axelis Academy is an online virtual assistant training platform built to deliver a clear, structured 30-day learning journey for trainees preparing for VA roles.",
+    challenge:
+      "A multi-week training program needs clear pacing, accessible lessons, and a cohesive learner experience so trainees always know what to focus on next across all 30 days.",
+    approach: [
+      "Built a dedicated online learning platform organized around a structured 30-day training journey.",
+      "Designed clear navigation and progression so VA trainees can move smoothly through daily modules.",
+      "Created a focused, maintainable web experience for delivering training content at scale.",
+    ],
+    outcomeBody:
+      "Axelis Academy provides a purpose-built online home for its 30-day VA training curriculum, giving learners a structured path from day one to completion.",
+    stats: [
+      { label: "Program", value: "30-day journey" },
+      { label: "Audience", value: "Virtual assistants" },
+      { label: "Type", value: "Training platform" },
+    ],
+    stack: [
+      "Training platform",
+      "30-day curriculum",
+      "Learner experience",
+      "Web application",
+    ],
+    website: "https://academy.axelis.co/",
+    publishedAt: "2026-11-20",
+  },
   {
     slug: "buffalo-built-wyoming-design-build",
     service: "development",
+    category: "apps",
+    featured: true,
     client: "Buffalo Built",
-    title: "Website and new-community launch for a Wyoming design-build homebuilder",
-    type: "Design-build · Website · Community launch",
-    outcome: "A buy-direct homebuying experience",
-    metric: "Cornerstone Estates launch",
+    title:
+      "Construction website and custom internal platform replacing Buildertrend",
+    type: "Construction · Website & Internal Platform",
+    problem:
+      "Running a construction business across Buildertrend, QuickBooks, HubSpot, and separate tools created fragmented workflows and high software overhead.",
+    solution:
+      "Built both the public construction website and a custom internal management platform replacing Buildertrend and unifying workflows across QuickBooks, HubSpot, and other business tools.",
+    outcome: "Unified custom platform replacing Buildertrend",
+    metric: "Website + Internal ERP",
     cover: "/images/buffalo-built-cover.webp",
     brief:
-      "Buffalo Built is a Wyoming design-build homebuilder serving Buffalo, Sheridan, Gillette, and the surrounding area with new homes, custom homes, and remodels. Swiftlyph built the company's website and the launch experience for Cornerstone Estates, a new single-story home community — helping buyers purchase directly from the builder, without a realtor.",
+      "Buffalo Built is a Wyoming design-build construction company. Swiftlyph built both its public construction website and a custom internal management platform designed to replace Buildertrend and unify business workflows involving QuickBooks, HubSpot, and other tools.",
     challenge:
-      "The site needed to serve two audiences at once: buyers looking for a ready, pre-designed home in a new community, and clients who want a custom home or a remodel on their own land. It also had to make a brand-new development feel tangible — browsable home models, standard features like in-floor heat and quartz countertops, lot availability, and a clear path to contact the builder directly.",
+      "On the public side, Buffalo Built needed a clear website for homebuyers, custom-home clients, and remodel projects. Internally, the team needed to move off Buildertrend and connect day-to-day construction workflows with QuickBooks, HubSpot, and other operational tools in one system shaped around how they work.",
     approach: [
-      "Designed and built a marketing site covering the builder's three paths — find a home, build a custom home, and remodel.",
-      "Created the Cornerstone Estates launch experience with single-story home models, standard features, and community context near downtown Buffalo.",
-      "Made buying directly from the builder straightforward, with clear inquiry paths and no realtor required.",
-      "Built a responsive, image-forward experience with a gallery and location details to help buyers picture living there.",
+      "Built a public construction website showcasing home models, communities, custom builds, and direct inquiry paths.",
+      "Developed a custom internal management platform to replace Buildertrend around the team's actual operations.",
+      "Unified internal business workflows involving QuickBooks, HubSpot, and other core company tools.",
     ],
     outcomeBody:
-      "Buffalo Built has a website that works as both a homebuilder portfolio and the launch platform for a new community. Prospective buyers can explore Cornerstone Estates home models and features, understand the buy-direct process, and reach the builder without a realtor — while custom-home and remodel clients have a clear way to start a conversation.",
+      "Buffalo Built pairs a clear public website with a purpose-built internal platform that replaces Buildertrend and brings their construction workflows, QuickBooks, and HubSpot processes into one place.",
     stats: [
-      { label: "Location", value: "Buffalo, WY" },
-      { label: "Scope", value: "Website" },
-      { label: "Community", value: "Cornerstone Estates" },
+      { label: "Location", value: "Wyoming, US" },
+      { label: "Replaced", value: "Buildertrend" },
+      { label: "Scope", value: "Website + Internal app" },
     ],
     stack: [
-      "Web development",
-      "Responsive design",
-      "Landing pages",
-      "SEO",
-      "Lead capture",
+      "Construction website",
+      "Internal management platform",
+      "QuickBooks workflows",
+      "HubSpot workflows",
     ],
-    website: "https://buffalobuiltllc.com",
+    website: "https://www.buffalobuiltllc.com/",
     publishedAt: "2026-10-13",
   },
   {
-    slug: "buffalo-built-internal-operations-tool",
+    slug: "lawnops-seasonal-services",
     service: "development",
-    client: "Buffalo Built",
-    title: "Internal operations tool for a Wyoming homebuilder",
-    type: "Internal tool · Web application · Operations",
-    outcome: "One place to run the business",
-    metric: "Custom internal system",
-    cover: "/images/buffalo-built-internal-cover.png",
-    coverFit: "contain",
+    category: "apps",
+    featured: true,
+    client: "LawnOps / Seasonal Services",
+    title: "Field-service management platform replacing Housecall Pro",
+    type: "Field-Service Platform · Operations",
+    problem:
+      "Off-the-shelf field-service software did not fit the scheduling, pricing, lead tracking, and reporting workflows of a year-round lawn care and landscaping business.",
+    solution:
+      "Developed a custom field-service management platform replacing Housecall Pro to handle scheduling, jobs, leads, pricing, and operational reporting.",
+    outcome: "Custom field-service platform tailored to year-round ops",
+    metric: "Field-Service Platform",
+    cover: "/images/seasonal-services-cover.png",
     brief:
-      "Beyond their public website, Buffalo Built needed a private system to run the business behind the homes. Swiftlyph built a custom internal tool — a secure web application the team signs in to for day-to-day operations across their homes, lots, and buyers.",
+      "Seasonal Services is a year-round lawn care and landscaping business. Swiftlyph built LawnOps, a custom field-service management platform designed to replace Housecall Pro and support scheduling, jobs, leads, pricing, and operational reporting.",
     challenge:
-      "A growing design-build homebuilder juggles home models, lot availability in a new community, buyer enquiries, and sales operations — often across spreadsheets and disconnected tools. The team needed a single, secure internal application that keeps this information in one place and reflects how they actually work.",
+      "Year-round lawn care and landscaping teams juggle recurring schedules, seasonal job types, incoming leads, custom pricing, and crew reporting. Generic field-service software forced workarounds instead of matching the business's real workflow.",
     approach: [
-      "Built a secure, login-protected internal web application for the Buffalo Built team.",
-      "Centralised the operational information behind their homes, lots, and buyer activity.",
-      "Shaped the tool around real day-to-day workflows rather than off-the-shelf software.",
-      "Engineered it to grow with the business as Cornerstone Estates and their operations expand.",
+      "Designed and built a custom field-service management platform to replace Housecall Pro.",
+      "Unified scheduling, job tracking, lead management, and service pricing in one operational workspace.",
+      "Added operational reporting so the team has clear visibility into jobs and business performance across seasons.",
     ],
     outcomeBody:
-      "Buffalo Built has a private operations tool that complements their public website. The team signs in to manage the business behind the homes in one place — a custom internal system built around how they work, rather than forcing their process into generic software.",
+      "Seasonal Services gained a purpose-built field-service platform that fits its year-round lawn care and landscaping workflows, covering scheduling, jobs, leads, pricing, and operational reporting in one system.",
     stats: [
-      { label: "Client", value: "Buffalo Built" },
-      { label: "Type", value: "Internal tool" },
-      { label: "Access", value: "Team login" },
+      { label: "Industry", value: "Lawn care & landscaping" },
+      { label: "Replaced", value: "Housecall Pro" },
+      { label: "Scope", value: "Field-service ops" },
     ],
     stack: [
-      "Web application",
-      "Authentication",
-      "Internal tooling",
-      "Dashboard",
+      "Field-service management",
+      "Scheduling & jobs",
+      "Leads & pricing",
+      "Operational reporting",
     ],
-    website: "https://internal.buffalobuiltusa.com/login",
-    publishedAt: "2026-10-13",
+    website: "https://seasonalservices365.com/",
+    publishedAt: "2026-11-25",
   },
+
+  /* ---------------------------------------------------------------- */
+  /* Additional Selected Client Work                                  */
+  /* ---------------------------------------------------------------- */
   {
     slug: "elite-anywhere-terminal",
     service: "development",
+    category: "apps",
     client: "Elite Anywhere",
-    title: "Terminal — an internal operations platform for a white-glove logistics company",
-    type: "Web app · Logistics operations · Internal tool",
-    outcome: "One system to run the operation",
-    metric: "Internal operations platform",
+    title: "Terminal: internal operations platform for white-glove logistics",
+    type: "Logistics Operations · Internal Platform",
+    problem:
+      "Coordinating nationwide receiving, warehousing, and white-glove delivery across locations was difficult with generic tools.",
+    solution:
+      "Built Terminal, a secure internal web platform tailored around receiving, warehousing, scheduling, and delivery workflows.",
+    outcome: "One purpose-built system to run logistics operations",
+    metric: "Logistics Ops Platform",
     cover: "/images/elite-terminal-cover.png",
     brief:
-      "Elite Anywhere is a nationwide white-glove delivery and logistics company — receiving, warehousing, delivery, and installation handled as one. Swiftlyph builds Terminal, its internal operations platform: a secure, login-protected application the team uses to run the day-to-day business across warehouses and deliveries.",
+      "Elite Anywhere is a nationwide white-glove delivery and logistics company handling receiving, warehousing, delivery, and installation as one. Swiftlyph builds Terminal, its internal operations platform for day-to-day workflows across warehouses and deliveries.",
     challenge:
-      "Coordinating high-value, white-glove logistics across many warehouse locations and a nationwide delivery network is complex. The team needs an internal system that reflects how the operation actually works — receiving, warehousing, scheduling, and final-mile delivery — rather than stitching together generic tools.",
+      "Coordinating high-value, white-glove logistics across many warehouse locations and a nationwide delivery network is complex. The team needs an internal system that reflects how the operation actually works rather than stitching together generic tools.",
     approach: [
       "Build Terminal as a secure, authenticated internal platform for the Elite Anywhere team.",
       "Model the operational workflows behind receiving, warehousing, and white-glove delivery.",
@@ -207,162 +475,50 @@ export const caseStudies: CaseStudy[] = [
       "Engineer the platform for reliability and ongoing growth as the operation scales.",
     ],
     outcomeBody:
-      "Elite Anywhere has Terminal — a custom internal platform built around its white-glove logistics operation. The team signs in to one purpose-built system to manage the work behind receiving, warehousing, and delivery, instead of forcing their process into off-the-shelf software.",
+      "Elite Anywhere runs Terminal, a custom internal platform built around its white-glove logistics operation instead of forcing their process into off-the-shelf software.",
     stats: [
       { label: "Client", value: "Elite Anywhere" },
-      { label: "Product", value: "Terminal" },
+      { label: "System", value: "Terminal" },
       { label: "Domain", value: "Logistics ops" },
     ],
-    stack: ["Node.js", "Express", "JavaScript", "Internal tooling", "Web application"],
-    website: "https://terminal.eliteanywhere.com/login",
-    publishedAt: "2026-10-13",
-  },
-  {
-    slug: "debtease-loan-management-platform",
-    service: "development",
-    client: "DebtEase",
-    title: "Loan and repayment management platform for an Australian lender",
-    type: "Fintech · Lending platform · Payments",
-    outcome: "The hard parts of lending, engineered",
-    metric: "Loan management platform",
-    cover: "/images/debtease-cover.png",
-    coverFit: "contain",
-    coverBackground: "light",
-    brief:
-      "DebtEase is a new venture from Flash Money, an Australian consumer lender. Swiftlyph is building its loan management platform — the system of record that handles the full lifecycle of a loan, from balances and repayment schedules to direct debit, reconciliation, and arrears, under Australian credit regulation.",
-    challenge:
-      "Lending software is unforgiving: every cent has to be right, every time. A platform like this has to track loan balances with accruing interest and fees, generate and adjust repayment schedules, move money by direct debit and other payment rails, and reconcile what actually cleared against what was expected — all while handling the messy real world of dishonoured payments, partial payments, hardship, and restructures, and staying compliant, auditable, and private under Australia's credit regulations.",
-    approach: [
-      "Model the loan ledger and lifecycle — balances, interest and fee accrual, and repayment schedules — as a single source of truth.",
-      "Engineer scheduled repayments and direct-debit collection with idempotency, safe retries on dishonour, and reconciliation against bank and provider records.",
-      "Build arrears, hardship, and repayment-restructuring workflows that reflect how real accounts behave, not just the happy path.",
-      "Prioritise correctness, auditability, privacy, and compliance with Australian credit regulation throughout.",
-    ],
-    outcomeBody:
-      "DebtEase gets a loan management platform built for the realities of consumer lending in Australia — accurate ledgers, scheduled and reconciled payments, and the arrears and hardship handling that lending actually requires. The focus is on getting the money movement and the compliance right, so the business can lend and collect with confidence.",
-    stats: [
-      { label: "Market", value: "Australia" },
-      { label: "Domain", value: "Lending & payments" },
-      { label: "Parent", value: "Flash Money" },
-    ],
-    stack: [
-      "Loan management",
-      "Direct debit & payments",
-      "Reconciliation",
-      "Compliance",
-      "Web application",
-    ],
-    website: "https://www.debtease.com.au",
-    publishedAt: "2026-10-13",
-  },
-  {
-    slug: "8drive-car-rental-erp",
-    service: "development",
-    client: "8 Drive Car Rental",
-    title: "Car rental ERP software for a Philippine vehicle-hire company",
-    type: "ERP · Car rental operations · Web application",
-    outcome: "A rebuilt system to run the whole operation",
-    metric: "Car rental ERP",
-    cover: "/images/8drive-erp-cover.png",
-    coverFit: "contain",
-    coverBackground: "light",
-    brief:
-      "8 Drive Car Rental is a Philippine self-drive and chauffeur-driven vehicle-hire company. Swiftlyph built its car rental ERP — a rebuilt, improved replacement for the company's previous system — bringing fleet, bookings, rental agreements, and billing into one platform the team runs the business on.",
-    challenge:
-      "A car rental operation has many moving parts: a fleet of vehicles to track and keep available, bookings and schedules that must not collide, rental agreements and deposits, chauffeur and self-drive workflows, rates that vary by vehicle and period, maintenance, and invoicing and payments. The previous ERP had grown hard to work with, and the business needed a cleaner, more reliable system that matched how it actually operates.",
-    approach: [
-      "Rebuild the ERP as an improved second-generation system, learning from the limitations of the previous one.",
-      "Bring fleet and vehicle management, availability, and booking schedules into one place so vehicles and dates do not conflict.",
-      "Model rental agreements, rates, deposits, invoicing, and payments for both self-drive and chauffeur-driven hire.",
-      "Give the team operational tooling and reporting to run day-to-day rentals with less friction.",
-    ],
-    outcomeBody:
-      "8 Drive Car Rental runs on a rebuilt ERP that consolidates fleet, bookings, agreements, and billing into one system. The second-generation platform replaces one that had outgrown the business with software shaped around how the company actually operates — easier to use and built to grow with the fleet.",
-    stats: [
-      { label: "Market", value: "Philippines" },
-      { label: "Product", value: "Car rental ERP" },
-      { label: "Version", value: "Rebuilt v2" },
-    ],
-    stack: [
-      "Car rental ERP",
-      "Fleet management",
-      "Bookings & scheduling",
-      "Billing",
-      "Web application",
-    ],
-    website: "https://8drivecars.com",
-    publishedAt: "2026-10-13",
-  },
-  {
-    slug: "mikaro-erp-car-dealership",
-    service: "development",
-    client: "Mikaro ERP",
-    title: "Mikaro ERP — a car dealership platform, first deployed for Wuling",
-    type: "ERP · Car dealership · Product",
-    outcome: "A dealership platform, productised",
-    metric: "Dealership ERP product",
-    cover: "/images/mikaro-wuling-cover.svg",
-    coverFit: "contain",
-    coverBackground: "light",
-    brief:
-      "Mikaro ERP is a car dealership platform Swiftlyph is building as a product. Its first deployment powers Wuling's dealership operations at wuling.mikaroerp.com — running the business of selling and servicing cars, from vehicle inventory to sales and after-sales, in one system.",
-    challenge:
-      "A car dealership runs on more than a showroom: vehicle inventory and variants, customer leads and the sales pipeline, quotations, financing and insurance, trade-ins, after-sales service and parts, invoicing, and reporting — often across branches. Building this as a product, rather than a one-off, means designing it to serve a dealership like Wuling today and additional clients tomorrow.",
-    approach: [
-      "Design Mikaro ERP as a product that can serve multiple dealerships, with Wuling as the first client on its own branded instance.",
-      "Model the dealership lifecycle — vehicle inventory, leads and sales, quotations, and after-sales service and parts.",
-      "Bring sales, service, invoicing, and reporting into one operational system for the dealership team.",
-      "Engineer for reliability and growth so new dealerships can be onboarded over time.",
-    ],
-    outcomeBody:
-      "Wuling runs its dealership operations on Mikaro ERP, and Swiftlyph has a dealership platform built to grow beyond a single client. It is an example of taking real operational software and shaping it into a product — one dealership live today, with the foundations to serve more.",
-    stats: [
-      { label: "Product", value: "Mikaro ERP" },
-      { label: "First client", value: "Wuling" },
-      { label: "Domain", value: "Car dealership" },
-    ],
-    stack: [
-      "Car dealership ERP",
-      "Inventory & sales",
-      "After-sales & service",
-      "Multi-tenant",
-      "Web application",
-    ],
-    website: "https://wuling.mikaroerp.com",
+    stack: ["Internal operations", "Logistics workflows", "Web application"],
     publishedAt: "2026-10-13",
   },
   {
     slug: "connect-nigeria-marketplace-platform",
     service: "development",
+    category: "apps",
     client: "Connect Nigeria",
-    title: "Marketplace Platform Development for Nigeria's Business Ecosystem",
-    type: "Next.js · Marketplace development · Business discovery",
-    outcome: "A unified discovery and lead-generation platform",
-    metric: "1.2M business records",
+    title: "Marketplace platform development for Nigeria's business ecosystem",
+    type: "Marketplace · Business Discovery",
+    problem:
+      "A broad directory of listings, jobs, events, and quote requests risked fragmenting the discovery journey for users and businesses.",
+    solution:
+      "Developed a unified marketplace platform combining searchable business profiles, quote requests, vendor onboarding, and editorial discovery.",
+    outcome: "Unified business discovery and lead-generation platform",
+    metric: "1.2M Business Records",
     cover: "https://www.connectnigeria.com/og-image.png",
     brief:
-      "Connect Nigeria is a national information and business-discovery platform bringing together company listings, quote requests, jobs, events, deals, cars, real estate, and editorial content. Swiftlyph developed a modern marketplace experience that helps people find trusted providers while giving Nigerian businesses practical ways to build visibility and win new customers.",
+      "Connect Nigeria is a national information and business-discovery platform bringing together company listings, quote requests, jobs, events, deals, cars, real estate, and editorial content. Swiftlyph developed a modern marketplace experience connecting consumers and Nigerian businesses.",
     challenge:
-      "The platform needed to organize a large and varied information ecosystem without fragmenting the user journey. Consumers need fast search, filters, trusted business profiles, reviews, direct contact options, and competitive quotes, while business owners need onboarding, listing management, verification, lead-generation tools, advertising opportunities, and clear paths into premium services.",
+      "The platform needed to organize a large and varied information ecosystem without fragmenting the user journey, supporting fast search, trusted profiles, quotes, and vendor onboarding in one place.",
     approach: [
-      "Developed a responsive Next.js platform for business discovery across listings, jobs, events, deals, cars, real estate, and service categories.",
-      "Built searchable directory and profile experiences around categories, Nigerian states and local government areas, business details, reviews, contact actions, and verification signals.",
-      "Connected customer quote requests with vendor onboarding, matching, responses, and service-provider plans to support a two-sided lead-generation marketplace.",
-      "Integrated authentication, analytics, progressive-web-app capabilities, advertising surfaces, and the existing editorial publication into a cohesive product ecosystem.",
+      "Developed a responsive marketplace platform for business discovery across listings, jobs, events, deals, and services.",
+      "Built searchable directory and profile experiences around categories, locations, reviews, and verification signals.",
+      "Connected customer quote requests with vendor onboarding and lead-matching workflows.",
+      "Integrated authentication, progressive-web-app capabilities, and existing editorial surfaces.",
     ],
     outcomeBody:
-      "Connect Nigeria now provides a unified digital platform for discovering businesses and opportunities across Nigeria. Consumers can move from search to trusted profiles, direct enquiries, and competing quotes, while businesses can manage their presence, demonstrate credibility, and access new demand. The platform combines a large national directory with marketplace workflows, editorial discovery, advertising, and mobile-ready access in one extensible product.",
+      "Connect Nigeria provides a unified digital platform where consumers move from search to trusted profiles and competing quotes while businesses manage their presence and reach new demand.",
     stats: [
       { label: "Directory", value: "1.2M records" },
-      { label: "Platform", value: "Next.js" },
+      { label: "Type", value: "Marketplace" },
       { label: "Market", value: "Nigeria" },
     ],
     stack: [
-      "Next.js",
-      "React",
-      "Auth.js",
-      "Vercel",
-      "WordPress",
+      "Marketplace platform",
+      "Business directory",
+      "Quote matching",
       "Progressive Web App",
     ],
     website: "https://www.connectnigeria.com",
@@ -371,368 +527,351 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "jovadi-shopify-storefront",
     service: "development",
+    category: "commerce",
     client: "Jovadi",
-    title: "Shopify Storefront Development for a Fine Jewellery House",
-    type: "Shopify · Ecommerce development · Ongoing support",
-    outcome: "A collection-led global storefront",
-    metric: "Shopify commerce",
+    title: "Shopify storefront development for a fine jewellery house",
+    type: "Shopify · Ecommerce Storefront",
+    problem:
+      "Balancing luxury collection storytelling with international ecommerce flows and private consultation requests without slowing live commerce.",
+    solution:
+      "Refined and supported the Shopify storefront across collection presentation, international shopping flows, and consultation paths.",
+    outcome: "Collection-led global storefront",
+    metric: "Shopify Commerce",
     cover: "/images/jovadi-ring-cover-hq.png",
     brief:
-      "Jovadi is a fine jewellery house with collection-led commerce, bespoke consultations, and an international customer base. Swiftlyph supports the Shopify storefront through theme development, experience refinements, and ongoing improvements across merchandising, content, and conversion paths.",
+      "Jovadi is a fine jewellery house with collection-led commerce, bespoke consultations, and an international customer base. Swiftlyph supports the Shopify storefront through theme development, experience refinements, and ongoing improvements.",
     challenge:
-      "The storefront needed to balance a high-touch luxury presentation with practical ecommerce flows. Collection campaigns, product discovery, private commissions, international markets, and editorial storytelling all had to work together without slowing the live store or making routine merchandising difficult.",
+      "The storefront needed to balance a high-touch presentation with practical ecommerce flows across campaigns, collections, private commissions, and international markets.",
     approach: [
       "Develop and refine the Shopify theme around Jovadi's visual identity and collection-led storytelling.",
       "Improve the paths between campaign content, collections, products, and bespoke consultation requests.",
       "Support international shopping flows across markets, currencies, and language options.",
-      "Ship scoped storefront enhancements, quality checks, and ongoing maintenance without interrupting live commerce.",
+      "Ship scoped storefront enhancements and ongoing maintenance without interrupting live commerce.",
     ],
     outcomeBody:
-      "Jovadi has a polished Shopify storefront that supports both direct ecommerce and the more considered journey behind private commissions. The site gives each collection room to make an impression while keeping product discovery, international shopping, and consultation paths clear. Swiftlyph continues to support the storefront as campaigns, products, and operational needs evolve.",
+      "Jovadi has a polished Shopify storefront supporting both direct international ecommerce and bespoke private commission inquiries.",
     stats: [
       { label: "Engagement", value: "Ongoing" },
       { label: "Platform", value: "Shopify" },
       { label: "Scope", value: "Storefront support" },
     ],
-    stack: [
-      "Shopify",
-      "Liquid",
-      "JavaScript",
-      "Theme development",
-      "International commerce",
-    ],
+    stack: ["Shopify", "Theme development", "International commerce"],
     website: "https://www.jovadi.com",
     publishedAt: "2026-06-30",
   },
   {
     slug: "dekayed-shopify-storefront",
     service: "seo",
+    category: "commerce",
     client: "Dekayed",
     title:
-      "Shopify Storefront Development and SEO for an Alternative Fashion Brand",
-    type: "Shopify · Ecommerce development · Ongoing support",
-    outcome: "A global storefront for a growing catalog",
-    metric: "Shopify commerce",
+      "Shopify storefront development and SEO for an alternative fashion brand",
+    type: "Shopify · Ecommerce & SEO",
+    problem:
+      "A fast-moving catalog of apparel, jewellery, and limited drops needed clear product discovery and dependable international shopping flows.",
+    solution:
+      "Strengthened collection architecture, product variants, SEO foundations, and ongoing storefront refinements on Shopify.",
+    outcome: "Global storefront for a growing catalog",
+    metric: "Shopify Commerce",
     cover: "/images/dekayed-storefront.jpg",
     brief:
-      "Dekayed is an alternative clothing and accessories brand built around individuality, collection-driven releases, and a global community. Swiftlyph supports the Shopify storefront through theme development, merchandising refinements, and ongoing improvements across product discovery, international shopping, and conversion paths.",
+      "Dekayed is an alternative clothing and accessories brand built around individuality and collection-driven releases. Swiftlyph supports the Shopify storefront through theme development, merchandising refinements, and SEO.",
     challenge:
-      "The storefront brings together apparel, jewellery, accessories, limited releases, and themed collections in one fast-moving catalog. The experience needs to make product discovery clear, give new drops room to stand out, and support variants, inventory, customer accounts, package tracking, and international markets without making day-to-day merchandising difficult.",
+      "The storefront brings together apparel, jewellery, accessories, and limited releases in one fast-moving catalog that needs clear discovery and smooth day-to-day merchandising.",
     approach: [
-      "Develop and refine the Shopify theme around Dekayed's visual identity, campaign launches, and product-led storytelling.",
-      "Improve collection architecture and navigation across tops, bottoms, accessories, and limited releases.",
-      "Strengthen product detail, variant, inventory, cart, and conversion paths for a broad and frequently changing catalog.",
-      "Support international markets, operational integrations, quality checks, and ongoing storefront maintenance.",
+      "Develop and refine the Shopify theme around Dekayed's visual identity and campaign launches.",
+      "Improve collection architecture and navigation across apparel, accessories, and limited releases.",
+      "Strengthen product detail, variant, cart, and conversion paths.",
+      "Support international markets, SEO improvements, and ongoing storefront maintenance.",
     ],
     outcomeBody:
-      "Dekayed has a flexible Shopify storefront that can support both evergreen products and collection-driven drops. The site connects the brand's story with a large catalog while keeping product discovery, international shopping, and customer-service paths accessible. Swiftlyph continues to support the storefront as campaigns, inventory, and operational needs evolve.",
+      "Dekayed has a flexible Shopify storefront supporting both evergreen products and collection-driven drops across international markets.",
     stats: [
       { label: "Engagement", value: "Ongoing" },
       { label: "Platform", value: "Shopify" },
-      { label: "Scope", value: "Storefront support" },
+      { label: "Scope", value: "Storefront + SEO" },
     ],
-    stack: [
-      "Shopify",
-      "Liquid",
-      "JavaScript",
-      "Theme development",
-      "International commerce",
-    ],
+    stack: ["Shopify", "Theme development", "Ecommerce SEO"],
     website: "https://dekayedclothing.store",
     publishedAt: "2026-07-02",
   },
   {
     slug: "wigs-com-shopify-storefront",
     service: "development",
+    category: "commerce",
     client: "Wigs.com",
     title: "Shopify storefront development for an alternative hair retailer",
-    type: "Shopify · Ecommerce development · Ongoing support",
-    outcome: "A guided storefront for a complex catalog",
-    metric: "Shopify commerce",
+    type: "Shopify · Ecommerce Storefront",
+    problem:
+      "Shoppers comparing complex hair types, cap constructions, lengths, and colors needed a guided, approachable storefront experience.",
+    solution:
+      "Supported Shopify theme improvements, catalog navigation, product detail paths, and ongoing maintenance without disrupting live commerce.",
+    outcome: "Guided storefront for a complex catalog",
+    metric: "Shopify Commerce",
     cover:
       "https://www.wigs.com/cdn/shop/files/wigs_com_logo.svg?v=1714753364",
     coverFit: "contain",
     coverBackground: "light",
     brief:
-      "Wigs.com is a specialist alternative hair retailer with a large product catalog, extensive educational content, and customers who need confidence in color, fit, construction, and care. Swiftlyph supports the Shopify storefront through development, merchandising refinements, and ongoing improvements across product discovery and conversion paths.",
+      "Wigs.com is a specialist alternative hair retailer with a large product catalog and extensive educational content. Swiftlyph supports the Shopify storefront through development, merchandising refinements, and ongoing improvements.",
     challenge:
-      "The storefront has to make a technically detailed catalog approachable without flattening the choices that matter. Shoppers need to compare hair types, cap constructions, lengths, colors, and brands while also finding sizing guidance, consultations, care resources, reviews, promotions, and dependable customer-service information.",
+      "The storefront has to make a technically detailed catalog approachable while connecting shoppers with sizing guidance, consultations, and care resources.",
     approach: [
-      "Develop and refine Shopify theme experiences around campaign launches, product discovery, and a large alternative hair catalog.",
-      "Improve navigation and merchandising paths across departments, hair types, styles, brands, and educational resources.",
-      "Strengthen product, variant, color, availability, cart, and supporting content experiences for considered purchases.",
-      "Ship scoped storefront enhancements, quality checks, and ongoing maintenance without interrupting live commerce.",
+      "Develop and refine Shopify theme experiences around campaign launches and product discovery.",
+      "Improve navigation and merchandising paths across departments, styles, brands, and educational resources.",
+      "Strengthen product, variant, color, and cart experiences for considered purchases.",
+      "Ship scoped storefront enhancements and ongoing maintenance without interrupting live commerce.",
     ],
     outcomeBody:
-      "Wigs.com has a content-rich Shopify storefront that connects a broad catalog with the education and expert support customers need to make a confident purchase. Campaigns and product discovery remain prominent, while detailed product information, consultations, returns, and care guidance support the full customer journey. Swiftlyph continues to support the storefront as merchandising and operational needs evolve.",
+      "Wigs.com runs a content-rich Shopify storefront connecting a broad catalog with the educational resources customers need to buy with confidence.",
     stats: [
       { label: "Engagement", value: "Ongoing" },
       { label: "Platform", value: "Shopify" },
       { label: "Scope", value: "Storefront support" },
     ],
-    stack: [
-      "Shopify",
-      "Liquid",
-      "JavaScript",
-      "Theme development",
-      "Ecommerce maintenance",
-    ],
+    stack: ["Shopify", "Theme development", "Ecommerce maintenance"],
     website: "https://www.wigs.com",
     publishedAt: "2026-07-02",
   },
   {
     slug: "the-wilds-venue-wordpress-website",
     service: "development",
+    category: "web",
     client: "The Wilds Venue",
-    title: "WordPress website development for a destination wedding venue",
-    type: "WordPress · Website development · Ongoing support",
-    outcome: "A photo-led booking journey for a private venue",
-    metric: "Lead generation",
+    title: "Website development for a destination wedding venue",
+    type: "Website · Lead Generation",
+    problem:
+      "Couples researching a destination venue needed an inspiring visual experience paired with clear pricing, availability, and private tour booking paths.",
+    solution:
+      "Refined the photography-led website structure, planning details, and inquiry flows to turn venue discovery into scheduled tours.",
+    outcome: "Photo-led booking journey for a private venue",
+    metric: "Lead Generation",
     cover: "/images/the-wilds-venue-cover.png",
     brief:
-      "The Wilds is a destination wedding and event venue set on 125 private acres in Brown County, Indiana. Swiftlyph supports its WordPress website through development, content presentation, lead-generation improvements, and ongoing refinements across the venue discovery and tour-booking journey.",
+      "The Wilds is a destination wedding and event venue set on 125 private acres in Brown County, Indiana. Swiftlyph supports its website through development, content presentation, and lead-generation refinements.",
     challenge:
-      "The website needs to turn an emotional, image-led venue search into a clear booking decision. Couples need to understand the setting, amenities, inclusions, pricing, availability, planning support, and real wedding experience while the team needs practical ways to keep time-sensitive details current and convert interest into private tours.",
+      "The website needs to turn an image-led venue search into a clear booking decision with accessible pricing, amenities, availability, and tour scheduling.",
     approach: [
-      "Develop and refine the WordPress experience around The Wilds' editorial identity and photography-led venue presentation.",
-      "Organize wedding details, amenities, investment, availability, FAQs, and planning resources into clear decision paths.",
-      "Strengthen conversion journeys from venue discovery and real wedding inspiration through contact and private tour scheduling.",
-      "Support content updates, quality checks, performance improvements, and ongoing maintenance across the live website.",
+      "Develop and refine the website around The Wilds' photography-led editorial identity.",
+      "Organize wedding details, amenities, investment, availability, and planning resources clearly.",
+      "Strengthen conversion journeys from venue inspiration through private tour inquiries.",
+      "Support content updates, performance improvements, and ongoing maintenance.",
     ],
     outcomeBody:
-      "The Wilds has a content-rich website that presents the property with the visual depth expected of a destination venue while keeping practical planning information accessible. Real wedding galleries, transparent pricing, availability, resources, and tour calls to action work together to help couples move from inspiration to inquiry. Swiftlyph continues to support the site as events, content, and booking needs evolve.",
+      "The Wilds has a content-rich website presenting the property with visual depth while guiding couples cleanly from inspiration to tour inquiry.",
     stats: [
       { label: "Engagement", value: "Ongoing" },
-      { label: "Platform", value: "WordPress" },
+      { label: "Focus", value: "Booking journey" },
       { label: "Scope", value: "Website support" },
     ],
-    stack: [
-      "WordPress",
-      "Elementor",
-      "Gravity Forms",
-      "JavaScript",
-      "Website maintenance",
-    ],
+    stack: ["Website development", "Lead capture", "Ongoing maintenance"],
     website: "https://thewildsvenue.com",
     publishedAt: "2026-07-02",
   },
   {
     slug: "healthnile-seo-content-platform",
     service: "content",
+    category: "web",
     client: "Healthnile",
-    title: "SEO and content development for a health and wellness publisher",
-    type: "SEO · Content production · WordPress development",
-    outcome: "A search-led wellness content platform",
-    metric: "Organic growth",
+    title: "SEO and content platform development for a wellness publisher",
+    type: "SEO · Content Publishing",
+    problem:
+      "A growing health and wellness library needed coherent topic architecture, clean reading templates, and technical SEO to sustain organic discovery.",
+    solution:
+      "Supported SEO strategy, structured article templates, taxonomy, and scalable publishing workflows across the content library.",
+    outcome: "Search-led wellness publishing platform",
+    metric: "Organic Growth",
     cover: "/images/healthnile-cover-hq.png",
     brief:
-      "Healthnile is a digital health and wellness publisher covering nutrition, fitness, general health, ENT, skin, and hair. Swiftlyph supports the platform through SEO strategy, content production, and WordPress development designed to make a growing library of educational articles discoverable, readable, and maintainable.",
+      "Healthnile is a digital health and wellness publisher covering nutrition, fitness, and general health. Swiftlyph supports the platform through SEO strategy, content production, and publishing development.",
     challenge:
-      "Health content has to serve search intent clearly while remaining structured, approachable, and responsible. The platform needs a coherent topic architecture, consistent article templates, strong internal discovery, reliable publishing workflows, and the technical performance required to support organic growth across a broad wellness library.",
+      "Health content must serve search intent clearly while remaining structured, readable, and maintainable across a broad wellness library.",
     approach: [
-      "Shape keyword, topic, and category architecture around real wellness questions and related search intent.",
-      "Produce and optimize readable articles with clear headings, supporting context, internal links, and appropriate health disclaimers.",
-      "Develop and refine WordPress templates, taxonomy, navigation, media handling, and technical SEO foundations for scalable publishing.",
-      "Support ongoing content updates, quality checks, performance improvements, and search measurement as the library grows.",
+      "Shape keyword, topic, and category architecture around real wellness questions.",
+      "Produce and optimize readable articles with clear headings and internal links.",
+      "Develop and refine publishing templates, taxonomy, and technical SEO foundations.",
+      "Support ongoing updates, performance improvements, and search measurement.",
     ],
     outcomeBody:
-      "Healthnile has a search-led publishing platform that organizes a broad wellness library into clear categories and accessible article journeys. SEO strategy, content production, and WordPress development work together so new topics can be published consistently, discovered through search, and explored through related content. Swiftlyph continues to support the platform as its editorial coverage and organic-growth priorities evolve.",
+      "Healthnile operates a search-led publishing platform organizing a wide wellness library into clear categories and accessible article journeys.",
     stats: [
       { label: "Engagement", value: "Ongoing" },
-      { label: "Platform", value: "WordPress" },
+      { label: "Focus", value: "Publishing & SEO" },
       { label: "Scope", value: "SEO + content" },
     ],
-    stack: [
-      "WordPress",
-      "Technical SEO",
-      "Content strategy",
-      "On-page SEO",
-      "Search Console",
-    ],
+    stack: ["Technical SEO", "Content strategy", "Publishing platform"],
     website: "https://healthnile.com",
     publishedAt: "2026-07-02",
   },
   {
     slug: "symptomsweb-astro-content-platform",
     service: "content",
+    category: "web",
     client: "SymptomsWeb",
-    title: "Astro website development for a health content publisher",
-    type: "Astro · Website development · Technical SEO",
-    outcome: "A fast static publishing platform for a large health library",
-    metric: "1,800+ indexed URLs",
+    title: "Static publishing rebuild for a large health content library",
+    type: "Publishing · Technical SEO",
+    problem:
+      "Serving 1,800+ health articles and archive pages required faster page delivery without breaking established URLs or search rankings.",
+    solution:
+      "Rebuilt the publication on a fast static architecture while preserving URL structures, metadata, structured data, and discovery flows.",
+    outcome: "Fast static publishing platform for a large health library",
+    metric: "1,800+ Indexed URLs",
     cover: "/images/symptomsweb-cover-hq.png",
     brief:
-      "SymptomsWeb is a health information publisher offering plain-language guides to symptoms, conditions, nutrition, fitness, and natural remedies. Swiftlyph developed a static Astro publishing experience designed to preserve a large content library while improving speed, consistency, and technical SEO.",
+      "SymptomsWeb is a health information publisher offering plain-language guides. Swiftlyph developed a fast static publishing frontend preserving a large content library while improving speed and technical SEO.",
     challenge:
-      "The platform needed to serve more than a thousand content and archive URLs without losing the familiar browsing patterns of the existing publication. Article pagination, categories, authors, legal pages, search, advertising, analytics, media delivery, and search-engine discoverability all had to remain dependable while the frontend moved to a faster static architecture.",
+      "The platform needed to serve more than a thousand content and archive URLs without disrupting established browsing patterns, metadata, or search discoverability.",
     approach: [
-      "Rebuilt the publication frontend in Astro with reusable layouts for articles, archives, authors, search, legal pages, and error states.",
-      "Preserved established URLs, metadata, pagination, canonical links, and structured data to support continuity across the content library.",
-      "Integrated Cloudflare media delivery, Google Tag Manager, and advertising while keeping the rendered experience lightweight.",
-      "Created responsive editorial components and publishing templates that keep large volumes of health content consistent and maintainable.",
+      "Rebuilt the publication frontend with reusable layouts for articles, archives, authors, and search.",
+      "Preserved established URLs, metadata, pagination, canonical links, and structured data.",
+      "Kept media delivery, analytics, and editorial components lightweight and maintainable.",
     ],
     outcomeBody:
-      "SymptomsWeb now runs as a statically rendered Astro publication with a consistent editorial system across its article and archive surfaces. The platform serves more than 1,800 sitemap URLs, uses Cloudflare for delivery and image transformation, and retains the metadata, structured content, analytics, and monetization integrations required for a search-led publisher.",
+      "SymptomsWeb runs as a fast statically rendered publication serving more than 1,800 sitemap URLs with consistent editorial structure and strong technical SEO foundations.",
     stats: [
-      { label: "Platform", value: "Astro" },
       { label: "Library", value: "1,800+ URLs" },
+      { label: "Architecture", value: "Static publishing" },
       { label: "Scope", value: "Build + SEO" },
     ],
-    stack: [
-      "Astro",
-      "TypeScript",
-      "Cloudflare",
-      "Technical SEO",
-      "Structured data",
-      "Google Tag Manager",
-    ],
+    stack: ["Static web publishing", "Technical SEO", "Structured data"],
     website: "https://symptomsweb.com",
     publishedAt: "2026-07-03",
   },
   {
     slug: "dogfix-astro-content-platform",
     service: "content",
+    category: "web",
     client: "Dogfix.com",
-    title: "Astro website development for a dog care publisher",
-    type: "Astro · Website development · Technical SEO",
-    outcome: "A fast publishing platform for practical dog care content",
-    metric: "900+ indexed URLs",
+    title: "Static publishing platform for a dog care publisher",
+    type: "Publishing · Technical SEO",
+    problem:
+      "Hundreds of existing dog care articles and archives needed faster load performance and easier maintenance without losing search continuity.",
+    solution:
+      "Built a lightweight static publishing experience preserving URL structure, categories, search, and sitemap coverage across 900+ URLs.",
+    outcome: "Fast publishing platform for practical dog care content",
+    metric: "900+ Indexed URLs",
     cover: "/images/dogfix-homepage-hero.jpg",
     brief:
-      "Dogfix.com is an educational publisher covering dog care, nutrition, breeds, training, puppy guidance, and veterinarian-led answers. Swiftlyph developed a static Astro publishing experience that makes a large article library faster to browse, easier to maintain, and ready for continued search growth.",
+      "Dogfix.com is an educational publisher covering dog care, nutrition, breeds, and training. Swiftlyph built a fast static publishing frontend making a large library quicker to browse and easier to maintain.",
     challenge:
-      "The publication needed to serve hundreds of established articles and archive pages while retaining the discovery paths readers already relied on. Categories, search, pagination, editorial profiles, legal pages, analytics, advertising, and media delivery all had to remain dependable as the frontend moved to a modern static architecture.",
+      "The publication needed to modernize frontend performance while preserving hundreds of established article URLs, archive pages, and search foundations.",
     approach: [
-      "Built the publication frontend in Astro with reusable templates for the homepage, articles, categories, search, team profiles, and policy pages.",
-      "Preserved established URL structures, metadata, pagination, internal discovery, and sitemap coverage across the existing content library.",
-      "Integrated Cloudflare media delivery, Netlify hosting, Google Tag Manager, and monetization tooling around a lightweight rendered experience.",
-      "Created responsive editorial components that keep dog care, nutrition, breed, and training content consistent across devices.",
+      "Built reusable templates for the homepage, articles, categories, search, and policy pages.",
+      "Preserved established URL structures, metadata, pagination, and sitemap coverage.",
+      "Created responsive editorial components for consistent reading across devices.",
     ],
     outcomeBody:
-      "Dogfix.com now runs as a statically rendered Astro publication with a coherent editorial system across its article, category, search, and company surfaces. The platform serves more than 900 sitemap URLs, delivers optimized media through Cloudflare, and retains the analytics, advertising, and search foundations required for an established content publisher.",
+      "Dogfix.com runs as a lightweight static publication serving more than 900 sitemap URLs with fast media delivery and dependable search foundations.",
     stats: [
-      { label: "Platform", value: "Astro" },
       { label: "Library", value: "900+ URLs" },
+      { label: "Architecture", value: "Static publishing" },
       { label: "Scope", value: "Build + SEO" },
     ],
-    stack: [
-      "Astro",
-      "TypeScript",
-      "Cloudflare",
-      "Netlify",
-      "Technical SEO",
-      "Google Tag Manager",
-    ],
+    stack: ["Static web publishing", "Technical SEO", "Editorial templates"],
     website: "https://dogfix.com",
     publishedAt: "2026-07-03",
   },
   {
     slug: "carolina-fine-foods-astro-website",
     service: "seo",
+    category: "web",
     client: "Carolina Fine Foods",
-    title: "Astro Website Development for a Family-Owned Southern Restaurant",
-    type: "Astro · Website development · Local SEO",
-    outcome: "A story-led restaurant website built for local discovery",
-    metric: "6-page website",
+    title: "Fast, story-led website for a family-owned Southern restaurant",
+    type: "Website · Local SEO",
+    problem:
+      "A long-running local restaurant needed a fast online home that captured its family heritage while making hours, menus, and ordering effortless.",
+    solution:
+      "Built a focused six-page restaurant website with local-search foundations, structured menu and location data, and mobile-friendly actions.",
+    outcome: "Story-led restaurant site built for local discovery",
+    metric: "6-Page Website",
     cover: "/images/carolina-fine-foods-cover-clear.jpg",
     brief:
-      "Carolina Fine Foods is a family-owned restaurant that has served Simpsonville, South Carolina since 1983. Swiftlyph developed a fast, story-led Astro website that brings its Southern hospitality online while making menus, reviews, private dining, ordering, and visit information easy to find.",
+      "Carolina Fine Foods is a family-owned restaurant serving Simpsonville, South Carolina since 1983. Swiftlyph built a fast, story-led website bringing its hospitality online alongside clear menus, ordering, and visit info.",
     challenge:
-      "The website needed to express more than a menu. It had to preserve the character of a long-running local restaurant, help new guests understand the food and family story, and give returning customers direct paths to current hours, directions, ordering, reservations, reviews, and private dining information across mobile and desktop.",
+      "The site needed to reflect decades of family warmth while giving guests direct mobile access to hours, directions, menus, private dining, and ordering.",
     approach: [
-      "Built a six-page Astro website with focused routes for the restaurant story, menu, gallery, reviews, private dining, and visit information.",
-      "Created an editorial visual system around the restaurant's photography, heritage, and Southern hospitality while keeping primary actions prominent.",
-      "Implemented local-search foundations with page-specific metadata, canonical URLs, XML sitemaps, and structured data for the restaurant, menu, location, and services.",
-      "Optimized delivery with static rendering, self-hosted fonts, responsive WebP imagery, selective hydration, and accessible interactive components.",
+      "Built a six-page website with dedicated routes for the story, menu, gallery, reviews, private dining, and visit details.",
+      "Implemented local-search foundations with page metadata, canonical URLs, sitemaps, and structured restaurant data.",
+      "Optimized delivery with responsive imagery and fast static rendering.",
     ],
     outcomeBody:
-      "Carolina Fine Foods now has a focused digital home that connects its family history and food photography with the practical information guests need before visiting. Six purpose-built pages support local discovery and move customers toward ordering, calling, getting directions, reading reviews, or planning a private gathering without losing the warmth of the restaurant's identity.",
+      "Carolina Fine Foods has a fast digital home connecting its family history with the practical actions guests need before visiting or ordering.",
     stats: [
-      { label: "Platform", value: "Astro" },
       { label: "Pages", value: "6" },
+      { label: "Focus", value: "Local discovery" },
       { label: "Scope", value: "Build + local SEO" },
     ],
-    stack: [
-      "Astro",
-      "TypeScript",
-      "Vercel",
-      "Local SEO",
-      "Structured data",
-      "Responsive media",
-    ],
+    stack: ["Website development", "Local SEO", "Structured data"],
     website: "https://www.cffsimpsonville.com",
     publishedAt: "2026-07-06",
   },
   {
     slug: "archant-shopify-maintenance",
     service: "development",
+    category: "commerce",
     client: "Archant",
-    title: "Shopify maintenance and custom apps for a design commerce brand",
-    type: "Shopify · Maintenance · Custom apps",
-    outcome: "Ongoing ecommerce improvements",
-    metric: "Shopify support",
+    title: "Shopify maintenance and custom app extensions for a design brand",
+    type: "Shopify · Maintenance & Custom Apps",
+    problem:
+      "An established design commerce storefront required ongoing technical improvements and custom Shopify app functionality without disrupting live orders.",
+    solution:
+      "Provided steady Shopify maintenance, targeted frontend/backend refinements, and custom app extensions tailored to commerce operations.",
+    outcome: "Reliable ongoing ecommerce improvements",
+    metric: "Shopify Support",
     cover: "/images/archant-homepage.jpg",
     brief:
-      "Archant is an Australia-based design commerce brand with an established Shopify storefront. Swiftlyph supports the existing site through maintenance, targeted improvements, and custom app work. We did not build the original store; our role is to improve and extend it carefully around live commerce operations.",
+      "Archant is an Australia-based design commerce brand with an established Shopify storefront. Swiftlyph supports the existing store through maintenance, targeted improvements, and custom app work.",
     challenge:
-      "Archant's Shopify site supports product discovery, trade account flows, editorial inspiration, and ecommerce conversion. The work requires steady technical maintenance and scoped improvements without interrupting customers, internal teams, or day-to-day store operations.",
+      "Supporting product discovery, trade accounts, and live conversion flows requires careful incremental work without interrupting customers or store operations.",
     approach: [
-      "Maintain and improve the existing Shopify theme and app surface without unnecessary rebuild work.",
+      "Maintain and improve the existing Shopify theme and app surface without unnecessary rebuilds.",
       "Ship scoped frontend and backend improvements around real commerce workflows.",
-      "Build custom Shopify app functionality where off-the-shelf tooling does not fit the operational need.",
-      "Handle technical fixes, quality checks, and incremental enhancements with care for the live storefront.",
+      "Build custom Shopify app functionality where standard configuration falls short.",
     ],
     outcomeBody:
-      "Archant has an ongoing technical partner for Shopify maintenance, improvements, and custom app work. The engagement is intentionally practical: keep the existing commerce platform stable, make the right improvements at the right time, and extend Shopify where the business needs more than standard theme or app configuration.",
+      "Archant has a dependable technical partner keeping its live Shopify storefront stable while extending it where business workflows require custom capabilities.",
     stats: [
       { label: "Engagement", value: "Ongoing" },
       { label: "Platform", value: "Shopify" },
       { label: "Scope", value: "Maintenance + apps" },
     ],
-    stack: [
-      "Shopify",
-      "Liquid",
-      "JavaScript",
-      "Shopify apps",
-      "Ecommerce maintenance",
-    ],
+    stack: ["Shopify", "Custom Shopify apps", "Ecommerce maintenance"],
     website: "https://www.archant.com.au",
     publishedAt: "2026-06-25",
   },
   {
     slug: "crateonscene-mvp",
     service: "development",
+    category: "apps",
     client: "CrateOnScene",
-    title: "MVP build for a national car event discovery platform",
-    type: "MVP · Product build · Ongoing support",
-    outcome: "From ideation to live product",
-    metric: "MVP launched",
+    title: "MVP build for a car event discovery platform",
+    type: "MVP · Product Build",
+    problem:
+      "Turning a multi-role automotive event discovery concept into a live public platform required focused MVP scoping and rapid execution.",
+    solution:
+      "Shaped, built, and deployed the public event-discovery MVP with role-specific onboarding, followed by post-launch iterations.",
+    outcome: "From ideation to live event-discovery MVP",
+    metric: "MVP Launched",
     cover: "/images/crateos-logo.png",
     coverFit: "contain",
     brief:
-      "CrateOnScene is a car-event discovery platform for spectators, drivers, event producers, and businesses connected to the automotive scene. Swiftlyph helped take the product from ideation through MVP design, build, and deployment, then continued with new features, bug fixes, and product improvements after launch.",
+      "CrateOnScene is a car-event discovery platform for spectators, drivers, event producers, and automotive businesses. Swiftlyph took the product from initial concept through MVP launch and continued post-launch support.",
     challenge:
-      "The product needed to move quickly from concept to a usable public platform while supporting several real workflows: event discovery, event detail pages, business profiles, user registration, role-specific onboarding, and a lightweight app-like experience for repeat users.",
+      "Moving quickly from concept to a live platform while supporting event listings, business profiles, and role-specific onboarding without overbuilding.",
     approach: [
-      "Shaped the MVP scope from the initial product idea into a buildable launch plan.",
-      "Built and deployed the public event-discovery experience with event listings, featured spotlights, and location/date context.",
-      "Implemented account flows and role-specific paths for spectators, drivers, businesses, and event producers.",
-      "Continued post-launch development with new features, bug fixes, UX refinements, and operational support.",
+      "Shaped the initial concept into a focused, buildable MVP launch scope.",
+      "Built and deployed public event discovery with listings, featured spotlights, and location context.",
+      "Implemented account flows and role-specific paths for spectators, drivers, businesses, and producers.",
+      "Continued post-launch development with new features, fixes, and UX refinements.",
     ],
     outcomeBody:
-      "CrateOnScene launched as a working MVP with a live public event directory and the foundations for a broader automotive-scene platform. The work did not stop at deployment: Swiftlyph continues to support the product through feature development, bug fixing, and practical improvements informed by real usage.",
+      "CrateOnScene launched as a live MVP with a public automotive event directory and ongoing feature improvements informed by real usage.",
     stats: [
       { label: "Stage", value: "MVP to live" },
       { label: "Scope", value: "Build + support" },
-      { label: "Product", value: "Event platform" },
+      { label: "Domain", value: "Event discovery" },
     ],
-    stack: [
-      "Product strategy",
-      "Full-stack development",
-      "MVP delivery",
-      "Deployment",
-      "Feature support",
-    ],
+    stack: ["MVP delivery", "Full-stack web app", "Role-based onboarding"],
     website: "https://crateonscene.com",
     publishedAt: "2026-06-25",
   },

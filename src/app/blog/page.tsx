@@ -7,7 +7,7 @@ import { CTABand } from "@/components/sections/CTABand";
 import { getAllPosts, formatPostDate } from "@/lib/blog";
 import { SITE } from "@/lib/utils";
 
-const title = "Journal — notes from Swiftlyph";
+const title = "Journal";
 const description =
   "Notes on building software, SEO, and shipping products from the Swiftlyph team. Plain language, written by the people doing the work.";
 
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/blog" },
   openGraph: {
     url: `${SITE.url}/blog`,
-    title: `${title} — ${SITE.name}`,
+    title: `${title} | ${SITE.name}`,
     description,
   },
 };

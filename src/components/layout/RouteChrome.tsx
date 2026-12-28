@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 
-/** Routes that render as focused, standalone pages — no global nav or footer. */
+/** Routes that render as focused, standalone pages without global nav or footer. */
 const FOCUSED_ROUTES = ["/waitlist"];
 
 /**

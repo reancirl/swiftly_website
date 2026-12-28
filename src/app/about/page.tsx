@@ -7,7 +7,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { CTABand } from "@/components/sections/CTABand";
 import { SITE } from "@/lib/utils";
 
-const title = "About — the builders behind Swiftlyph";
+const title = "About Swiftlyph";
 const description =
   "At the forefront of technology, creating opportunities for the Glory of God. Meet the small crew of builders behind Swiftlyph in Iligan City, Philippines.";
 
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/about" },
   openGraph: {
     url: `${SITE.url}/about`,
-    title: `${title} — ${SITE.name}`,
+    title: `${title} | ${SITE.name}`,
     description,
   },
 };
@@ -95,7 +95,7 @@ const teamMembers: TeamMember[] = [
 const values = [
   {
     title: "Small crew, real ownership",
-    body: "2–10 builders based in Iligan City — no layers, no handoffs. The people you chat with are the ones writing the code.",
+    body: "2 to 10 builders based in Iligan City with no layers or handoffs. The people you chat with are the ones writing the code.",
   },
   {
     title: "Create real opportunities",
@@ -103,7 +103,7 @@ const values = [
   },
   {
     title: "For the Glory of God",
-    body: "Our work is rooted in faith, honesty, and excellence — doing small things faithfully so big things can happen swiftly.",
+    body: "Our work is rooted in faith, honesty, and excellence, doing small things faithfully so big things can happen swiftly.",
   },
 ];
 
@@ -127,10 +127,11 @@ export default function AboutPage() {
               </span>
             </h1>
             <p className="mt-6 text-base md:text-lg text-ink-muted leading-relaxed">
-              We&rsquo;re a small, tight-knit crew out of Brgy. Kiwalan, Iligan
-              City, Philippines. We build software, products, storefronts, and
-              emerging-tech tools to open new opportunities — and above all, for
-              the Glory of God.
+              We&rsquo;re a software development agency and product studio out
+              of Brgy. Kiwalan, Iligan City, Philippines. We deliver custom
+              software systems for clients and build our own operational
+              products under Swiftly PH to open new opportunities and, above
+              all, for the Glory of God.
             </p>
           </div>
 
@@ -155,7 +156,7 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      {/* Verse — warm card with subtle gold */}
+      {/* Verse card with subtle gold */}
       <section
         aria-label="Isaiah 60:22"
         className="py-12 md:py-16 bg-surface-soft border-y border-border-soft"
@@ -168,8 +169,8 @@ export default function AboutPage() {
             <VerseBlock size="lg" className="mt-6" />
             <p className="mt-6 max-w-2xl text-sm md:text-base text-ink-muted leading-relaxed">
               We took the name Swiftly from this verse. We hold it as a joyful
-              working posture — that small, faithful builds compound, and in its
-              time ambitious things happen swiftly.
+              working posture: small, faithful builds compound, and in its time
+              ambitious things happen swiftly.
             </p>
           </div>
         </Container>

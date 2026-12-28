@@ -10,9 +10,9 @@ export const SITE = {
   url: "https://swiftlyph.com",
   shortName: "Swiftly",
   tagline: "At the forefront of technology, creating opportunities for the Glory of God.",
-  eyebrow: "Small Crew · Big Builds · Iligan City, PH",
+  eyebrow: "Software Agency & Product Studio · Iligan City, PH",
   description:
-    "At the forefront of technology, creating opportunities for the Glory of God. Swiftlyph is a small startup crew in Iligan City building web apps, ERPs, storefronts, and our own software products and tools.",
+    "At the forefront of technology, creating opportunities for the Glory of God. Swiftlyph is a software development agency and product studio in Iligan City building custom client systems and our own software products.",
   email: "hello@swiftlyph.com",
   location: "Iligan City, Philippines",
   social: {
