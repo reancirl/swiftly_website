@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import {
   Inter,
   Bricolage_Grotesque,
@@ -176,6 +178,8 @@ gtag('js', new Date());`}
         <RouteChrome>
           <Footer />
         </RouteChrome>
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
