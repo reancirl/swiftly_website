@@ -1,0 +1,20 @@
+/* Site viewer only. Slide styles live in deck.css. */
+html, body { margin: 0; height: 100%; background: #0f1a15; overflow: hidden; }
+#stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: 0 0; }
+#stage > section { position: absolute; inset: 0; overflow: hidden; visibility: hidden; }
+#stage > section.on { visibility: visible; }
+#bar { position: fixed; right: 16px; bottom: 16px; display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 8px; background: #0f1a15; color: #fff; font: 600 14px/1 Inter, Arial, sans-serif; opacity: 0; transition: opacity 0.2s; }
+#bar.show, #bar:focus-within { opacity: 1; }
+#bar button { min-width: 44px; height: 44px; padding: 0 12px; border: 0; border-radius: 6px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+#bar button:hover { background: #006241; }
+#bar button:focus-visible { outline: 2px solid #c9a227; }
+#count { min-width: 56px; text-align: center; font-variant-numeric: tabular-nums; }
+@media print {
+  @page { size: 1920px 1080px; margin: 0; }
+  html, body { height: auto; overflow: visible; background: none; }
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  #bar { display: none; }
+  #stage { position: static; transform: none !important; height: auto; }
+  #stage > section { position: relative; inset: auto; width: 1920px; height: 1080px; visibility: visible; break-after: page; }
+  #stage > section:last-child { break-after: auto; }
+}

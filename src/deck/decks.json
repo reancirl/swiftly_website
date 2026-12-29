@@ -1,0 +1,198 @@
+[
+  {
+    "slug": "overview",
+    "name": "Company overview",
+    "kind": "overview",
+    "for": "First meetings, when you don’t know yet what they need",
+    "slides": [
+      "cover",
+      "problem",
+      "tomas",
+      "eightdrive",
+      "buffalo",
+      "axelis",
+      "archant",
+      "products-ops",
+      "products-org",
+      "services",
+      "ai",
+      "team",
+      "close"
+    ]
+  },
+  {
+    "slug": "rentalos",
+    "name": "RentalOS",
+    "kind": "product",
+    "for": "Car rental companies",
+    "slides": [
+      "rentalos-cover",
+      "rentalos-problem",
+      "rentalos-flow",
+      "eightdrive",
+      "rentalos-demo",
+      "rentalos-close"
+    ]
+  },
+  {
+    "slug": "autoops",
+    "name": "AutoOps",
+    "kind": "product",
+    "for": "Car dealerships",
+    "slides": [
+      "autoops-cover",
+      "autoops-problem",
+      "autoops-hub",
+      "autoops-proof",
+      "autoops-demo",
+      "autoops-close"
+    ]
+  },
+  {
+    "slug": "retailcore",
+    "name": "RetailCore",
+    "kind": "product",
+    "for": "Shops with several branches",
+    "slides": [
+      "retailcore-cover",
+      "retailcore-problem",
+      "retailcore-parts",
+      "tomas",
+      "retailcore-demo",
+      "retailcore-close"
+    ]
+  },
+  {
+    "slug": "flexpos",
+    "name": "FlexPOS",
+    "kind": "product",
+    "for": "Cafes, courts, stalls and specialty shops",
+    "slides": [
+      "flexpos-cover",
+      "flexpos-problem",
+      "flexpos-fit",
+      "flexpos-demo",
+      "team",
+      "flexpos-close"
+    ]
+  },
+  {
+    "slug": "planora",
+    "name": "Planora",
+    "kind": "product",
+    "for": "Teams that manage projects together",
+    "slides": [
+      "planora-cover",
+      "planora-problem",
+      "planora-parts",
+      "planora-fit",
+      "planora-demo",
+      "planora-close"
+    ]
+  },
+  {
+    "slug": "discipleos",
+    "name": "DiscipleOS",
+    "kind": "product",
+    "for": "Churches and ministries",
+    "slides": [
+      "discipleos-cover",
+      "discipleos-problem",
+      "discipleos-parts",
+      "discipleos-demo",
+      "team",
+      "discipleos-close"
+    ]
+  },
+  {
+    "slug": "school-systems",
+    "name": "Swiftly School Systems",
+    "kind": "product",
+    "for": "Schools and colleges",
+    "slides": [
+      "school-systems-cover",
+      "school-systems-problem",
+      "school-systems-parts",
+      "school-systems-demo",
+      "team",
+      "school-systems-close"
+    ]
+  },
+  {
+    "slug": "ai-consultancy",
+    "name": "AI consultancy",
+    "kind": "service",
+    "for": "Businesses deciding where to use AI",
+    "slides": [
+      "ai-consultancy-cover",
+      "ai-consultancy-problem",
+      "ai-consultancy-fit",
+      "ai-consultancy-flow",
+      "ai-consultancy-ask",
+      "team",
+      "ai-consultancy-close"
+    ]
+  },
+  {
+    "slug": "custom-software",
+    "name": "Custom software and internal platforms",
+    "kind": "service",
+    "for": "Businesses that have outgrown standard tools",
+    "slides": [
+      "custom-software-cover",
+      "custom-software-problem",
+      "custom-software-what",
+      "buffalo",
+      "custom-software-more",
+      "custom-software-ask",
+      "team",
+      "custom-software-close"
+    ]
+  },
+  {
+    "slug": "websites-ecommerce-seo",
+    "name": "Websites, ecommerce and SEO",
+    "kind": "service",
+    "for": "Businesses that want more from their website",
+    "slides": [
+      "websites-ecommerce-seo-cover",
+      "websites-ecommerce-seo-problem",
+      "websites-ecommerce-seo-what",
+      "archant",
+      "websites-ecommerce-seo-more",
+      "websites-ecommerce-seo-ask",
+      "team",
+      "websites-ecommerce-seo-close"
+    ]
+  },
+  {
+    "slug": "forward-deployed-engineering",
+    "name": "Forward deployed engineering",
+    "kind": "service",
+    "for": "Teams that need engineers working beside them",
+    "slides": [
+      "forward-deployed-engineering-cover",
+      "forward-deployed-engineering-problem",
+      "forward-deployed-engineering-flow",
+      "forward-deployed-engineering-setup",
+      "forward-deployed-engineering-ask",
+      "team",
+      "forward-deployed-engineering-close"
+    ]
+  },
+  {
+    "slug": "corporate-ai-training",
+    "name": "Corporate AI training and workshops",
+    "kind": "service",
+    "for": "Companies teaching their teams to use AI",
+    "slides": [
+      "corporate-ai-training-cover",
+      "corporate-ai-training-problem",
+      "corporate-ai-training-what",
+      "corporate-ai-training-fit",
+      "corporate-ai-training-ask",
+      "team",
+      "corporate-ai-training-close"
+    ]
+  }
+]
